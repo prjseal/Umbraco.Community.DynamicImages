@@ -128,6 +128,9 @@
 
 - **The server draws text inside the box it reports.** The *measured* overlay and layers
   positioned relative to a text layer now use the same box the pixels are drawn in.
+- **Text without a width no longer wraps in the designer.** It wrapped at an invented 600 px while
+  the server draws it on one line, as wide as its content; the designer now does the same. Text
+  with a width breaks between words, not inside them, as the server does.
 - **Regeneration never actually attached the image.** It set the target property and called
   `Publish`, but Umbraco 17 refuses to publish content carrying unsaved in-memory changes
   (`FailedPublishUnsavedChanges`) — which is exactly what the property it had just set was. The
