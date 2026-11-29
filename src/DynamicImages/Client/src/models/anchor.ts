@@ -94,6 +94,19 @@ export function reanchor(position: DiPosition, width: number, height: number, an
   return { ...position, x: Math.round(moved.x), y: Math.round(moved.y), anchor };
 }
 
+/** {@link reanchor} per axis: a known size keeps that axis still; an unknown one keeps its coordinate. */
+export function reanchorAxes(
+  position: DiPosition, width: number | null | undefined, height: number | null | undefined, anchor: Anchor,
+): DiPosition {
+  const moved = reanchor(position, width || 0, height || 0, anchor);
+
+  return {
+    ...moved,
+    x: width ? moved.x : position.x,
+    y: height ? moved.y : position.y,
+  };
+}
+
 /** The box a layer occupies, given the size the caller resolved for it. */
 export function boxOf(position: DiPosition, width: number, height: number): Box {
   const topLeft = anchorToTopLeft(position, width, height);

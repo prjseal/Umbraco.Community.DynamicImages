@@ -1,10 +1,10 @@
 import { css, customElement, html, ifDefined, nothing, property, repeat } from "@umbraco-cms/backoffice/external/lit";
 import { UmbLitElement } from "@umbraco-cms/backoffice/lit-element";
 import type {
-  Anchor, DiBadgesLayer, DiFont, DiGradient, DiImageLayer, DiLayer, DiPosition, DiProperty, DiRectLayer,
+  Anchor, DiBadgesLayer, DiFont, DiGradient, DiImageLayer, DiLayer, DiLayerBounds, DiProperty, DiRectLayer,
   DiTemplate, DiTextLayer, PropertyClassification, RelativeEdge, ShapeKind,
 } from "../api/types.js";
-import { reanchor } from "../models/anchor.js";
+import { reanchorAxes } from "../models/anchor.js";
 import { canvasFill, withAlpha, type CanvasFill } from "../models/canvas-fill.js";
 import { createGradient } from "../models/layer-factories.js";
 import { addStop, effectiveStops, gradientCss, removeStop, reverseStops, withStops } from "../models/gradient-css.js";
@@ -58,6 +58,10 @@ export class DiLayerInspectorElement extends UmbLitElement {
 
   @property({ type: Array })
   fonts: DiFont[] = [];
+
+  /** The server's last bounds for the selected layer, so an anchor change can keep auto-sized axes still. */
+  @property({ type: Object })
+  measured?: DiLayerBounds;
 
   #patch(patch: Partial<DiLayer>) {
     if (!this.layer) return;
@@ -1372,14 +1376,12 @@ export class DiLayerInspectorElement extends UmbLitElement {
 
   /** Changing the anchor must not move the layer - only change what x and y mean. */
   #reanchor(layer: DiLayer, anchor: Anchor) {
-    const width = layer.size.width ?? 0;
-    const height = layer.size.height ?? 0;
+    // Keep each axis still using its set size, or the server's measured size when auto.
+    const measured = this.measured?.key === layer.key ? this.measured : undefined;
+    const width = layer.size.width ?? measured?.width;
+    const height = layer.size.height ?? measured?.height;
 
-    // With no explicit size there is no box to keep still, so the anchor simply changes.
-    const position: DiPosition =
-      width > 0 && height > 0 ? reanchor(layer.position, width, height, anchor) : { ...layer.position, anchor };
-
-    this.#patch({ position } as Partial<DiLayer>);
+    this.#patch({ position: reanchorAxes(layer.position, width, height, anchor) } as Partial<DiLayer>);
   }
 
   #renderBehaviour(layer: DiLayer) {

@@ -131,6 +131,10 @@
 - **Text without a width no longer wraps in the designer.** It wrapped at an invented 600 px while
   the server draws it on one line, as wide as its content; the designer now does the same. Text
   with a width breaks between words, not inside them, as the server does.
+- **Changing a layer's anchor no longer moves it.** The inspector kept the box still only when
+  both width and height were set, so picking a centre or middle anchor on auto-height text jumped
+  it by half its width or height. Each axis is now kept still on its own, using the server's
+  measured size for an axis that's auto.
 - **Regeneration never actually attached the image.** It set the target property and called
   `Publish`, but Umbraco 17 refuses to publish content carrying unsaved in-memory changes
   (`FailedPublishUnsavedChanges`) — which is exactly what the property it had just set was. The

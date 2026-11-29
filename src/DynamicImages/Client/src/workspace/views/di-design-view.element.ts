@@ -547,7 +547,8 @@ export class DiDesignViewElement extends UmbLitElement {
             .properties=${this._properties}
             .linkedProperties=${this._linkedProperties}
             .linkedCaptions=${this._linkedCaptions}
-            .fonts=${this._fonts}>
+            .fonts=${this._fonts}
+            .measured=${this._serverBounds.find((bounds) => bounds.key === this._selectedKey)}>
           </di-layer-inspector>
 
           <di-layers-panel .layers=${this._template.layers} .selectedLayerKey=${this._selectedKey}></di-layers-panel>
