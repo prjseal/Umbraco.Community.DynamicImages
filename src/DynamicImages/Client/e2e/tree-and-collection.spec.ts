@@ -84,10 +84,10 @@ test("the collection switches between the list and the grid, whose cards show a 
   const card = page.locator(`di-template-collection-card uui-card-media[name='${TEMPLATE_NAME}']`);
   await expect(card).toBeVisible({ timeout: 60_000 });
 
-  // The thumbnail is a real render: an image, loaded, with pixels.
-  const image = page.locator("di-template-collection-card img").first();
+  // The thumbnail is a real render, drawn onto di-bitmap's canvas.
+  const image = page.locator("di-template-collection-card di-bitmap canvas").first();
   await expect(image).toBeVisible({ timeout: 120_000 });
-  await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth), { timeout: 120_000 })
+  await expect.poll(() => image.evaluate((canvas: HTMLCanvasElement) => canvas.width), { timeout: 120_000 })
     .toBeGreaterThan(0);
 
   // And back, so the next visit starts on the list.

@@ -404,10 +404,13 @@ which the relation is what decides.
 
 ### Content Security Policy
 
-The designer shows its preview, and the render on a template's Preview & test tab, as `blob:` images. If
-your site sends a `Content-Security-Policy` header, `img-src` must allow `blob:`. Without it the browser
-blocks the image, and the Preview & test tab shows a broken image even though the render itself succeeds.
-For example: `img-src 'self' data: blob: https:;`
+No CSP changes are needed for previews. The designer's preview strip, the Preview & test tab and
+the template collection's thumbnails draw each render onto a canvas, with no `blob:` image URL
+involved, so they work under a strict `Content-Security-Policy` such as `default-src 'self'` or
+`img-src 'self'`. Earlier versions showed these as `blob:` images and needed `img-src` to allow
+`blob:`; that allowance can be removed once you're on this version.
+
+The backoffice itself still needs whatever your policy already allows for Umbraco.
 
 ## Umbraco Cloud
 

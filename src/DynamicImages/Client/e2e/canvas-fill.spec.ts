@@ -61,22 +61,17 @@ async function stageStyle(page: import("@playwright/test").Page) {
 }
 
 /**
- * Samples the Preview tab's server-rendered image at fractions of its own size. The image is
- * same-origin, so it can be drawn to a canvas and read back.
+ * Samples the Preview tab's server render, read straight from di-bitmap's canvas, at fractions of its size.
  */
 async function samplePreview(page: import("@playwright/test").Page, points: [number, number][]) {
-  const image = page.locator("di-preview-view img.render");
+  const image = page.locator("di-preview-view di-bitmap.render canvas");
   await expect(image).toBeVisible({ timeout: 120_000 });
   await expect
-    .poll(async () => image.evaluate((img: HTMLImageElement) => img.naturalWidth), { timeout: 120_000 })
+    .poll(async () => image.evaluate((canvas: HTMLCanvasElement) => canvas.width), { timeout: 120_000 })
     .toBeGreaterThan(0);
 
-  return image.evaluate((img: HTMLImageElement, at: [number, number][]) => {
-    const canvas = document.createElement("canvas");
-    canvas.width = img.naturalWidth;
-    canvas.height = img.naturalHeight;
+  return image.evaluate((canvas: HTMLCanvasElement, at: [number, number][]) => {
     const context = canvas.getContext("2d")!;
-    context.drawImage(img, 0, 0);
 
     return at.map(([fx, fy]) => {
       const x = Math.min(canvas.width - 1, Math.round(fx * canvas.width));

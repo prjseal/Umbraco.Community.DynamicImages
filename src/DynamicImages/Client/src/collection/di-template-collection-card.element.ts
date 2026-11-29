@@ -3,6 +3,7 @@ import { UmbLitElement } from "@umbraco-cms/backoffice/lit-element";
 import { UmbDeselectedEvent, UmbSelectedEvent } from "@umbraco-cms/backoffice/event";
 import { UMB_AUTH_CONTEXT } from "@umbraco-cms/backoffice/auth";
 import { fetchThumbnail } from "../api/dynamic-images-api.js";
+import "../components/di-bitmap.element.js";
 import type { DiTemplateCollectionItemModel } from "./types.js";
 
 /** Twice the card's width, so the thumbnail stays sharp on a high-density screen. */
@@ -15,7 +16,8 @@ const THUMBNAIL_WIDTH = 400;
  * <p>
  * The thumbnail is fetched only once the card scrolls into view - the lazy loading an `<img
  * loading="lazy">` would give, which is not available here because the request needs a bearer
- * token - and the server caches one render per template per save.
+ * token - and the server caches one render per template per save. `di-bitmap` draws it, so CSP
+ * `img-src` doesn't apply.
  */
 @customElement("di-template-collection-card")
 export class DiTemplateCollectionCardElement extends UmbLitElement {
@@ -37,8 +39,9 @@ export class DiTemplateCollectionCardElement extends UmbLitElement {
   @property({ type: String })
   href?: string;
 
+  /** The fetched thumbnail, drawn by di-bitmap (no blob: URL, so CSP img-src doesn't apply). */
   @state()
-  private _src?: string;
+  private _thumbnail?: Blob;
 
   @state()
   private _failed = false;
@@ -65,8 +68,7 @@ export class DiTemplateCollectionCardElement extends UmbLitElement {
   override disconnectedCallback() {
     super.disconnectedCallback();
     this.#observer?.disconnect();
-    if (this._src) URL.revokeObjectURL(this._src);
-    this._src = undefined;
+    this._thumbnail = undefined;
     this.#loadedFor = undefined;
   }
 
@@ -78,9 +80,7 @@ export class DiTemplateCollectionCardElement extends UmbLitElement {
     this.#loadedFor = version;
 
     try {
-      const blob = await fetchThumbnail(item.unique, THUMBNAIL_WIDTH, () => this.#auth?.getLatestToken());
-      if (this._src) URL.revokeObjectURL(this._src);
-      this._src = URL.createObjectURL(blob);
+      this._thumbnail = await fetchThumbnail(item.unique, THUMBNAIL_WIDTH, () => this.#auth?.getLatestToken());
       this._failed = false;
     } catch {
       this._failed = true;
@@ -114,8 +114,8 @@ export class DiTemplateCollectionCardElement extends UmbLitElement {
         ?disabled=${this.disabled}
         @selected=${this.#onSelected}
         @deselected=${this.#onDeselected}>
-        ${this._src
-          ? html`<img src=${this._src} alt=${this.item.name} />`
+        ${this._thumbnail
+          ? html`<di-bitmap .blob=${this._thumbnail} label=${this.item.name}></di-bitmap>`
           : html`<umb-icon name=${this._failed ? "icon-picture" : this.item.icon}></umb-icon>`}
         ${this.item.isEnabled === false ? html`<uui-tag slot="tag" look="secondary">Disabled</uui-tag>` : nothing}
         <slot name="actions" slot="actions"></slot>
@@ -129,7 +129,11 @@ export class DiTemplateCollectionCardElement extends UmbLitElement {
         height: 100%;
       }
 
-      img {
+      /* Fill the card and letterbox the render, as object-fit did for the old <img>. */
+      di-bitmap::part(canvas) {
+        width: 100%;
+        height: 100%;
+        max-width: none;
         object-fit: contain;
       }
 

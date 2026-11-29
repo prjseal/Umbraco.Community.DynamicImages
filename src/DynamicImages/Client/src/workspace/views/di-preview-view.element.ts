@@ -5,6 +5,7 @@ import type { ManifestWorkspaceView } from "@umbraco-cms/backoffice/workspace";
 import { UMB_NOTIFICATION_CONTEXT } from "@umbraco-cms/backoffice/notification";
 import { DI_TEMPLATE_WORKSPACE_CONTEXT, type DiTemplateWorkspaceContext } from "../di-template-workspace.context.js";
 import "./di-preview-content-picker.element.js";
+import "../../components/di-bitmap.element.js";
 import { fetchLayout, fetchPreview, regenerateDocument } from "../../api/dynamic-images-api.js";
 import type { DiLayer, DiLayerBounds, DiLayerSkip, DiTemplate } from "../../api/types.js";
 
@@ -17,7 +18,6 @@ export class DiPreviewViewElement extends UmbLitElement {
   #context?: DiTemplateWorkspaceContext;
   #notificationContext?: typeof UMB_NOTIFICATION_CONTEXT.TYPE;
   #abort?: AbortController;
-  #objectUrl?: string;
 
   @state()
   private _template?: DiTemplate;
@@ -33,8 +33,9 @@ export class DiPreviewViewElement extends UmbLitElement {
   @state()
   private _skipped: DiLayerSkip[] = [];
 
+  /** The full-size render, drawn by di-bitmap (no blob: URL, so CSP img-src doesn't apply). */
   @state()
-  private _url?: string;
+  private _blob?: Blob;
 
   @state()
   private _loading = false;
@@ -76,14 +77,6 @@ export class DiPreviewViewElement extends UmbLitElement {
   override disconnectedCallback() {
     super.disconnectedCallback();
     this.#abort?.abort();
-    this.#revoke();
-  }
-
-  #revoke() {
-    if (this.#objectUrl) {
-      URL.revokeObjectURL(this.#objectUrl);
-      this.#objectUrl = undefined;
-    }
   }
 
   async #render() {
@@ -110,9 +103,7 @@ export class DiPreviewViewElement extends UmbLitElement {
         fetchLayout(template, options, this.#context.getToken),
       ]);
 
-      this.#revoke();
-      this.#objectUrl = URL.createObjectURL(blob);
-      this._url = this.#objectUrl;
+      this._blob = blob;
       this._bounds = layout.layers;
       this._skipped = layout.skipped ?? [];
 
@@ -153,12 +144,15 @@ export class DiPreviewViewElement extends UmbLitElement {
   }
 
   #download() {
-    if (!this._url || !this._template) return;
+    if (!this._blob || !this._template) return;
 
+    // Downloads aren't subject to img-src, so a short-lived object URL is fine here.
+    const url = URL.createObjectURL(this._blob);
     const link = document.createElement("a");
-    link.href = this._url;
+    link.href = url;
     link.download = `${this._template.alias || "preview"}.${this._template.output.format}`;
     link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
   }
 
   render() {
@@ -175,7 +169,7 @@ export class DiPreviewViewElement extends UmbLitElement {
             <uui-button look="secondary" label="Re-render" ?disabled=${this._loading} @click=${() => this.#render()}>
               Re-render
             </uui-button>
-            <uui-button look="secondary" label="Download this image" ?disabled=${!this._url} @click=${this.#download}>
+            <uui-button look="secondary" label="Download this image" ?disabled=${!this._blob} @click=${this.#download}>
               Download
             </uui-button>
           </div>
@@ -183,8 +177,8 @@ export class DiPreviewViewElement extends UmbLitElement {
           ${this._loading ? html`<uui-loader-bar></uui-loader-bar>` : nothing}
           ${this._error
             ? html`<div class="error" role="alert"><uui-icon name="icon-alert"></uui-icon> ${this._error}</div>`
-            : this._url
-              ? html`<img class="render" src=${this._url} alt="Rendered preview of this template" />`
+            : this._blob
+              ? html`<di-bitmap class="render" .blob=${this._blob} label="Rendered preview of this template"></di-bitmap>`
               : nothing}
         </uui-box>
 
@@ -281,7 +275,9 @@ export class DiPreviewViewElement extends UmbLitElement {
 
     .render {
       display: block;
-      max-width: 100%;
+    }
+
+    .render::part(canvas) {
       border-radius: var(--uui-border-radius);
       box-shadow: var(--uui-shadow-depth-2);
       /* Behind the image, so a transparent render reads as transparent rather than as white. */

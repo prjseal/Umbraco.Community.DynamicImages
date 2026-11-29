@@ -131,6 +131,10 @@
 - **Text without a width no longer wraps in the designer.** It wrapped at an invented 600 px while
   the server draws it on one line, as wide as its content; the designer now does the same. Text
   with a width breaks between words, not inside them, as the server does.
+- **Previews work under a strict Content Security Policy.** The designer's preview strip, the
+  Preview & test tab and the collection's thumbnails were `blob:` images, so a site whose
+  `img-src` did not allow `blob:` showed them broken. They're now drawn onto a canvas, which no CSP
+  directive governs, and need no site configuration.
 - **Changing a layer's anchor no longer moves it.** The inspector kept the box still only when
   both width and height were set, so picking a centre or middle anchor on auto-height text jumped
   it by half its width or height. Each axis is now kept still on its own, using the server's
