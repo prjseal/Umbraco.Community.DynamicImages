@@ -121,6 +121,15 @@ coordinate. A date pinned to the right margin uses a top-right anchor, so it sta
 it gets; a title uses top-left. The anchor picker in the inspector changes what `x` and `y` mean
 without moving the layer.
 
+For text, **the anchor positions the box, and *Align inside the box* positions each line inside
+it.** The box is the layer's width and height when they are set. A text layer with no width
+doesn't wrap: it is as wide as its longest line, so alignment only matters when the text has
+line breaks of its own. With no height, the box is as tall as the lines, and text always hangs
+from the top of its box.
+
+Letter spacing shows in the designer but is not applied to the rendered image yet: the font
+library the renderer uses has no tracking setting.
+
 #### Relative to another layer
 
 Each axis is independently **absolute** (a coordinate) or **relative** (it tracks another layer).

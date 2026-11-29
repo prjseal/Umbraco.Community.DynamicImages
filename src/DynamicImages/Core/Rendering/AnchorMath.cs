@@ -51,8 +51,8 @@ public static class AnchorMath
         => (left + width * AxisX(anchor), top + height * AxisY(anchor));
 
     /// <summary>
-    /// The ImageSharp horizontal alignment matching the anchor. ImageSharp aligns the text block
-    /// around <c>Origin</c> using exactly this factor, so the two stay consistent by construction.
+    /// The ImageSharp horizontal alignment matching the anchor. Kept as public API; the text renderer no
+    /// longer uses it - to match the renderer, lay out from <c>(bounds.X, bounds.Y)</c> with Left/Top.
     /// </summary>
     public static HorizontalAlignment ToHorizontalAlignment(Anchor anchor) => AxisX(anchor) switch
     {
@@ -61,6 +61,7 @@ public static class AnchorMath
         _ => HorizontalAlignment.Right
     };
 
+    /// <summary>The vertical counterpart of <see cref="ToHorizontalAlignment"/>.</summary>
     public static VerticalAlignment ToVerticalAlignment(Anchor anchor) => AxisY(anchor) switch
     {
         0f => VerticalAlignment.Top,

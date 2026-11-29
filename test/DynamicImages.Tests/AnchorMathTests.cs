@@ -69,8 +69,7 @@ public class AnchorMathTests
     [InlineData(Anchor.BottomRight, HorizontalAlignment.Right, VerticalAlignment.Bottom)]
     public void Alignments_FollowTheAnchor(Anchor anchor, HorizontalAlignment horizontal, VerticalAlignment vertical)
     {
-        // The renderer relies on these matching the axis factors: ImageSharp aligns the text block
-        // around Origin using exactly the same proportion the anchor maths subtracts.
+        // Public API used outside the package, though the text renderer no longer uses it.
         Assert.Equal(horizontal, AnchorMath.ToHorizontalAlignment(anchor));
         Assert.Equal(vertical, AnchorMath.ToVerticalAlignment(anchor));
     }

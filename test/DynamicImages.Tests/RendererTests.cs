@@ -1088,6 +1088,137 @@ public class RendererTests
         AssertNear(new Rgba32(0, 0, 255, 255), image[200, 198], tolerance: 24);
     }
 
+    // ------------------------------------------------------------------ text box alignment
+
+    // The anchor positions the box (Size, or measured content when auto); alignment positions lines inside it.
+
+    private const float AlignX = 400;
+    private const float AlignY = 300;
+    private const float AlignTolerance = 2;
+
+    public static TheoryData<Anchor, TextAlign, float?, float?> TextBoxCases()
+    {
+        var data = new TheoryData<Anchor, TextAlign, float?, float?>();
+        var anchors = new[] { Anchor.TopLeft, Anchor.TopCentre, Anchor.TopRight, Anchor.MiddleCentre, Anchor.BottomRight };
+        var aligns = new[] { TextAlign.Left, TextAlign.Centre, TextAlign.Right };
+        var widths = new float?[] { 300, null };
+
+        foreach (var anchor in anchors)
+        {
+            var heights = AnchorMath.AxisY(anchor) == 0 ? new float?[] { null } : new float?[] { null, 200 };
+            foreach (var align in aligns)
+            foreach (var width in widths)
+            foreach (var height in heights)
+            {
+                data.Add(anchor, align, width, height);
+            }
+        }
+
+        return data;
+    }
+
+    [Theory]
+    [MemberData(nameof(TextBoxCases))]
+    public async Task RenderAsync_PlacesTextInsideTheAnchoredBox(Anchor anchor, TextAlign align, float? width, float? height)
+    {
+        // Glyph bearings and leading come from the font, so take them from a top-left, auto-sized reference render.
+        var reference = await RenderAlignmentCase(Anchor.TopLeft, TextAlign.Left, null, null);
+        var refInk = reference.Ink;
+        var leftBearing = refInk.Left - AlignX;
+        var rightBearing = AlignX + reference.Bounds.Width - refInk.Right;
+        var topOffset = refInk.Top - AlignY;
+        var contentWidth = reference.Bounds.Width;
+        var contentHeight = reference.Bounds.Height;
+
+        var result = await RenderAlignmentCase(anchor, align, width, height);
+        var ink = result.Ink;
+
+        var w = width ?? contentWidth;
+        var h = height ?? contentHeight;
+        var (boxLeft, boxTop) = AnchorMath.ToTopLeft(new Position { X = AlignX, Y = AlignY, Anchor = anchor }, w, h);
+
+        var label = $"{anchor}/{align}/w={width?.ToString() ?? "auto"}/h={height?.ToString() ?? "auto"}: "
+            + $"box ({boxLeft}, {boxTop}, {w}, {h}), ink ({ink.Left}, {ink.Top})-({ink.Right}, {ink.Bottom})";
+
+        switch (align)
+        {
+            case TextAlign.Left:
+                AssertWithin(boxLeft + leftBearing, ink.Left, $"{label} - ink left should sit at the box's left edge");
+                break;
+            case TextAlign.Right:
+                AssertWithin(boxLeft + w - rightBearing, ink.Right, $"{label} - ink right should sit at the box's right edge");
+                break;
+            default:
+                AssertWithin(boxLeft + w / 2 + (leftBearing - rightBearing) / 2, (ink.Left + ink.Right) / 2f,
+                    $"{label} - ink should be centred in the box");
+                break;
+        }
+
+        // Text hangs from the top of its box, as in the designer, however tall the box is.
+        Assert.True(ink.Top >= boxTop - AlignTolerance, $"{label} - ink top should not rise above the box");
+        AssertWithin(boxTop + topOffset, ink.Top, $"{label} - ink should sit in the box's top line slot");
+
+        // Both the draw and the measure paths report that same box.
+        foreach (var bounds in new[] { result.Bounds, result.Measured })
+        {
+            Assert.Equal(boxLeft, bounds.X, 1);
+            Assert.Equal(boxTop, bounds.Y, 1);
+            Assert.Equal(w, bounds.Width, 1);
+            Assert.Equal(h, bounds.Height, 1);
+        }
+    }
+
+    private sealed record AlignmentRender(LayerBounds Bounds, LayerBounds Measured, (int Left, int Top, int Right, int Bottom) Ink);
+
+    private static async Task<AlignmentRender> RenderAlignmentCase(Anchor anchor, TextAlign align, float? width, float? height)
+    {
+        var text = new TextLayer
+        {
+            Name = "Text",
+            Position = new Position { X = AlignX, Y = AlignY, Anchor = anchor },
+            Size = new LayerSize { Width = width, Height = height },
+            Binding = new TextBinding { Kind = TextBindingKind.Property, PropertyAlias = "title" },
+            Style = new TextStyle { FontKey = FontKey, FontSize = 32, Colour = "#FFFFFF", TextAlign = align },
+        };
+
+        var template = new Template
+        {
+            Alias = "align",
+            Name = "Align",
+            Canvas = new CanvasSettings { Width = 800, Height = 600, Background = "#00000000", BaseImage = ImageSource.None() },
+            Layers = [text],
+        };
+
+        using var result = await Renderer().RenderAsync(template, Values("Hello"));
+        using var image = result.Image.CloneAs<Rgba32>();
+        var measured = await Renderer().MeasureAsync(template, Values("Hello"));
+
+        return new AlignmentRender(Assert.Single(result.Bounds), Assert.Single(measured), InkBox(image));
+    }
+
+    /// <summary>Bounding box of pixels over 25% opaque; right and bottom exclusive.</summary>
+    private static (int Left, int Top, int Right, int Bottom) InkBox(Image<Rgba32> image)
+    {
+        int left = int.MaxValue, top = int.MaxValue, right = int.MinValue, bottom = int.MinValue;
+        for (var y = 0; y < image.Height; y++)
+        {
+            for (var x = 0; x < image.Width; x++)
+            {
+                if (image[x, y].A <= 64) continue;
+                left = Math.Min(left, x);
+                top = Math.Min(top, y);
+                right = Math.Max(right, x + 1);
+                bottom = Math.Max(bottom, y + 1);
+            }
+        }
+
+        Assert.True(left != int.MaxValue, "the text should have marked the canvas");
+        return (left, top, right, bottom);
+    }
+
+    private static void AssertWithin(float expected, float actual, string message)
+        => Assert.True(Math.Abs(expected - actual) <= AlignTolerance, $"{message}: expected {expected}, got {actual}");
+
     private static void AssertNear(Rgba32 expected, Rgba32 actual, int tolerance = 12)
     {
         var off = Math.Abs(expected.R - actual.R) + Math.Abs(expected.G - actual.G)

@@ -33,6 +33,15 @@
 
 ### Changed
 
+- ⚠ **Text renders where the designer shows it, which can move existing images on regenerate.**
+  The anchor now positions the text box and *Align inside the box* positions each line inside it,
+  on the server as in the designer. Before, the server aligned the ink around the anchor point, so
+  text with a centre, right, middle or bottom anchor, or with centre or right alignment in a set
+  width, or with a set height, drew somewhere other than the canvas showed. Templates that only
+  use top-left anchors with left alignment are unaffected. Any template that compensated for the
+  old behaviour, with values that looked wrong in the designer to come out right in the image,
+  will need those values put back to what the designer shows. Images already generated don't
+  change until they're regenerated.
 - **Native pickers.** Document types, the output folder, the base image and the preview page use
   Umbraco's own pickers and show what is chosen the way the rest of the backoffice does. The
   Overview dashboard keeps its counts and Needs attention; templates live in the tree.
@@ -117,6 +126,8 @@
 
 ### Fixed
 
+- **The server draws text inside the box it reports.** The *measured* overlay and layers
+  positioned relative to a text layer now use the same box the pixels are drawn in.
 - **Regeneration never actually attached the image.** It set the target property and called
   `Publish`, but Umbraco 17 refuses to publish content carrying unsaved in-memory changes
   (`FailedPublishUnsavedChanges`) — which is exactly what the property it had just set was. The
