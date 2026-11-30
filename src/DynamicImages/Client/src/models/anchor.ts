@@ -1,4 +1,4 @@
-import type { Anchor, DiPosition } from "../api/types.js";
+import type { Anchor, DiPosition, TextAlign } from "../api/types.js";
 
 /**
  * The client half of the anchor contract. Every function here mirrors
@@ -56,6 +56,18 @@ export function composeAnchor(axisXFactor: number, axisYFactor: number): Anchor 
   return ANCHORS[row * 3 + column];
 }
 
+/** The text alignment matching an anchor's column: left, centre or right. */
+export function alignForAnchor(anchor: Anchor): TextAlign {
+  const column = axisX(anchor);
+  return column === 0 ? "left" : column === 1 ? "right" : "centre";
+}
+
+/** The anchor in the same row whose column matches a text alignment. */
+export function anchorForAlign(anchor: Anchor, align: TextAlign): Anchor {
+  const column = align === "left" ? 0 : align === "right" ? 1 : 0.5;
+  return composeAnchor(column, axisY(anchor));
+}
+
 export interface Box {
   x: number;
   y: number;
@@ -92,6 +104,19 @@ export function reanchor(position: DiPosition, width: number, height: number, an
 
   // Spread first: a position may also carry relative references, and they must survive.
   return { ...position, x: Math.round(moved.x), y: Math.round(moved.y), anchor };
+}
+
+/** {@link reanchor} per axis: a known size keeps that axis still; an unknown one keeps its coordinate. */
+export function reanchorAxes(
+  position: DiPosition, width: number | null | undefined, height: number | null | undefined, anchor: Anchor,
+): DiPosition {
+  const moved = reanchor(position, width || 0, height || 0, anchor);
+
+  return {
+    ...moved,
+    x: width ? moved.x : position.x,
+    y: height ? moved.y : position.y,
+  };
 }
 
 /** The box a layer occupies, given the size the caller resolved for it. */

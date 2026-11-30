@@ -30,9 +30,7 @@ public sealed class TextLayerRenderer(IFontRegistry fontRegistry, ILogger<TextLa
             }
         };
 
-        // ImageSharp composes this transform into every glyph and decoration outline, and the
-        // origin is the anchor point, so a rotation about that point spins the block in place -
-        // no change to the layout, the wrapping or the reported box.
+        // Rotates about the anchor point, leaving the layout and the reported box unchanged.
         if (text.Rotation != 0)
         {
             drawingOptions.Transform = RotationMath.Matrix(layout.Bounds.PivotX, layout.Bounds.PivotY, text.Rotation);
@@ -88,14 +86,15 @@ public sealed class TextLayerRenderer(IFontRegistry fontRegistry, ILogger<TextLa
         // where the layer actually goes, and the anchor component on that axis is the tracked edge.
         var position = context.PositionOf(text);
 
+        // The anchor positions the box (and the text's row in a taller box); alignment positions lines
+        // across it. ImageSharp's own anchor alignment centres the ink block instead, so we lay out from the box.
         var options = new RichTextOptions(drawFont)
         {
-            // Origin is the anchor point itself; the alignments below tell ImageSharp which corner
-            // of the text block to put there, which is exactly the anchor contract.
-            Origin = new PointF(position.X, position.Y),
+            Origin = PointF.Empty,
+            // Auto width doesn't wrap; wrapping at the measured width could push the last word down.
             WrappingLength = text.Size.Width ?? -1,
-            HorizontalAlignment = AnchorMath.ToHorizontalAlignment(position.Anchor),
-            VerticalAlignment = AnchorMath.ToVerticalAlignment(position.Anchor),
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Top,
             TextAlignment = AnchorMath.ToTextAlignment(text.Style.TextAlign),
             LineSpacing = text.Style.LineSpacing <= 0 ? 1f : text.Style.LineSpacing
         };
@@ -111,15 +110,15 @@ public sealed class TextLayerRenderer(IFontRegistry fontRegistry, ILogger<TextLa
             options.KerningMode = KerningMode.Standard;
         }
 
-        // The reported box is the layout box, not the ink: MeasureAdvance gives the line boxes
-        // (the same height for "Hello" and "gyp"), which is what a layer tracking this one should
-        // hang off, and what the designer's DOM box shows. ImageSharp aligns that block around
-        // Origin by the same factors the anchor maths uses, so the corner follows from them - the
-        // measurement itself is reported at (0, 0) whatever the origin.
+        // The layout box (line boxes, not ink), used for both the reported bounds and the draw origin.
         var advance = TextMeasurer.MeasureAdvance(fitted.Text, options);
         var width = text.Size.Width ?? advance.Width;
         var height = text.Size.Height ?? advance.Height;
         var (left, top) = AnchorMath.ToTopLeft(position, width, height);
+
+        // In a box taller than the text, the anchor's row places the text: top, middle or bottom.
+        var offsetY = AnchorMath.AxisY(position.Anchor) * (height - advance.Height);
+        options.Origin = new PointF(left, top + offsetY);
 
         var bounds = new LayerBounds(
             text.Key,

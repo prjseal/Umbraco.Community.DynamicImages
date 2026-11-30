@@ -74,6 +74,11 @@ function hover(viewport: HTMLElement) {
   viewport.dispatchEvent(new PointerEvent("pointerenter", { pointerId: 1 }));
 }
 
+/** Say the pointer has gone, whatever the browser's real cursor happens to be over. */
+function leave(viewport: HTMLElement) {
+  viewport.dispatchEvent(new PointerEvent("pointerleave", { pointerId: 1 }));
+}
+
 function at(element: HTMLElement) {
   const rect = element.getBoundingClientRect();
   return { x: rect.left, y: rect.top };
@@ -214,6 +219,8 @@ describe("di-designer-canvas panning", () => {
   it("ignores Space while the pointer is elsewhere", async () => {
     const { canvas, viewport } = await mountCanvas(3);
 
+    // A headless runner's real cursor can rest where the canvas renders, so leave explicitly.
+    leave(viewport);
     key("keydown");
     await settle(canvas, 1);
 

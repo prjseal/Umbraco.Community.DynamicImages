@@ -121,6 +121,21 @@ coordinate. A date pinned to the right margin uses a top-right anchor, so it sta
 it gets; a title uses top-left. The anchor picker in the inspector changes what `x` and `y` mean
 without moving the layer.
 
+For text, **the anchor positions the box, and *Align inside the box* positions each line inside
+it.** The box is the layer's width and height when they are set. A text layer with no width
+doesn't wrap: it is as wide as its longest line, so alignment only matters when the text has
+line breaks of its own. With no height, the box is as tall as the lines. With a set height, the
+anchor's row also places the text inside the box: a top anchor puts it at the top, a middle
+anchor in the middle and a bottom anchor at the bottom.
+
+In the inspector, the anchor grid and *Align inside the box* stay in step: picking a square sets
+the alignment to its column, and changing the alignment moves the anchor to that column. Either
+way the box stays where it is. (When the layer's X follows another layer, changing the alignment
+only moves the text.)
+
+Letter spacing shows in the designer but is not applied to the rendered image yet: the font
+library the renderer uses has no tracking setting.
+
 #### Relative to another layer
 
 Each axis is independently **absolute** (a coordinate) or **relative** (it tracks another layer).
@@ -395,10 +410,13 @@ which the relation is what decides.
 
 ### Content Security Policy
 
-The designer shows its preview, and the render on a template's Preview & test tab, as `blob:` images. If
-your site sends a `Content-Security-Policy` header, `img-src` must allow `blob:`. Without it the browser
-blocks the image, and the Preview & test tab shows a broken image even though the render itself succeeds.
-For example: `img-src 'self' data: blob: https:;`
+No CSP changes are needed for previews. The designer's preview strip, the Preview & test tab and
+the template collection's thumbnails draw each render onto a canvas, with no `blob:` image URL
+involved, so they work under a strict `Content-Security-Policy` such as `default-src 'self'` or
+`img-src 'self'`. Earlier versions showed these as `blob:` images and needed `img-src` to allow
+`blob:`; that allowance can be removed once you're on this version.
+
+The backoffice itself still needs whatever your policy already allows for Umbraco.
 
 ## Umbraco Cloud
 

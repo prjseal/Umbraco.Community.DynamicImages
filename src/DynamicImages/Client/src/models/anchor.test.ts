@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { anchorToTopLeft, ANCHORS, axisX, axisY, composeAnchor, positionForTopLeft, reanchor, topLeftToAnchor } from "./anchor.js";
+import { alignForAnchor, anchorForAlign, anchorToTopLeft, ANCHORS, axisX, axisY, composeAnchor, positionForTopLeft, reanchor, reanchorAxes, topLeftToAnchor } from "./anchor.js";
 import fixtures from "./anchor-fixtures.json";
 
 /**
@@ -41,6 +41,51 @@ describe("anchor maths", () => {
       // Re-anchoring rounds to whole pixels, so the box may shift by at most half a pixel.
       expect(after.x).toBeCloseTo(before.x, 0);
       expect(after.y).toBeCloseTo(before.y, 0);
+    }
+  });
+
+  it("keeps each axis still on its own when only one size is known", () => {
+    // Auto-height text: the width is known, the height is not.
+    const original = { x: 60, y: 160, anchor: "topLeft" as const };
+
+    for (const anchor of ANCHORS) {
+      const moved = reanchorAxes(original, 400, undefined, anchor);
+      const after = anchorToTopLeft(moved, 400, 0);
+
+      expect(after.x, `${anchor} x`).toBeCloseTo(60, 0);
+      expect(moved.y, `${anchor} y keeps its coordinate`).toBe(160);
+      expect(moved.anchor).toBe(anchor);
+    }
+  });
+
+  it("keeps the whole box still when both sizes are known, exactly as reanchor does", () => {
+    const original = { x: 60, y: 160, anchor: "topLeft" as const };
+
+    for (const anchor of ANCHORS) {
+      expect(reanchorAxes(original, 400, 100, anchor)).toEqual(reanchor(original, 400, 100, anchor));
+    }
+  });
+
+  it("only changes the anchor when neither size is known", () => {
+    const original = { x: 60, y: 160, anchor: "topLeft" as const };
+
+    expect(reanchorAxes(original, undefined, null, "middleCentre")).toEqual({ x: 60, y: 160, anchor: "middleCentre" });
+  });
+
+  it("maps an anchor's column to a text alignment", () => {
+    expect(["topLeft", "middleLeft", "bottomLeft"].map((a) => alignForAnchor(a as never))).toEqual(["left", "left", "left"]);
+    expect(["topCentre", "middleCentre", "bottomCentre"].map((a) => alignForAnchor(a as never))).toEqual(["centre", "centre", "centre"]);
+    expect(["topRight", "middleRight", "bottomRight"].map((a) => alignForAnchor(a as never))).toEqual(["right", "right", "right"]);
+  });
+
+  it("moves the anchor to the alignment's column and keeps its row", () => {
+    expect(anchorForAlign("bottomLeft", "right")).toBe("bottomRight");
+    expect(anchorForAlign("topRight", "centre")).toBe("topCentre");
+    expect(anchorForAlign("middleCentre", "left")).toBe("middleLeft");
+
+    // The two are inverses: an anchor's own alignment leaves it where it is.
+    for (const anchor of ANCHORS) {
+      expect(anchorForAlign(anchor, alignForAnchor(anchor))).toBe(anchor);
     }
   });
 

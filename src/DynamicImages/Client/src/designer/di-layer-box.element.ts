@@ -2,7 +2,7 @@ import { css, customElement, html, nothing, property, repeat, state } from "@umb
 import { classMap, styleMap } from "@umbraco-cms/backoffice/external/lit";
 import { UmbLitElement } from "@umbraco-cms/backoffice/lit-element";
 import type { DiLayer, DiLayerBounds, DiPosition } from "../api/types.js";
-import { anchorToTopLeft, type Box } from "../models/anchor.js";
+import { anchorToTopLeft, axisY, type Box } from "../models/anchor.js";
 import { gradientCss } from "../models/gradient-css.js";
 import { isTracked } from "../models/relative-layout.js";
 import { clipPathFor } from "../models/shape-geometry.js";
@@ -68,6 +68,10 @@ export class DiLayerBoxElement extends UmbLitElement {
   @state()
   private _box: Box = { x: 0, y: 0, width: 0, height: 0 };
 
+  /** DOM-measured width of auto-width text (unscaled), used until the server's measurement arrives. */
+  @state()
+  private _contentWidth?: number;
+
   #resizeObserver?: ResizeObserver;
   #observedBox?: HTMLElement;
 
@@ -76,6 +80,8 @@ export class DiLayerBoxElement extends UmbLitElement {
   }
 
   override updated() {
+    this.#measureContentWidth();
+
     // An auto-height layer changes size when its text or font changes, with no property of the
     // canvas changing - and any layer positioned below it has to follow. Reporting the resize
     // lets the canvas re-resolve.
@@ -97,6 +103,24 @@ export class DiLayerBoxElement extends UmbLitElement {
     super.disconnectedCallback();
     this.#resizeObserver?.disconnect();
     this.#observedBox = undefined;
+  }
+
+  /** A text layer with no set width: no wrapping, as wide as its content. */
+  get #isAutoWidthText(): boolean {
+    return this.layer.type === "text" && (this.layer.size.width === null || this.layer.size.width === undefined);
+  }
+
+  /** Reads the hidden unwrapped copy; offsetWidth ignores rotation, so it's the true content width. */
+  #measureContentWidth() {
+    if (!this.#isAutoWidthText) return;
+
+    const probe = this.renderRoot.querySelector<HTMLElement>(".text-measure");
+    if (!probe || !this.scale) return;
+
+    const width = probe.offsetWidth / this.scale;
+    if (width > 0 && Math.abs(width - (this._contentWidth ?? 0)) > 0.5) {
+      this._contentWidth = width;
+    }
   }
 
   /** The position the box is laid out from. */
@@ -125,6 +149,18 @@ export class DiLayerBoxElement extends UmbLitElement {
     return { x: topLeft.x, y: topLeft.y, width, height };
   }
 
+  /** In a fixed-height text box, the anchor's row places the text (top, middle or bottom), as the server does. */
+  #textRow(): Record<string, string> {
+    if (this.layer.type !== "text" || this.#heightIsAuto) return {};
+
+    const row = axisY(this.#position.anchor);
+    return {
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: row === 0 ? "flex-start" : row === 1 ? "flex-end" : "center",
+    };
+  }
+
   /** True when the layer's height is whatever its content needs, rather than a fixed number. */
   get #heightIsAuto(): boolean {
     return this.layer.size.height === null || this.layer.size.height === undefined;
@@ -141,8 +177,15 @@ export class DiLayerBoxElement extends UmbLitElement {
         const one = label.position === "right" ? badge.size + label.gap + label.fontSize * 0.6 * 8 : badge.size;
         return direction === "horizontal" ? maxItems * one + (maxItems - 1) * gap : one;
       }
-      case "text":
-        return 600;
+      case "text": {
+        // Server measurement, else the DOM's, else an estimate for the first frame.
+        if (this.measured?.width) return this.measured.width;
+        if (this._contentWidth) return this._contentWidth;
+
+        const text = this.resolvedText || this.#placeholderText();
+        const longestLine = Math.max(...text.split("\n").map((line) => line.length));
+        return Math.max(1, longestLine) * this.layer.style.fontSize * 0.55;
+      }
       default:
         return 240;
     }
@@ -241,6 +284,7 @@ export class DiLayerBoxElement extends UmbLitElement {
           ...(this.#heightIsAuto
             ? { minHeight: `${box.height * this.scale}px`, overflow: "visible" }
             : { height: `${box.height * this.scale}px` }),
+          ...this.#textRow(),
           opacity: String(this.layer.opacity),
           ...this.#turn(box),
         })}
@@ -279,6 +323,7 @@ export class DiLayerBoxElement extends UmbLitElement {
     const style = this.layer.style;
     const text = this.resolvedText || this.#placeholderText();
 
+    // No whitespace inside the div: with white-space: pre it would render as an indent.
     return html`
       <div
         class="text"
@@ -292,13 +337,15 @@ export class DiLayerBoxElement extends UmbLitElement {
           color: style.colour,
           textAlign: style.textAlign === "centre" ? "center" : style.textAlign,
           textTransform: style.textTransform === "none" ? "none" : style.textTransform,
+          // Match the server: no wrap without a width, otherwise break only between words.
+          ...(this.#isAutoWidthText ? { whiteSpace: "pre" } : { overflowWrap: "break-word" }),
           // -webkit-line-clamp is the closest DOM equivalent of the server's maxLines handling.
           ...(style.maxLines
             ? { display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: String(style.maxLines), overflow: "hidden" }
             : {}),
-        })}>
-        ${text}
-      </div>
+        })}>${text}${this.#isAutoWidthText
+          ? html`<span class="text-measure" aria-hidden="true">${text}</span>`
+          : nothing}</div>
     `;
   }
 
@@ -546,8 +593,19 @@ export class DiLayerBoxElement extends UmbLitElement {
     }
 
     .text {
+      position: relative;
       width: 100%;
-      overflow-wrap: anywhere;
+    }
+
+    /* Invisible unwrapped copy of auto-width text, measured for its width. */
+    .text-measure {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: max-content;
+      white-space: pre;
+      visibility: hidden;
+      pointer-events: none;
     }
 
     .image {

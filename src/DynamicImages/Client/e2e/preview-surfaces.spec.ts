@@ -89,7 +89,7 @@ test("Server preview renders, and disables the button while it is in flight", as
 
   // Wait out the strip's own first render, so what is counted is this click's.
   await expandPreviewStrip(page);
-  await expect(page.locator("di-preview-strip img")).toBeVisible({ timeout: 90_000 });
+  await expect(page.locator("di-preview-strip di-bitmap[drawn]")).toBeAttached({ timeout: 90_000 });
 
   const previews = recordPreviewRequests(page);
 

@@ -5,6 +5,7 @@ import { DI_TEMPLATE_WORKSPACE_CONTEXT, type DiTemplateWorkspaceContext } from "
 import { fetchPreview } from "../../api/dynamic-images-api.js";
 import type { DiTemplate } from "../../api/types.js";
 import "./di-preview-content-picker.element.js";
+import "../../components/di-bitmap.element.js";
 
 /** Long enough that a drag does not fire a render per frame, short enough to feel live. */
 const PREVIEW_DEBOUNCE_MS = 400;
@@ -18,14 +19,14 @@ export class DiPreviewStripElement extends UmbLitElement {
   #context?: DiTemplateWorkspaceContext;
   #timer?: number;
   #abort?: AbortController;
-  #objectUrl?: string;
 
   /** The page chosen in either Preview content picker, so the strip shows what Preview & test does. */
   #contentKey?: string;
   #useSampleData = true;
 
+  /** The latest render, drawn by di-bitmap (no blob: URL, so CSP img-src doesn't apply). */
   @state()
-  private _url?: string;
+  private _blob?: Blob;
 
   @state()
   private _loading = false;
@@ -79,14 +80,6 @@ export class DiPreviewStripElement extends UmbLitElement {
 
     window.clearTimeout(this.#timer);
     this.#abort?.abort();
-    this.#revoke();
-  }
-
-  #revoke() {
-    if (this.#objectUrl) {
-      URL.revokeObjectURL(this.#objectUrl);
-      this.#objectUrl = undefined;
-    }
   }
 
   #schedule(template: DiTemplate) {
@@ -110,7 +103,7 @@ export class DiPreviewStripElement extends UmbLitElement {
       // Both of these used to be hard-coded - `contentKey` to undefined through a
       // `cond ? undefined : undefined`, and `useSampleData` to true - so picking a node in
       // Preview & test never reached the strip under the canvas.
-      const blob = await fetchPreview(
+      this._blob = await fetchPreview(
         template,
         {
           signal: this.#abort.signal,
@@ -119,10 +112,6 @@ export class DiPreviewStripElement extends UmbLitElement {
         },
         this.#context.getToken,
       );
-
-      this.#revoke();
-      this.#objectUrl = URL.createObjectURL(blob);
-      this._url = this.#objectUrl;
     } catch (error) {
       if ((error as Error)?.name === "AbortError") return;
 
@@ -164,8 +153,8 @@ export class DiPreviewStripElement extends UmbLitElement {
                   ${this._loading ? html`<uui-loader-bar></uui-loader-bar>` : nothing}
                   ${this._error
                     ? html`<span class="error" role="status">${this._error}</span>`
-                    : this._url
-                      ? html`<img src=${this._url} alt="Server-rendered preview of this template" />`
+                    : this._blob
+                      ? html`<di-bitmap .blob=${this._blob} label="Server-rendered preview of this template"></di-bitmap>`
                       : html`<span class="pending">Rendering…</span>`}
                 </div>
                 <di-preview-content-picker></di-preview-content-picker>
@@ -221,7 +210,9 @@ export class DiPreviewStripElement extends UmbLitElement {
       min-height: var(--di-preview-strip-body-min-height, 84px);
     }
 
-    img {
+    /* width: auto keeps the aspect ratio under max-height, as the <img> did. */
+    di-bitmap::part(canvas) {
+      width: auto;
       max-width: 100%;
       max-height: var(--di-preview-strip-image-max-height, 120px);
       border-radius: var(--uui-border-radius);
@@ -231,7 +222,7 @@ export class DiPreviewStripElement extends UmbLitElement {
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      img {
+      di-bitmap::part(canvas) {
         animation: fade 160ms ease-out;
       }
     }

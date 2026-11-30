@@ -33,6 +33,15 @@
 
 ### Changed
 
+- ⚠ **Text renders where the designer shows it, which can move existing images on regenerate.**
+  The anchor now positions the text box and *Align inside the box* positions each line inside it,
+  on the server as in the designer. Before, the server aligned the ink around the anchor point, so
+  text with a centre or right anchor, or with centre or right alignment in a set width, drew
+  somewhere other than the canvas showed. Templates that only use left anchors (top, middle or
+  bottom) with left alignment are unaffected. Any template that compensated for the
+  old behaviour, with values that looked wrong in the designer to come out right in the image,
+  will need those values put back to what the designer shows. Images already generated don't
+  change until they're regenerated.
 - **Native pickers.** Document types, the output folder, the base image and the preview page use
   Umbraco's own pickers and show what is chosen the way the rest of the backoffice does. The
   Overview dashboard keeps its counts and Needs attention; templates live in the tree.
@@ -117,6 +126,24 @@
 
 ### Fixed
 
+- **The server draws text inside the box it reports.** The *measured* overlay and layers
+  positioned relative to a text layer now use the same box the pixels are drawn in.
+- **The anchor grid and *Align inside the box* stay in step.** Picking a square sets the
+  alignment to its column, and changing the alignment moves the anchor to that column, so the
+  grid puts text where it shows. The box doesn't move either way.
+- **The designer places text in a fixed-height box where the render does.** It always drew the
+  text at the top; it now follows the anchor's row (top, middle or bottom), as the server does.
+- **Text without a width no longer wraps in the designer.** It wrapped at an invented 600 px while
+  the server draws it on one line, as wide as its content; the designer now does the same. Text
+  with a width breaks between words, not inside them, as the server does.
+- **Previews work under a strict Content Security Policy.** The designer's preview strip, the
+  Preview & test tab and the collection's thumbnails were `blob:` images, so a site whose
+  `img-src` did not allow `blob:` showed them broken. They're now drawn onto a canvas, which no CSP
+  directive governs, and need no site configuration.
+- **Changing a layer's anchor no longer moves it.** The inspector kept the box still only when
+  both width and height were set, so picking a centre or middle anchor on auto-height text jumped
+  it by half its width or height. Each axis is now kept still on its own, using the server's
+  measured size for an axis that's auto.
 - **Regeneration never actually attached the image.** It set the target property and called
   `Publish`, but Umbraco 17 refuses to publish content carrying unsaved in-memory changes
   (`FailedPublishUnsavedChanges`) — which is exactly what the property it had just set was. The

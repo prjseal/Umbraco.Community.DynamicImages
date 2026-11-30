@@ -164,15 +164,21 @@ public class TextFittingTests
     public void Fit_HandlesAWholeArticleQuickly()
     {
         var article = string.Join(' ', Enumerable.Range(0, 5_000).Select(i => $"word{i}"));
+        var font = Font();
+        var style = Style(3, TextOverflow.Ellipsis);
+
+        // Warm up first so JIT and first-layout costs aren't timed; a shared CI runner adds enough on its own.
+        TextFitting.Fit(article, font, style, wrappingWidth: 1020);
 
         var watch = System.Diagnostics.Stopwatch.StartNew();
-        var result = TextFitting.Fit(article, Font(), Style(3, TextOverflow.Ellipsis), wrappingWidth: 1020);
+        var result = TextFitting.Fit(article, font, style, wrappingWidth: 1020);
         watch.Stop();
 
         Assert.True(result.Truncated);
         Assert.EndsWith("\u2026", result.Text);
-        Assert.True(watch.ElapsedMilliseconds < 1_000,
-            $"fitting a 5,000-word body took {watch.ElapsedMilliseconds}ms; it should be well under a second");
+        // Bisection is a few hundred ms locally; trimming word by word would be ~30x that, so 3s still catches it.
+        Assert.True(watch.ElapsedMilliseconds < 3_000,
+            $"fitting a 5,000-word body took {watch.ElapsedMilliseconds}ms; it should be well under three seconds");
     }
 
     [Fact]

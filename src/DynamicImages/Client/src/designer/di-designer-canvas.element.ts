@@ -318,8 +318,8 @@ export class DiDesignerCanvasElement extends UmbLitElement {
   #sizeOf(layer: DiLayer, measured?: DiLayerBounds): Size {
     const element = this.renderRoot.querySelector<HTMLElement>(`di-layer-box[data-key="${layer.key}"]`);
 
-    // Badges with labels beside their icons have no honest client-side width, so the server's wins.
-    const measuredWidth = layer.type === "badges" && measured?.width ? measured.width : undefined;
+    // Badges and auto-width text take the server's measured width, as in di-layer-box.
+    const measuredWidth = (layer.type === "badges" || layer.type === "text") && measured?.width ? measured.width : undefined;
 
     return {
       width: layer.size.width ?? measuredWidth ?? this.#fallbackWidth(layer, element),
