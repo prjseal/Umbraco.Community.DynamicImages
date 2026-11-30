@@ -1,4 +1,4 @@
-import type { Anchor, DiPosition } from "../api/types.js";
+import type { Anchor, DiPosition, TextAlign } from "../api/types.js";
 
 /**
  * The client half of the anchor contract. Every function here mirrors
@@ -54,6 +54,18 @@ export function composeAnchor(axisXFactor: number, axisYFactor: number): Anchor 
   const row = axisYFactor < 0.25 ? 0 : axisYFactor < 0.75 ? 1 : 2;
 
   return ANCHORS[row * 3 + column];
+}
+
+/** The text alignment matching an anchor's column: left, centre or right. */
+export function alignForAnchor(anchor: Anchor): TextAlign {
+  const column = axisX(anchor);
+  return column === 0 ? "left" : column === 1 ? "right" : "centre";
+}
+
+/** The anchor in the same row whose column matches a text alignment. */
+export function anchorForAlign(anchor: Anchor, align: TextAlign): Anchor {
+  const column = align === "left" ? 0 : align === "right" ? 1 : 0.5;
+  return composeAnchor(column, axisY(anchor));
 }
 
 export interface Box {

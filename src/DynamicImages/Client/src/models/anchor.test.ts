@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { anchorToTopLeft, ANCHORS, axisX, axisY, composeAnchor, positionForTopLeft, reanchor, reanchorAxes, topLeftToAnchor } from "./anchor.js";
+import { alignForAnchor, anchorForAlign, anchorToTopLeft, ANCHORS, axisX, axisY, composeAnchor, positionForTopLeft, reanchor, reanchorAxes, topLeftToAnchor } from "./anchor.js";
 import fixtures from "./anchor-fixtures.json";
 
 /**
@@ -70,6 +70,23 @@ describe("anchor maths", () => {
     const original = { x: 60, y: 160, anchor: "topLeft" as const };
 
     expect(reanchorAxes(original, undefined, null, "middleCentre")).toEqual({ x: 60, y: 160, anchor: "middleCentre" });
+  });
+
+  it("maps an anchor's column to a text alignment", () => {
+    expect(["topLeft", "middleLeft", "bottomLeft"].map((a) => alignForAnchor(a as never))).toEqual(["left", "left", "left"]);
+    expect(["topCentre", "middleCentre", "bottomCentre"].map((a) => alignForAnchor(a as never))).toEqual(["centre", "centre", "centre"]);
+    expect(["topRight", "middleRight", "bottomRight"].map((a) => alignForAnchor(a as never))).toEqual(["right", "right", "right"]);
+  });
+
+  it("moves the anchor to the alignment's column and keeps its row", () => {
+    expect(anchorForAlign("bottomLeft", "right")).toBe("bottomRight");
+    expect(anchorForAlign("topRight", "centre")).toBe("topCentre");
+    expect(anchorForAlign("middleCentre", "left")).toBe("middleLeft");
+
+    // The two are inverses: an anchor's own alignment leaves it where it is.
+    for (const anchor of ANCHORS) {
+      expect(anchorForAlign(anchor, alignForAnchor(anchor))).toBe(anchor);
+    }
   });
 
   it("puts a box's top-left exactly where asked, for every anchor", () => {

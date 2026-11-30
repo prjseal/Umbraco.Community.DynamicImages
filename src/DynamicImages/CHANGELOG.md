@@ -36,9 +36,9 @@
 - ⚠ **Text renders where the designer shows it, which can move existing images on regenerate.**
   The anchor now positions the text box and *Align inside the box* positions each line inside it,
   on the server as in the designer. Before, the server aligned the ink around the anchor point, so
-  text with a centre, right, middle or bottom anchor, or with centre or right alignment in a set
-  width, or with a set height, drew somewhere other than the canvas showed. Templates that only
-  use top-left anchors with left alignment are unaffected. Any template that compensated for the
+  text with a centre or right anchor, or with centre or right alignment in a set width, drew
+  somewhere other than the canvas showed. Templates that only use left anchors (top, middle or
+  bottom) with left alignment are unaffected. Any template that compensated for the
   old behaviour, with values that looked wrong in the designer to come out right in the image,
   will need those values put back to what the designer shows. Images already generated don't
   change until they're regenerated.
@@ -128,6 +128,11 @@
 
 - **The server draws text inside the box it reports.** The *measured* overlay and layers
   positioned relative to a text layer now use the same box the pixels are drawn in.
+- **The anchor grid and *Align inside the box* stay in step.** Picking a square sets the
+  alignment to its column, and changing the alignment moves the anchor to that column, so the
+  grid puts text where it shows. The box doesn't move either way.
+- **The designer places text in a fixed-height box where the render does.** It always drew the
+  text at the top; it now follows the anchor's row (top, middle or bottom), as the server does.
 - **Text without a width no longer wraps in the designer.** It wrapped at an invented 600 px while
   the server draws it on one line, as wide as its content; the designer now does the same. Text
   with a width breaks between words, not inside them, as the server does.

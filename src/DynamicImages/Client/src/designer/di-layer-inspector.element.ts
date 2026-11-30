@@ -2,9 +2,9 @@ import { css, customElement, html, ifDefined, nothing, property, repeat } from "
 import { UmbLitElement } from "@umbraco-cms/backoffice/lit-element";
 import type {
   Anchor, DiBadgesLayer, DiFont, DiGradient, DiImageLayer, DiLayer, DiLayerBounds, DiProperty, DiRectLayer,
-  DiTemplate, DiTextLayer, PropertyClassification, RelativeEdge, ShapeKind,
+  DiTemplate, DiTextLayer, PropertyClassification, RelativeEdge, ShapeKind, TextAlign,
 } from "../api/types.js";
-import { reanchorAxes } from "../models/anchor.js";
+import { alignForAnchor, anchorForAlign, reanchorAxes } from "../models/anchor.js";
 import { canvasFill, withAlpha, type CanvasFill } from "../models/canvas-fill.js";
 import { createGradient } from "../models/layer-factories.js";
 import { addStop, effectiveStops, gradientCss, removeStop, reverseStops, withStops } from "../models/gradient-css.js";
@@ -603,7 +603,7 @@ export class DiLayerInspectorElement extends UmbLitElement {
           <uui-select
             .value=${style.textAlign}
             .options=${optionsFrom(["left", "centre", "right"], style.textAlign)}
-            @change=${(event: Event) => patchStyle({ textAlign: (event.target as HTMLSelectElement).value as never })}>
+            @change=${(event: Event) => this.#realign(layer, (event.target as HTMLSelectElement).value as TextAlign)}>
           </uui-select>
         </div>
 
@@ -1376,12 +1376,41 @@ export class DiLayerInspectorElement extends UmbLitElement {
 
   /** Changing the anchor must not move the layer - only change what x and y mean. */
   #reanchor(layer: DiLayer, anchor: Anchor) {
+    const position = this.#keepStill(layer, anchor);
+
+    // For text, the grid's column also sets the alignment, so a square puts the text in that spot.
+    if (layer.type === "text" && !isTracked(layer.position, "x")) {
+      this.#patch({ position, style: { ...layer.style, textAlign: alignForAnchor(anchor) } } as Partial<DiLayer>);
+      return;
+    }
+
+    this.#patch({ position } as Partial<DiLayer>);
+  }
+
+  /** Changing the alignment moves the grid's column to match, keeping the box still. */
+  #realign(layer: DiLayer, textAlign: TextAlign) {
+    if (layer.type !== "text") return;
+
+    const style = { ...layer.style, textAlign };
+
+    // A tracked X axis fixes the column, so only the text moves there.
+    if (isTracked(layer.position, "x")) {
+      this.#patch({ style } as Partial<DiLayer>);
+      return;
+    }
+
+    const position = this.#keepStill(layer, anchorForAlign(layer.position.anchor, textAlign));
+    this.#patch({ position, style } as Partial<DiLayer>);
+  }
+
+  /** The position for a new anchor that leaves the box where it is. */
+  #keepStill(layer: DiLayer, anchor: Anchor) {
     // Keep each axis still using its set size, or the server's measured size when auto.
     const measured = this.measured?.key === layer.key ? this.measured : undefined;
     const width = layer.size.width ?? measured?.width;
     const height = layer.size.height ?? measured?.height;
 
-    this.#patch({ position: reanchorAxes(layer.position, width, height, anchor) } as Partial<DiLayer>);
+    return reanchorAxes(layer.position, width, height, anchor);
   }
 
   #renderBehaviour(layer: DiLayer) {

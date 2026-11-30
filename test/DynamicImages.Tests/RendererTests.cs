@@ -1090,7 +1090,8 @@ public class RendererTests
 
     // ------------------------------------------------------------------ text box alignment
 
-    // The anchor positions the box (Size, or measured content when auto); alignment positions lines inside it.
+    // The anchor positions the box (Size, or measured content when auto) and, in a taller box, the
+    // text's row inside it; alignment positions lines horizontally inside it.
 
     private const float AlignX = 400;
     private const float AlignY = 300;
@@ -1154,9 +1155,10 @@ public class RendererTests
                 break;
         }
 
-        // Text hangs from the top of its box, as in the designer, however tall the box is.
+        // In a taller box, the text sits at the anchor's row: top, middle or bottom.
+        var expectedTop = boxTop + AnchorMath.AxisY(anchor) * (h - contentHeight) + topOffset;
         Assert.True(ink.Top >= boxTop - AlignTolerance, $"{label} - ink top should not rise above the box");
-        AssertWithin(boxTop + topOffset, ink.Top, $"{label} - ink should sit in the box's top line slot");
+        AssertWithin(expectedTop, ink.Top, $"{label} - ink should sit at the anchor's row inside the box");
 
         // Both the draw and the measure paths report that same box.
         foreach (var bounds in new[] { result.Bounds, result.Measured })

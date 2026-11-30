@@ -86,8 +86,8 @@ public sealed class TextLayerRenderer(IFontRegistry fontRegistry, ILogger<TextLa
         // where the layer actually goes, and the anchor component on that axis is the tracked edge.
         var position = context.PositionOf(text);
 
-        // The anchor positions the box and the alignment positions lines inside it. ImageSharp's own
-        // anchor alignment centres the ink block instead, so we lay out from the box's top-left.
+        // The anchor positions the box (and the text's row in a taller box); alignment positions lines
+        // across it. ImageSharp's own anchor alignment centres the ink block instead, so we lay out from the box.
         var options = new RichTextOptions(drawFont)
         {
             Origin = PointF.Empty,
@@ -115,7 +115,10 @@ public sealed class TextLayerRenderer(IFontRegistry fontRegistry, ILogger<TextLa
         var width = text.Size.Width ?? advance.Width;
         var height = text.Size.Height ?? advance.Height;
         var (left, top) = AnchorMath.ToTopLeft(position, width, height);
-        options.Origin = new PointF(left, top);
+
+        // In a box taller than the text, the anchor's row places the text: top, middle or bottom.
+        var offsetY = AnchorMath.AxisY(position.Anchor) * (height - advance.Height);
+        options.Origin = new PointF(left, top + offsetY);
 
         var bounds = new LayerBounds(
             text.Key,

@@ -2,7 +2,7 @@ import { css, customElement, html, nothing, property, repeat, state } from "@umb
 import { classMap, styleMap } from "@umbraco-cms/backoffice/external/lit";
 import { UmbLitElement } from "@umbraco-cms/backoffice/lit-element";
 import type { DiLayer, DiLayerBounds, DiPosition } from "../api/types.js";
-import { anchorToTopLeft, type Box } from "../models/anchor.js";
+import { anchorToTopLeft, axisY, type Box } from "../models/anchor.js";
 import { gradientCss } from "../models/gradient-css.js";
 import { isTracked } from "../models/relative-layout.js";
 import { clipPathFor } from "../models/shape-geometry.js";
@@ -149,6 +149,18 @@ export class DiLayerBoxElement extends UmbLitElement {
     return { x: topLeft.x, y: topLeft.y, width, height };
   }
 
+  /** In a fixed-height text box, the anchor's row places the text (top, middle or bottom), as the server does. */
+  #textRow(): Record<string, string> {
+    if (this.layer.type !== "text" || this.#heightIsAuto) return {};
+
+    const row = axisY(this.#position.anchor);
+    return {
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: row === 0 ? "flex-start" : row === 1 ? "flex-end" : "center",
+    };
+  }
+
   /** True when the layer's height is whatever its content needs, rather than a fixed number. */
   get #heightIsAuto(): boolean {
     return this.layer.size.height === null || this.layer.size.height === undefined;
@@ -272,6 +284,7 @@ export class DiLayerBoxElement extends UmbLitElement {
           ...(this.#heightIsAuto
             ? { minHeight: `${box.height * this.scale}px`, overflow: "visible" }
             : { height: `${box.height * this.scale}px` }),
+          ...this.#textRow(),
           opacity: String(this.layer.opacity),
           ...this.#turn(box),
         })}

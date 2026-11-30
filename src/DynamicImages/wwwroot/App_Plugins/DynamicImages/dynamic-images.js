@@ -1,9 +1,9 @@
-var Yr = (e) => {
+var Hr = (e) => {
   throw TypeError(e);
 };
-var gs = (e, t, i) => t.has(e) || Yr("Cannot " + i);
-var c = (e, t, i) => (gs(e, t, "read from private field"), i ? i.call(e) : t.get(e)), $ = (e, t, i) => t.has(e) ? Yr("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), v = (e, t, i, a) => (gs(e, t, "write to private field"), a ? a.call(e, i) : t.set(e, i), i), I = (e, t, i) => (gs(e, t, "access private method"), i);
-var vs = (e, t, i, a) => ({
+var vs = (e, t, i) => t.has(e) || Hr("Cannot " + i);
+var c = (e, t, i) => (vs(e, t, "read from private field"), i ? i.call(e) : t.get(e)), $ = (e, t, i) => t.has(e) ? Hr("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), v = (e, t, i, a) => (vs(e, t, "write to private field"), a ? a.call(e, i) : t.set(e, i), i), C = (e, t, i) => (vs(e, t, "access private method"), i);
+var bs = (e, t, i, a) => ({
   set _(o) {
     v(e, t, o, i);
   },
@@ -11,36 +11,36 @@ var vs = (e, t, i, a) => ({
     return c(e, t, a);
   }
 });
-import { UmbSubmittableWorkspaceContextBase as dh, UmbEntityWorkspaceDataManager as ph, UmbSubmitWorkspaceAction as ya, UmbEntityNamedDetailWorkspaceContextBase as Mn, UMB_WORKSPACE_CONTEXT as hh, UmbEntityDetailWorkspaceContextBase as mh, UmbWorkspaceActionBase as yh } from "@umbraco-cms/backoffice/workspace";
-import { UmbContextToken as ot, UmbContextConsumerController as fh } from "@umbraco-cms/backoffice/context-api";
-import { UmbDetailRepositoryBase as Wa, UmbItemRepositoryBase as Sc, UmbItemServerDataSourceBase as Ec, UmbRepositoryBase as Ue } from "@umbraco-cms/backoffice/repository";
-import { UmbDetailStoreBase as Na, UmbItemStoreBase as Ic } from "@umbraco-cms/backoffice/store";
-import { UmbId as Cc } from "@umbraco-cms/backoffice/id";
-import { UMB_BOOLEAN_VALUE_TYPE as gh, UMB_DATE_TIME_VALUE_TYPE as vh } from "@umbraco-cms/backoffice/value-type";
-import { nothing as h, html as r, css as M, state as m, customElement as A, property as f, query as bh, ifDefined as fa, repeat as se, classMap as Ln, styleMap as V } from "@umbraco-cms/backoffice/external/lit";
+import { UmbSubmittableWorkspaceContextBase as mh, UmbEntityWorkspaceDataManager as yh, UmbSubmitWorkspaceAction as ga, UmbEntityNamedDetailWorkspaceContextBase as Mn, UMB_WORKSPACE_CONTEXT as fh, UmbEntityDetailWorkspaceContextBase as gh, UmbWorkspaceActionBase as vh } from "@umbraco-cms/backoffice/workspace";
+import { UmbContextToken as ot, UmbContextConsumerController as bh } from "@umbraco-cms/backoffice/context-api";
+import { UmbDetailRepositoryBase as Wa, UmbItemRepositoryBase as Ic, UmbItemServerDataSourceBase as Cc, UmbRepositoryBase as Ue } from "@umbraco-cms/backoffice/repository";
+import { UmbDetailStoreBase as Na, UmbItemStoreBase as Oc } from "@umbraco-cms/backoffice/store";
+import { UmbId as Ac } from "@umbraco-cms/backoffice/id";
+import { UMB_BOOLEAN_VALUE_TYPE as _h, UMB_DATE_TIME_VALUE_TYPE as wh } from "@umbraco-cms/backoffice/value-type";
+import { nothing as h, html as r, css as M, state as m, customElement as F, property as f, query as $h, ifDefined as va, repeat as ne, classMap as Ln, styleMap as V } from "@umbraco-cms/backoffice/external/lit";
 import { UmbLitElement as R } from "@umbraco-cms/backoffice/lit-element";
-import { UmbTreeServerDataSourceBase as Oc, UmbTreeRepositoryBase as Ac } from "@umbraco-cms/backoffice/tree";
+import { UmbTreeServerDataSourceBase as Fc, UmbTreeRepositoryBase as Pc } from "@umbraco-cms/backoffice/tree";
 import { UMB_ACTION_EVENT_CONTEXT as st } from "@umbraco-cms/backoffice/action";
-import { UmbRequestReloadChildrenOfEntityEvent as ni, UmbRequestReloadStructureForEntityEvent as zn, UmbEntityActionBase as ri } from "@umbraco-cms/backoffice/entity-action";
+import { UmbRequestReloadChildrenOfEntityEvent as ri, UmbRequestReloadStructureForEntityEvent as zn, UmbEntityActionBase as li } from "@umbraco-cms/backoffice/entity-action";
 import { UMB_NOTIFICATION_CONTEXT as Y } from "@umbraco-cms/backoffice/notification";
-import { UmbEntityCreateOptionActionBase as Fc } from "@umbraco-cms/backoffice/entity-create-option-action";
-import { UMB_AUTH_CONTEXT as Ce } from "@umbraco-cms/backoffice/auth";
-import { umbOpenModal as Wn, UMB_DISCARD_CHANGES_MODAL as _h, umbConfirmModal as Pc, UmbModalToken as Rc, UmbModalBaseElement as Mc } from "@umbraco-cms/backoffice/modal";
+import { UmbEntityCreateOptionActionBase as Rc } from "@umbraco-cms/backoffice/entity-create-option-action";
+import { UMB_AUTH_CONTEXT as Oe } from "@umbraco-cms/backoffice/auth";
+import { umbOpenModal as Wn, UMB_DISCARD_CHANGES_MODAL as xh, umbConfirmModal as Mc, UmbModalToken as Lc, UmbModalBaseElement as zc } from "@umbraco-cms/backoffice/modal";
 import "@umbraco-cms/backoffice/external/uui";
 import { UMB_ENTITY_CONTEXT as Nn } from "@umbraco-cms/backoffice/entity";
-import { UmbDefaultCollectionContext as Lc } from "@umbraco-cms/backoffice/collection";
-import { UmbSelectedEvent as zc, UmbDeselectedEvent as Wc } from "@umbraco-cms/backoffice/event";
-import { UmbConditionBase as wh } from "@umbraco-cms/backoffice/extension-registry";
-import { UMB_SECTION_CONTEXT as $h } from "@umbraco-cms/backoffice/section";
+import { UmbDefaultCollectionContext as Wc } from "@umbraco-cms/backoffice/collection";
+import { UmbSelectedEvent as Nc, UmbDeselectedEvent as Uc } from "@umbraco-cms/backoffice/event";
+import { UmbConditionBase as Th } from "@umbraco-cms/backoffice/extension-registry";
+import { UMB_SECTION_CONTEXT as kh } from "@umbraco-cms/backoffice/section";
 import "@umbraco-cms/backoffice/document-type";
 import "@umbraco-cms/backoffice/media";
-import { UmbArrayState as Hi, UmbStringState as Gr, UmbObjectState as Hr, UmbBooleanState as Ja, UmbNumberState as xh } from "@umbraco-cms/backoffice/observable-api";
-import { UmbPropertyActionBase as Th } from "@umbraco-cms/backoffice/property-action";
-import { UMB_PROPERTY_CONTEXT as kh } from "@umbraco-cms/backoffice/property";
-import { UMB_DOCUMENT_WORKSPACE_CONTEXT as Dh } from "@umbraco-cms/backoffice/document";
-import { UmbTextStyles as Sh } from "@umbraco-cms/backoffice/style";
-import { tryExecute as Eh } from "@umbraco-cms/backoffice/resources";
-const is = "dynamic-images", as = "di-template", Ls = "di:templates-changed", Ih = "/umbraco/management/api/v1/dynamic-images";
+import { UmbArrayState as Ji, UmbStringState as Xr, UmbObjectState as Jr, UmbBooleanState as Za, UmbNumberState as Dh } from "@umbraco-cms/backoffice/observable-api";
+import { UmbPropertyActionBase as Sh } from "@umbraco-cms/backoffice/property-action";
+import { UMB_PROPERTY_CONTEXT as Eh } from "@umbraco-cms/backoffice/property";
+import { UMB_DOCUMENT_WORKSPACE_CONTEXT as Ih } from "@umbraco-cms/backoffice/document";
+import { UmbTextStyles as Ch } from "@umbraco-cms/backoffice/style";
+import { tryExecute as Oh } from "@umbraco-cms/backoffice/resources";
+const os = "dynamic-images", ss = "di-template", zs = "di:templates-changed", Ah = "/umbraco/management/api/v1/dynamic-images";
 class ei extends Error {
   constructor(t, i, a) {
     super(t), this.status = i, this.detail = a, this.name = "DiApiError";
@@ -51,11 +51,11 @@ async function g(e, t, i) {
   a && o.set("Authorization", `Bearer ${a}`);
   let s = i == null ? void 0 : i.body;
   (i == null ? void 0 : i.json) !== void 0 && (o.set("Content-Type", "application/json"), s = JSON.stringify(i.json));
-  const n = await fetch(`${Ih}${e}`, { ...i, headers: o, body: s });
-  if (!n.ok) throw await Ch(n);
+  const n = await fetch(`${Ah}${e}`, { ...i, headers: o, body: s });
+  if (!n.ok) throw await Fh(n);
   return n;
 }
-async function Ch(e) {
+async function Fh(e) {
   let t = `Request failed (${e.status})`, i;
   try {
     const a = await e.json();
@@ -65,111 +65,111 @@ async function Ch(e) {
   return new ei(t, e.status, i);
 }
 const T = async (e) => e.json();
-async function Oh(e) {
+async function Ph(e) {
   const t = await g("/templates?take=500", e);
   return (await T(t)).items;
 }
-const Un = async (e, t) => T(await g(`/templates/${e}`, t)), Ah = async (e, t) => T(await g("/templates", t, { method: "POST", json: e })), Fh = async (e, t) => T(await g(`/templates/${e.key}`, t, { method: "PUT", json: e }));
-async function Ph(e, t) {
+const Un = async (e, t) => T(await g(`/templates/${e}`, t)), Rh = async (e, t) => T(await g("/templates", t, { method: "POST", json: e })), Mh = async (e, t) => T(await g(`/templates/${e.key}`, t, { method: "PUT", json: e }));
+async function Lh(e, t) {
   await g(`/templates/${e}`, t, { method: "DELETE" });
 }
-const Rh = async (e, t, i) => T(await g(`/templates/${e}/duplicate`, i, { method: "POST", json: { targetKey: t } })), Mh = async (e, t, i) => T(await g(`/templates/${e}/enabled`, i, { method: "PUT", json: { isEnabled: t } }));
-async function Lh(e, t) {
+const zh = async (e, t, i) => T(await g(`/templates/${e}/duplicate`, i, { method: "POST", json: { targetKey: t } })), Wh = async (e, t, i) => T(await g(`/templates/${e}/enabled`, i, { method: "PUT", json: { isEnabled: t } }));
+async function Nh(e, t) {
   return (await g(`/templates/${e}/export`, t)).blob();
 }
-const zh = async (e, t, i, a = null) => T(await g("/templates/import", i, { method: "POST", json: { json: e, mode: t, parentKey: a } }));
-function os(e, t, i, a) {
+const Uh = async (e, t, i, a = null) => T(await g("/templates/import", i, { method: "POST", json: { json: e, mode: t, parentKey: a } }));
+function ns(e, t, i, a) {
   const o = new URLSearchParams({ skip: String(e), take: String(t) });
   return i && o.set("foldersOnly", "true"), a && o.set("parentKey", a), o.toString();
 }
-const Xr = async (e, t, i, a) => T(await g(`/tree/root?${os(e, t, i)}`, a)), Wh = async (e, t, i, a, o) => T(await g(`/tree/children?${os(t, i, a, e)}`, o)), Nh = async (e, t) => T(await g(`/tree/ancestors?descendantKey=${encodeURIComponent(e)}`, t));
-async function ss(e, t) {
+const Zr = async (e, t, i, a) => T(await g(`/tree/root?${ns(e, t, i)}`, a)), Bh = async (e, t, i, a, o) => T(await g(`/tree/children?${ns(t, i, a, e)}`, o)), jh = async (e, t) => T(await g(`/tree/ancestors?descendantKey=${encodeURIComponent(e)}`, t));
+async function rs(e, t) {
   if (e.length === 0) return [];
   const i = new URLSearchParams();
   for (const a of e) i.append("key", a);
   return T(await g(`/item?${i}`, t));
 }
-async function Uh(e, t) {
+async function Kh(e, t) {
   const i = new URLSearchParams({ skip: String(e.skip ?? 0), take: String(e.take ?? 100) });
   return e.parentKey && i.set("parentKey", e.parentKey), e.filter && i.set("filter", e.filter), e.orderBy && i.set("orderBy", e.orderBy), T(await g(`/collection/templates?${i}`, t));
 }
-async function Bh(e, t, i) {
+async function Vh(e, t, i) {
   return (await g(`/templates/${e}/thumbnail?width=${t}`, i)).blob();
 }
-const jh = async (e, t) => T(await g("/folders", t, { method: "POST", json: e })), Kh = async (e, t) => T(await g(`/folders/${e}`, t)), Vh = async (e, t, i) => T(await g(`/folders/${e}`, i, { method: "PUT", json: { name: t } }));
-async function Nc(e, t) {
+const qh = async (e, t) => T(await g("/folders", t, { method: "POST", json: e })), Yh = async (e, t) => T(await g(`/folders/${e}`, t)), Gh = async (e, t, i) => T(await g(`/folders/${e}`, i, { method: "PUT", json: { name: t } }));
+async function Bc(e, t) {
   await g(`/folders/${e}`, t, { method: "DELETE" });
 }
-async function qh(e, t, i) {
+async function Hh(e, t, i) {
   await g(`/templates/${e}/move`, i, { method: "PUT", json: { targetKey: t } });
 }
-async function Yh(e, t, i) {
+async function Xh(e, t, i) {
   await g(`/folders/${e}/move`, i, { method: "PUT", json: { targetKey: t } });
 }
-async function Gh(e, t, i) {
+async function Jh(e, t, i) {
   await g("/tree/bulk-move", i, { method: "PUT", json: { keys: e, targetKey: t } });
 }
-const Hh = async (e, t, i) => T(await g("/templates/bulk-duplicate", i, { method: "POST", json: { keys: e, targetKey: t } }));
-async function Xh(e, t, i) {
+const Zh = async (e, t, i) => T(await g("/templates/bulk-duplicate", i, { method: "POST", json: { keys: e, targetKey: t } }));
+async function Qh(e, t, i) {
   await g("/tree/sort", i, { method: "PUT", json: { parentKey: e, sorting: t } });
 }
-const zs = async (e) => T(await g("/fonts", e)), Jh = async (e, t) => T(await g(`/fonts/${e}`, t));
-async function Zh(e, t, i = {}) {
+const Ws = async (e) => T(await g("/fonts", e)), em = async (e, t) => T(await g(`/fonts/${e}`, t));
+async function tm(e, t, i = {}) {
   const a = new FormData();
   return a.append("file", e), i.familyKey && a.append("familyKey", i.familyKey), i.parentKey && a.append("parentKey", i.parentKey), T(await g("/fonts", t, { method: "POST", body: a }));
 }
-const Qh = async (e, t, i = {}) => T(await g("/fonts/register-path", t, { method: "POST", json: { path: e, ...i } })), em = async (e, t, i = {}) => T(await g("/fonts/register-web", t, { method: "POST", json: { ...e, ...i } })), tm = async (e, t) => T(await g(`/fonts/${e}/refresh`, t, { method: "POST" })), im = async (e, t, i, a, o) => T(await g(`/fonts/${e}`, a, {
+const im = async (e, t, i = {}) => T(await g("/fonts/register-path", t, { method: "POST", json: { path: e, ...i } })), am = async (e, t, i = {}) => T(await g("/fonts/register-web", t, { method: "POST", json: { ...e, ...i } })), om = async (e, t) => T(await g(`/fonts/${e}/refresh`, t, { method: "POST" })), sm = async (e, t, i, a, o) => T(await g(`/fonts/${e}`, a, {
   method: "PUT",
   json: { familyName: t, styles: i, weight: (o == null ? void 0 : o.weight) ?? null, isItalic: (o == null ? void 0 : o.isItalic) ?? null }
 }));
-async function Uc(e, t) {
+async function jc(e, t) {
   await g(`/fonts/${e}`, t, { method: "DELETE" });
 }
-async function am(e, t) {
+async function nm(e, t) {
   return (await g(`/fonts/${e}/file`, t)).arrayBuffer();
 }
-const Jr = async (e, t, i, a) => T(await g(`/fonts/tree/root?${os(e, t, i)}`, a)), om = async (e, t, i, a, o) => T(await g(`/fonts/tree/children?${os(t, i, a, e)}`, o)), sm = async (e, t) => T(await g(`/fonts/tree/ancestors?descendantKey=${encodeURIComponent(e)}`, t));
-async function ns(e, t) {
+const Qr = async (e, t, i, a) => T(await g(`/fonts/tree/root?${ns(e, t, i)}`, a)), rm = async (e, t, i, a, o) => T(await g(`/fonts/tree/children?${ns(t, i, a, e)}`, o)), lm = async (e, t) => T(await g(`/fonts/tree/ancestors?descendantKey=${encodeURIComponent(e)}`, t));
+async function ls(e, t) {
   if (e.length === 0) return [];
   const i = new URLSearchParams();
   for (const a of e) i.append("key", a);
   return T(await g(`/fonts/item?${i}`, t));
 }
-async function nm(e, t) {
+async function cm(e, t) {
   const i = new URLSearchParams({ skip: String(e.skip ?? 0), take: String(e.take ?? 100) });
   return e.parentKey && i.set("parentKey", e.parentKey), e.filter && i.set("filter", e.filter), T(await g(`/fonts/collection?${i}`, t));
 }
-const Bc = async (e, t, i, a) => T(await g(`/fonts/${e}/references?skip=${t}&take=${i}`, a));
-async function rm(e, t, i, a) {
+const Kc = async (e, t, i, a) => T(await g(`/fonts/${e}/references?skip=${t}&take=${i}`, a));
+async function um(e, t, i, a) {
   const o = new URLSearchParams({ skip: String(t), take: String(i) });
   for (const s of e) o.append("key", s);
   return T(await g(`/fonts/are-referenced?${o}`, a));
 }
-const lm = async (e, t) => T(await g("/fonts/folders", t, { method: "POST", json: e })), cm = async (e, t) => T(await g(`/fonts/folders/${e}`, t)), um = async (e, t, i) => T(await g(`/fonts/folders/${e}`, i, { method: "PUT", json: { name: t } }));
-async function jc(e, t) {
+const dm = async (e, t) => T(await g("/fonts/folders", t, { method: "POST", json: e })), pm = async (e, t) => T(await g(`/fonts/folders/${e}`, t)), hm = async (e, t, i) => T(await g(`/fonts/folders/${e}`, i, { method: "PUT", json: { name: t } }));
+async function Vc(e, t) {
   await g(`/fonts/folders/${e}`, t, { method: "DELETE" });
 }
-const dm = async (e, t) => T(await g(`/fonts/families/${e}`, t)), pm = async (e, t, i) => T(await g(`/fonts/families/${e}`, i, { method: "PUT", json: { name: t } }));
-async function Kc(e, t) {
+const mm = async (e, t) => T(await g(`/fonts/families/${e}`, t)), ym = async (e, t, i) => T(await g(`/fonts/families/${e}`, i, { method: "PUT", json: { name: t } }));
+async function qc(e, t) {
   await g(`/fonts/families/${e}`, t, { method: "DELETE" });
 }
-async function hm(e, t, i) {
+async function fm(e, t, i) {
   await g(`/fonts/families/${e}/move`, i, { method: "PUT", json: { targetKey: t } });
 }
-async function mm(e, t, i) {
+async function gm(e, t, i) {
   await g(`/fonts/folders/${e}/move`, i, { method: "PUT", json: { targetKey: t } });
 }
-async function ym(e, t, i) {
+async function vm(e, t, i) {
   await g("/fonts/tree/sort", i, { method: "PUT", json: { parentKey: e, sorting: t } });
 }
-async function fm(e, t, i) {
+async function bm(e, t, i) {
   await g("/fonts/tree/bulk-move", i, { method: "PUT", json: { keys: e, targetKey: t } });
 }
-const Vc = async (e) => T(await g("/document-types", e)), gm = async (e, t) => T(await g(`/document-types/${encodeURIComponent(e)}/properties`, t)), vm = async (e, t, i) => T(await g(
+const Yc = async (e) => T(await g("/document-types", e)), _m = async (e, t) => T(await g(`/document-types/${encodeURIComponent(e)}/properties`, t)), wm = async (e, t, i) => T(await g(
   `/document-types/${encodeURIComponent(e)}/properties/${encodeURIComponent(t)}/linked`,
   i
 ));
-async function qc(e, t, i) {
+async function Gc(e, t, i) {
   return (await g("/preview", i, {
     method: "POST",
     signal: t.signal,
@@ -181,7 +181,7 @@ async function qc(e, t, i) {
     }
   })).blob();
 }
-const Yc = async (e, t, i) => T(await g("/preview/layout", i, {
+const Hc = async (e, t, i) => T(await g("/preview/layout", i, {
   method: "POST",
   signal: t.signal,
   json: {
@@ -189,41 +189,41 @@ const Yc = async (e, t, i) => T(await g("/preview/layout", i, {
     contentKey: t.contentKey ?? null,
     useSampleData: t.useSampleData ?? !1
   }
-})), Gc = async (e, t) => T(await g(`/media/${e}/image-info`, t)), Bn = async (e, t) => T(await g(`/documents/${e}/regenerate`, t, { method: "POST" })), Hc = async (e, t, i) => T(await g(`/templates/${e}/regenerate`, i, { method: "POST", json: { onlyMissing: t } })), bm = async (e, t) => T(await g(`/jobs/${e}`, t));
-async function _m(e, t) {
+})), Xc = async (e, t) => T(await g(`/media/${e}/image-info`, t)), Bn = async (e, t) => T(await g(`/documents/${e}/regenerate`, t, { method: "POST" })), Jc = async (e, t, i) => T(await g(`/templates/${e}/regenerate`, i, { method: "POST", json: { onlyMissing: t } })), $m = async (e, t) => T(await g(`/jobs/${e}`, t));
+async function xm(e, t) {
   await g(`/jobs/${e}/cancel`, t, { method: "POST" });
 }
-const wm = async (e, t) => T(await g(`/templates/${e}/usage`, t)), Xc = async (e) => T(await g("/health", e)), $m = async (e) => T(await g("/sync/status", e)), xm = async (e) => T(await g("/sync/export", e, { method: "POST" })), Tm = async (e) => T(await g("/sync/import", e, { method: "POST" }));
+const Tm = async (e, t) => T(await g(`/templates/${e}/usage`, t)), Zc = async (e) => T(await g("/health", e)), km = async (e) => T(await g("/sync/status", e)), Dm = async (e) => T(await g("/sync/export", e, { method: "POST" })), Sm = async (e) => T(await g("/sync/import", e, { method: "POST" }));
 function Ua(e) {
-  const t = `section/${is}/workspace/${as}/edit/${e}`;
+  const t = `section/${os}/workspace/${ss}/edit/${e}`;
   return new URL(t, document.baseURI).pathname;
 }
-function km(e) {
+function Em(e) {
   const t = e ? `/parent/${e.entityType}/${e.unique ?? "null"}` : "";
-  return new URL(`section/${is}/workspace/${as}/create${t}`, document.baseURI).pathname;
+  return new URL(`section/${os}/workspace/${ss}/create${t}`, document.baseURI).pathname;
 }
 function ti(e, t) {
   const i = t ? `/edit/${t}` : "";
-  return new URL(`section/${is}/workspace/${e}${i}`, document.baseURI).pathname;
+  return new URL(`section/${os}/workspace/${e}${i}`, document.baseURI).pathname;
 }
-function Dm(e) {
-  return new URL(`section/${is}/dashboard/${e}`, document.baseURI).pathname;
+function Im(e) {
+  return new URL(`section/${os}/dashboard/${e}`, document.baseURI).pathname;
 }
 function jn() {
-  window.dispatchEvent(new CustomEvent(Ls));
+  window.dispatchEvent(new CustomEvent(zs));
 }
-const rs = () => crypto.randomUUID();
-function ls(e) {
+const cs = () => crypto.randomUUID();
+function us(e) {
   return {
     x: Math.round(e.x ?? e.template.canvas.width / 2),
     y: Math.round(e.y ?? e.template.canvas.height / 2)
   };
 }
-function Jc(e, t, i) {
-  const { x: a, y: o } = ls(e);
+function Qc(e, t, i) {
+  const { x: a, y: o } = us(e);
   return {
     type: "text",
-    key: rs(),
+    key: cs(),
     name: t,
     isVisible: !0,
     isLocked: !1,
@@ -251,11 +251,11 @@ function Jc(e, t, i) {
     }
   };
 }
-function Zc(e, t, i) {
-  const { x: a, y: o } = ls(e);
+function eu(e, t, i) {
+  const { x: a, y: o } = us(e);
   return {
     type: "image",
-    key: rs(),
+    key: cs(),
     name: t,
     isVisible: !0,
     isLocked: !1,
@@ -270,11 +270,11 @@ function Zc(e, t, i) {
     border: null
   };
 }
-function Qc(e, t, i) {
-  const { x: a, y: o } = ls(e);
+function tu(e, t, i) {
+  const { x: a, y: o } = us(e);
   return {
     type: "badges",
-    key: rs(),
+    key: cs(),
     name: t,
     isVisible: !0,
     isLocked: !1,
@@ -304,7 +304,7 @@ function Qc(e, t, i) {
     }
   };
 }
-const ga = {
+const ba = {
   rectangle: { label: "Rectangle", icon: "icon-shape-rectangle-horizontal", shape: "rectangle", size: { width: 400, height: 200 }, cornerRadius: 0 },
   roundedRectangle: {
     label: "Rounded rectangle",
@@ -318,12 +318,12 @@ const ga = {
   polygon: { label: "Polygon", icon: "icon-shape-hexagon", shape: "polygon", size: { width: 220, height: 220 }, sides: 6 },
   triangle: { label: "Triangle", icon: "icon-shape-triangle", shape: "polygon", size: { width: 220, height: 200 }, sides: 3 },
   star: { label: "Star", icon: "icon-star", shape: "star", size: { width: 220, height: 220 }, sides: 5, innerRatio: 0.5 }
-}, Sm = Object.keys(ga);
-function Em(e, t = "Shape", i = "rectangle") {
-  const { x: a, y: o } = ls(e), s = ga[i] ?? ga.rectangle;
+}, Cm = Object.keys(ba);
+function Om(e, t = "Shape", i = "rectangle") {
+  const { x: a, y: o } = us(e), s = ba[i] ?? ba.rectangle;
   return {
     type: "rect",
-    key: rs(),
+    key: cs(),
     name: t === "Shape" ? s.label : t,
     isVisible: !0,
     isLocked: !1,
@@ -342,7 +342,7 @@ function Em(e, t = "Shape", i = "rectangle") {
     ...s.lockAspect ? { lockAspect: !0 } : {}
   };
 }
-function Im(e) {
+function Am(e) {
   switch (e) {
     case "media":
       return "image";
@@ -357,25 +357,25 @@ function Im(e) {
       return "text";
   }
 }
-function Cm(e, t) {
+function Fm(e, t) {
   if (e.classification === "boolean")
     return { kind: "condition", propertyAlias: e.alias, propertyName: e.name };
-  switch (Im(e.classification)) {
+  switch (Am(e.classification)) {
     case "image":
-      return { kind: "layer", layer: Zc(t, e.name, e.alias) };
+      return { kind: "layer", layer: eu(t, e.name, e.alias) };
     case "badges":
-      return { kind: "layer", layer: Qc(t, e.name, e.alias) };
+      return { kind: "layer", layer: tu(t, e.name, e.alias) };
     default:
-      return { kind: "layer", layer: Jc(t, e.name, Om(e)) };
+      return { kind: "layer", layer: Qc(t, e.name, Pm(e)) };
   }
 }
-function Om(e) {
+function Pm(e) {
   return e.alias === "name" ? { kind: "nodeName" } : e.alias === "readingTime" ? { kind: "readingTime", propertyAlias: "mainContent" } : e.classification === "date" ? { kind: "date", propertyAlias: e.alias, format: "d MMMM yyyy" } : { kind: "property", propertyAlias: e.alias };
 }
-function eu() {
+function iu() {
   return { kind: "linear", from: "#000000CC", to: "#00000000", angle: 180, centreX: 0.5, centreY: 0.5 };
 }
-function Am(e) {
+function Rm(e) {
   return {
     schemaVersion: 2,
     key: crypto.randomUUID(),
@@ -399,7 +399,7 @@ function Am(e) {
     updatedUtc: (/* @__PURE__ */ new Date(0)).toISOString()
   };
 }
-const tu = [
+const au = [
   "topLeft",
   "topCentre",
   "topRight",
@@ -410,7 +410,7 @@ const tu = [
   "bottomCentre",
   "bottomRight"
 ];
-function va(e) {
+function Ui(e) {
   switch (e) {
     case "topLeft":
     case "middleLeft":
@@ -424,7 +424,7 @@ function va(e) {
       return 1;
   }
 }
-function ba(e) {
+function ii(e) {
   switch (e) {
     case "topLeft":
     case "topCentre":
@@ -438,110 +438,117 @@ function ba(e) {
       return 1;
   }
 }
-function Ws(e, t) {
+function Ao(e, t) {
   const i = e < 0.25 ? 0 : e < 0.75 ? 1 : 2, a = t < 0.25 ? 0 : t < 0.75 ? 1 : 2;
-  return tu[a * 3 + i];
+  return au[a * 3 + i];
 }
-function cs(e, t, i) {
+function Mm(e) {
+  const t = Ui(e);
+  return t === 0 ? "left" : t === 1 ? "right" : "centre";
+}
+function Lm(e, t) {
+  return Ao(t === "left" ? 0 : t === "right" ? 1 : 0.5, ii(e));
+}
+function ds(e, t, i) {
   return {
-    x: e.x - t * va(e.anchor),
-    y: e.y - i * ba(e.anchor)
+    x: e.x - t * Ui(e.anchor),
+    y: e.y - i * ii(e.anchor)
   };
 }
 function Kn(e, t, i, a, o) {
   return {
-    x: e + i * va(o),
-    y: t + a * ba(o)
+    x: e + i * Ui(o),
+    y: t + a * ii(o)
   };
 }
-function Fm(e, t, i, a) {
-  const o = cs(e, t, i), s = Kn(o.x, o.y, t, i, a);
+function zm(e, t, i, a) {
+  const o = ds(e, t, i), s = Kn(o.x, o.y, t, i, a);
   return { ...e, x: Math.round(s.x), y: Math.round(s.y), anchor: a };
 }
-function Pm(e, t, i, a) {
-  const o = Fm(e, t || 0, i || 0, a);
+function Wm(e, t, i, a) {
+  const o = zm(e, t || 0, i || 0, a);
   return {
     ...o,
     x: t ? o.x : e.x,
     y: i ? o.y : e.y
   };
 }
-function Rm(e, t) {
+function Nm(e, t) {
   const i = Kn(e.x, e.y, e.width, e.height, t.anchor);
   return { ...t, x: Math.round(i.x), y: Math.round(i.y) };
 }
-function iu(e) {
+function ou(e) {
   let t = e % 360;
   return t > 180 ? t -= 360 : t <= -180 && (t += 360), t === 0 ? 0 : t;
 }
-function mi(e, t, i, a, o) {
+function yi(e, t, i, a, o) {
   if (o === 0) return { x: e, y: t };
   const s = o * Math.PI / 180, n = Math.cos(s), l = Math.sin(s), p = e - i, y = t - a;
   return { x: i + p * n - y * l, y: a + p * l + y * n };
 }
-function Mm(e, t, i, a, o) {
-  return mi(e, t, i, a, -o);
+function Um(e, t, i, a, o) {
+  return yi(e, t, i, a, -o);
 }
-function au(e, t, i, a) {
+function su(e, t, i, a) {
   if (a === 0) return e;
   const o = [
-    mi(e.x, e.y, t, i, a),
-    mi(e.x + e.width, e.y, t, i, a),
-    mi(e.x + e.width, e.y + e.height, t, i, a),
-    mi(e.x, e.y + e.height, t, i, a)
+    yi(e.x, e.y, t, i, a),
+    yi(e.x + e.width, e.y, t, i, a),
+    yi(e.x + e.width, e.y + e.height, t, i, a),
+    yi(e.x, e.y + e.height, t, i, a)
   ], s = Math.min(...o.map((y) => y.x)), n = Math.max(...o.map((y) => y.x)), l = Math.min(...o.map((y) => y.y)), p = Math.max(...o.map((y) => y.y));
   return { x: s, y: l, width: n - s, height: p - l };
 }
-const Lm = 10;
-function ze(e, t) {
+const Bm = 10;
+function Te(e, t) {
   return t === "x" ? !!e.relativeX : !!e.relativeY;
 }
-function ou(e) {
+function nu(e) {
   return !!e.relativeX || !!e.relativeY;
 }
-function Oo(e, t) {
+function Fo(e, t) {
   return t === "x" ? e.relativeX : e.relativeY;
 }
-function Zr(e) {
+function el(e) {
   return e === "below" || e === "above";
 }
-function Qr(e) {
+function tl(e) {
   const t = [];
   return e.relativeX && t.push(e.relativeX), e.relativeY && t.push(e.relativeY), t;
 }
-function zm(e) {
+function jm(e) {
   const t = /* @__PURE__ */ new Map();
   for (const i of e)
     t.has(i.key) || t.set(i.key, i);
   return t;
 }
-function Wm(e, t) {
+function Km(e, t) {
   const i = t.get(e);
   if (!i) return !1;
-  const a = /* @__PURE__ */ new Set(), o = Qr(i.position).map((s) => s.layerKey);
+  const a = /* @__PURE__ */ new Set(), o = tl(i.position).map((s) => s.layerKey);
   for (; o.length > 0; ) {
     const s = o.pop();
     if (s === e) return !0;
     if (a.has(s)) continue;
     a.add(s);
     const n = t.get(s);
-    n && o.push(...Qr(n.position).map((l) => l.layerKey));
+    n && o.push(...tl(n.position).map((l) => l.layerKey));
   }
   return !1;
 }
-function Nm(e, t, i) {
+function Vm(e, t, i) {
   const a = e.position;
-  if (!ou(a)) return a;
-  if (Wm(e.key, t))
+  if (!nu(a)) return a;
+  if (Km(e.key, t))
     return { x: a.x, y: a.y, anchor: a.anchor };
-  let o = a.x, s = a.y, n = va(a.anchor), l = ba(a.anchor);
-  const p = el(e, a.relativeX, !1, t, i);
+  let o = a.x, s = a.y, n = Ui(a.anchor), l = ii(a.anchor);
+  const p = il(e, a.relativeX, !1, t, i);
   p && (o = p.coordinate, n = p.factor);
-  const y = el(e, a.relativeY, !0, t, i);
-  return y && (s = y.coordinate, l = y.factor), { x: o, y: s, anchor: Ws(n, l) };
+  const y = il(e, a.relativeY, !0, t, i);
+  return y && (s = y.coordinate, l = y.factor), { x: o, y: s, anchor: Ao(n, l) };
 }
-function el(e, t, i, a, o) {
-  if (!t || Zr(t.edge) !== i) return;
+function il(e, t, i, a, o) {
+  if (!t || el(t.edge) !== i) return;
   const s = /* @__PURE__ */ new Set([e.key]);
   let n = t.layerKey;
   for (; !s.has(n); ) {
@@ -561,21 +568,21 @@ function el(e, t, i, a, o) {
           return { coordinate: p.x - t.gap, factor: 1 };
       }
     const y = i ? l.position.relativeY : l.position.relativeX;
-    if (!y || Zr(y.edge) !== i) return;
+    if (!y || el(y.edge) !== i) return;
     n = y.layerKey;
   }
 }
-function Um(e, t, i) {
-  const a = zm(e), o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Set(), n = (l) => {
+function qm(e, t, i) {
+  const a = jm(e), o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Set(), n = (l) => {
     const p = o.get(l.key);
     if (p) return p;
     let y;
-    s.has(l.key) ? y = { x: l.position.x, y: l.position.y, anchor: l.position.anchor } : (s.add(l.key), y = Nm(l, a, (de) => {
+    s.has(l.key) ? y = { x: l.position.x, y: l.position.y, anchor: l.position.anchor } : (s.add(l.key), y = Vm(l, a, (de) => {
       const we = a.get(de);
       return we && !i(we) ? n(we).extent : void 0;
     }), s.delete(l.key));
-    const S = t(l), E = cs(y, S.width, S.height), z = { x: E.x, y: E.y, width: S.width, height: S.height }, Ae = { position: y, box: z, extent: au(z, y.x, y.y, l.rotation ?? 0) };
-    return o.set(l.key, Ae), Ae;
+    const S = t(l), E = ds(y, S.width, S.height), z = { x: E.x, y: E.y, width: S.width, height: S.height }, Fe = { position: y, box: z, extent: su(z, y.x, y.y, l.rotation ?? 0) };
+    return o.set(l.key, Fe), Fe;
   };
   for (const l of e) n(l);
   return o;
@@ -585,20 +592,20 @@ function Ns(e, t, i) {
     ...e,
     relativeX: null,
     x: i ? Math.round(i.x) : e.x,
-    anchor: i ? Ws(va(i.anchor), ba(e.anchor)) : e.anchor
+    anchor: i ? Ao(Ui(i.anchor), ii(e.anchor)) : e.anchor
   } : {
     ...e,
     relativeY: null,
     y: i ? Math.round(i.y) : e.y,
-    anchor: i ? Ws(va(e.anchor), ba(i.anchor)) : e.anchor
+    anchor: i ? Ao(Ui(e.anchor), ii(i.anchor)) : e.anchor
   };
 }
-var pe, Ve, Pe, yt;
-class Bm {
+var pe, Ve, Re, yt;
+class Ym {
   constructor(t = 100) {
     $(this, pe, []);
     $(this, Ve, []);
-    $(this, Pe, 0);
+    $(this, Re, 0);
     $(this, yt);
     this.limit = t;
   }
@@ -610,21 +617,21 @@ class Bm {
   }
   /** Records the state *before* a change. Ignored inside a transaction, which already took one. */
   push(t) {
-    c(this, Pe) > 0 || (c(this, pe).push(structuredClone(t)), c(this, pe).length > this.limit && c(this, pe).shift(), v(this, Ve, []));
+    c(this, Re) > 0 || (c(this, pe).push(structuredClone(t)), c(this, pe).length > this.limit && c(this, pe).shift(), v(this, Ve, []));
   }
   /**
    * Starts a coalesced change. Nested calls are counted, so a drag that internally begins another
    * transaction still ends up as one undo entry.
    */
   begin(t) {
-    c(this, Pe) === 0 && v(this, yt, structuredClone(t)), vs(this, Pe)._++;
+    c(this, Re) === 0 && v(this, yt, structuredClone(t)), bs(this, Re)._++;
   }
   /**
    * Ends it. <paramref name="changed"/> false discards the snapshot, so a click that selected a
    * layer without moving it does not leave an empty undo step behind.
    */
   end(t = !0) {
-    c(this, Pe) !== 0 && (vs(this, Pe)._--, !(c(this, Pe) > 0) && (t && c(this, yt) !== void 0 && (c(this, pe).push(c(this, yt)), c(this, pe).length > this.limit && c(this, pe).shift(), v(this, Ve, [])), v(this, yt, void 0)));
+    c(this, Re) !== 0 && (bs(this, Re)._--, !(c(this, Re) > 0) && (t && c(this, yt) !== void 0 && (c(this, pe).push(c(this, yt)), c(this, pe).length > this.limit && c(this, pe).shift(), v(this, Ve, [])), v(this, yt, void 0)));
   }
   undo(t) {
     const i = c(this, pe).pop();
@@ -637,67 +644,67 @@ class Bm {
       return c(this, pe).push(structuredClone(t)), i;
   }
   clear() {
-    v(this, pe, []), v(this, Ve, []), v(this, Pe, 0), v(this, yt, void 0);
+    v(this, pe, []), v(this, Ve, []), v(this, Re, 0), v(this, yt, void 0);
   }
 }
-pe = new WeakMap(), Ve = new WeakMap(), Pe = new WeakMap(), yt = new WeakMap();
-const Us = 3, jm = (e) => Km(e), tl = (e, t) => e.slice(0, Math.max(0, t)).join("."), Km = (e) => (e ?? "").split(".").map((t) => t.trim()).filter((t) => t.length > 0), Vm = "Page";
-function qm(e) {
-  return e.isSystem ? Vm : e.tab ? `${e.tab} › ${e.group}` : e.group;
+pe = new WeakMap(), Ve = new WeakMap(), Re = new WeakMap(), yt = new WeakMap();
+const Us = 3, Gm = (e) => Hm(e), al = (e, t) => e.slice(0, Math.max(0, t)).join("."), Hm = (e) => (e ?? "").split(".").map((t) => t.trim()).filter((t) => t.length > 0), Xm = "Page";
+function Jm(e) {
+  return e.isSystem ? Xm : e.tab ? `${e.tab} › ${e.group}` : e.group;
 }
-const li = (e) => e ?? Number.MAX_SAFE_INTEGER;
-function Ym(e) {
-  return e.map((t, i) => ({ property: t, index: i })).sort((t, i) => Number(i.property.isSystem) - Number(t.property.isSystem) || li(t.property.tabSortOrder) - li(i.property.tabSortOrder) || li(t.property.groupSortOrder) - li(i.property.groupSortOrder) || li(t.property.sortOrder) - li(i.property.sortOrder) || t.index - i.index).map(({ property: t }) => t);
+const ci = (e) => e ?? Number.MAX_SAFE_INTEGER;
+function Zm(e) {
+  return e.map((t, i) => ({ property: t, index: i })).sort((t, i) => Number(i.property.isSystem) - Number(t.property.isSystem) || ci(t.property.tabSortOrder) - ci(i.property.tabSortOrder) || ci(t.property.groupSortOrder) - ci(i.property.groupSortOrder) || ci(t.property.sortOrder) - ci(i.property.sortOrder) || t.index - i.index).map(({ property: t }) => t);
 }
-function Gm(e, t) {
-  const i = Ym(e).map((a) => ({
+function Qm(e, t) {
+  const i = Zm(e).map((a) => ({
     name: a.name,
     value: a.alias,
-    group: qm(a),
+    group: Jm(a),
     selected: a.alias === t
   }));
   return i.push({ name: "- none -", value: "", selected: !t }), t && !e.some((a) => a.alias === t) && i.push({ name: `${t} (not in this list)`, value: t, selected: !0 }), i;
 }
-function Hm(e, t) {
+function ey(e, t) {
   return t === "all" || e.length === 0 ? "Property on the linked item" : `Property on the linked ${e.join(" or ")}`;
 }
-const Xm = "DynamicImages.Workspace.Template", Jm = 12, il = 36;
-var ki, ft, Kt, Vt, Di, qt, Si, Ei, Yt, gt, Ii, qe, Ci, Oi, he, Aa, Gt, Re, Ht, k, su, Ai, Fi, Bs, js, Ks, je, zt, Vs, ro, nu, ru, lu, qs;
-class Zm extends dh {
+const ty = "DynamicImages.Workspace.Template", iy = 12, ol = 36;
+var Di, ft, Kt, Vt, Si, qt, Ei, Ii, Yt, gt, Ci, qe, Oi, Ai, he, Aa, Gt, Me, Ht, k, ru, Fi, Pi, Bs, js, Ks, je, zt, Vs, lo, lu, cu, uu, qs;
+class ay extends mh {
   constructor(i) {
-    super(i, Xm);
+    super(i, ty);
     $(this, k);
-    $(this, ki);
+    $(this, Di);
     $(this, ft);
     $(this, Kt);
     $(this, Vt);
-    $(this, Di);
-    $(this, qt);
     $(this, Si);
+    $(this, qt);
     $(this, Ei);
+    $(this, Ii);
     $(this, Yt);
     $(this, gt);
-    $(this, Ii);
-    $(this, qe);
     $(this, Ci);
+    $(this, qe);
     $(this, Oi);
+    $(this, Ai);
     $(this, he);
     $(this, Aa);
     $(this, Gt);
-    $(this, Re);
+    $(this, Me);
     $(this, Ht);
-    $(this, Ai);
     $(this, Fi);
-    this._data = new ph(this), this.template = this._data.current, v(this, ki, new Hi([], (a) => a.key)), this.layers = c(this, ki).asObservable(), v(this, ft, new Gr(void 0)), this.selectedLayerKey = c(this, ft).asObservable(), v(this, Kt, new Hi([], (a) => a.alias)), this.properties = c(this, Kt).asObservable(), v(this, Vt, new Hr({})), this.linkedProperties = c(this, Vt).asObservable(), v(this, Di, new Hr({})), this.linkedCaptions = c(this, Di).asObservable(), v(this, qt, new Hi([], (a) => a.key)), this.fonts = c(this, qt).asObservable(), v(this, Si, new Hi([], (a) => a.key)), this.serverBounds = c(this, Si).asObservable(), v(this, Ei, new Hi([], (a) => `${a.code}:${a.layerKey ?? ""}:${a.message}`)), this.issues = c(this, Ei).asObservable(), v(this, Yt, new Gr(void 0)), this.sampleContentKey = c(this, Yt).asObservable(), v(this, gt, new Ja(!0)), this.useSampleData = c(this, gt).asObservable(), v(this, Ii, new xh(1)), this.zoom = c(this, Ii).asObservable(), v(this, qe, new Ja(!0)), this.loading = c(this, qe).asObservable(), this.unique = this._data.createObservablePartOfCurrent((a) => a == null ? void 0 : a.key), v(this, Ci, new Ja(!1)), this.canUndo = c(this, Ci).asObservable(), v(this, Oi, new Ja(!1)), this.canRedo = c(this, Oi).asObservable(), v(this, he, new Bm()), v(this, Re, !1), v(this, Ht, !1), this.getHasUnpersistedChanges = () => this._data.getHasUnpersistedChanges(), v(this, Ai, async (a) => {
+    $(this, Pi);
+    this._data = new yh(this), this.template = this._data.current, v(this, Di, new Ji([], (a) => a.key)), this.layers = c(this, Di).asObservable(), v(this, ft, new Xr(void 0)), this.selectedLayerKey = c(this, ft).asObservable(), v(this, Kt, new Ji([], (a) => a.alias)), this.properties = c(this, Kt).asObservable(), v(this, Vt, new Jr({})), this.linkedProperties = c(this, Vt).asObservable(), v(this, Si, new Jr({})), this.linkedCaptions = c(this, Si).asObservable(), v(this, qt, new Ji([], (a) => a.key)), this.fonts = c(this, qt).asObservable(), v(this, Ei, new Ji([], (a) => a.key)), this.serverBounds = c(this, Ei).asObservable(), v(this, Ii, new Ji([], (a) => `${a.code}:${a.layerKey ?? ""}:${a.message}`)), this.issues = c(this, Ii).asObservable(), v(this, Yt, new Xr(void 0)), this.sampleContentKey = c(this, Yt).asObservable(), v(this, gt, new Za(!0)), this.useSampleData = c(this, gt).asObservable(), v(this, Ci, new Dh(1)), this.zoom = c(this, Ci).asObservable(), v(this, qe, new Za(!0)), this.loading = c(this, qe).asObservable(), this.unique = this._data.createObservablePartOfCurrent((a) => a == null ? void 0 : a.key), v(this, Oi, new Za(!1)), this.canUndo = c(this, Oi).asObservable(), v(this, Ai, new Za(!1)), this.canRedo = c(this, Ai).asObservable(), v(this, he, new Ym()), v(this, Me, !1), v(this, Ht, !1), this.getHasUnpersistedChanges = () => this._data.getHasUnpersistedChanges(), v(this, Fi, async (a) => {
       const o = a.detail;
-      if (c(this, Ht) || !(o != null && o.url) || !I(this, k, su).call(this, o.url) || !this.getHasUnpersistedChanges()) return !0;
+      if (c(this, Ht) || !(o != null && o.url) || !C(this, k, ru).call(this, o.url) || !this.getHasUnpersistedChanges()) return !0;
       a.preventDefault();
       try {
-        return await Wn(this, _h), v(this, Ht, !0), window.history.pushState({}, "", o.url instanceof URL ? o.url.href : o.url), !0;
+        return await Wn(this, xh), v(this, Ht, !0), window.history.pushState({}, "", o.url instanceof URL ? o.url.href : o.url), !0;
       } catch {
         return !1;
       }
-    }), v(this, Fi, (a) => {
+    }), v(this, Pi, (a) => {
       this.getHasUnpersistedChanges() && (a.preventDefault(), a.returnValue = "");
     }), this.getToken = () => {
       var a;
@@ -710,7 +717,7 @@ class Zm extends dh {
         // Create… on a folder in the tree: the same shape as core's create routes, so the new
         // template is saved into the folder it was started from.
         path: "create/parent/:parentEntityType/:parentUnique",
-        component: () => Promise.resolve().then(() => Ts),
+        component: () => Promise.resolve().then(() => ks),
         setup: (a, o) => {
           const s = o.match.params.parentUnique;
           return this.createScaffold(void 0, s && s !== "null" ? s : null);
@@ -718,74 +725,74 @@ class Zm extends dh {
       },
       {
         path: "create",
-        component: () => Promise.resolve().then(() => Ts),
+        component: () => Promise.resolve().then(() => ks),
         setup: () => this.createScaffold()
       },
       {
         // `:unique` rather than `:key` so this workspace's route reads like every other one in
         // the backoffice, and so anything matching on the conventional param name finds it.
         path: "edit/:unique",
-        component: () => Promise.resolve().then(() => Ts),
+        component: () => Promise.resolve().then(() => ks),
         setup: (a, o) => this.load(o.match.params.unique)
       },
       {
         path: "",
         redirectTo: "create"
       }
-    ]), this.consumeContext(Ce, (a) => {
+    ]), this.consumeContext(Oe, (a) => {
       v(this, Aa, a);
     }), this.consumeContext(Y, (a) => {
       v(this, Gt, a);
-    }), window.addEventListener("willchangestate", c(this, Ai)), window.addEventListener("beforeunload", c(this, Fi)), this.observe(this._data.createObservablePartOfCurrent((a) => a == null ? void 0 : a.name), (a) => {
+    }), window.addEventListener("willchangestate", c(this, Fi)), window.addEventListener("beforeunload", c(this, Pi)), this.observe(this._data.createObservablePartOfCurrent((a) => a == null ? void 0 : a.name), (a) => {
       this.view.setTitle(a || "New template");
     });
   }
   /** True until the first successful save. `isNew` itself is an observable on the base class. */
   get isUnsaved() {
-    return c(this, Re);
+    return c(this, Me);
   }
   // ------------------------------------------------------------------ loading
   async load(i) {
-    c(this, qe).setValue(!0), v(this, Re, !1);
+    c(this, qe).setValue(!0), v(this, Me, !1);
     try {
       const a = await Un(i, this.getToken);
-      I(this, k, zt).call(this, a, { resetHistory: !0, persist: !0 }), I(this, k, ru).call(this), this.setIsNew(!1), await I(this, k, Bs).call(this, a);
+      C(this, k, zt).call(this, a, { resetHistory: !0, persist: !0 }), C(this, k, cu).call(this), this.setIsNew(!1), await C(this, k, Bs).call(this, a);
     } catch (a) {
-      I(this, k, qs).call(this, "This template could not be loaded", a);
+      C(this, k, qs).call(this, "This template could not be loaded", a);
     } finally {
       c(this, qe).setValue(!1);
     }
   }
   async createScaffold(i = "New template", a = null) {
-    c(this, qe).setValue(!0), v(this, Re, !0), I(this, k, zt).call(this, { ...Am(i), parentKey: a }, { resetHistory: !0, persist: !0 }), this.setIsNew(!0), await I(this, k, Bs).call(this, this._data.getCurrent()), c(this, qe).setValue(!1);
+    c(this, qe).setValue(!0), v(this, Me, !0), C(this, k, zt).call(this, { ...Rm(i), parentKey: a }, { resetHistory: !0, persist: !0 }), this.setIsNew(!0), await C(this, k, Bs).call(this, this._data.getCurrent()), c(this, qe).setValue(!1);
   }
   async reloadProperties() {
     const i = this._data.getCurrent();
     if (!i) return;
-    const a = await I(this, k, Ks).call(this, i.docTypeAliases);
-    c(this, Kt).setValue(a), c(this, Vt).setValue(await I(this, k, js).call(this, i.docTypeAliases, a));
+    const a = await C(this, k, Ks).call(this, i.docTypeAliases);
+    c(this, Kt).setValue(a), c(this, Vt).setValue(await C(this, k, js).call(this, i.docTypeAliases, a));
   }
   async reloadFonts() {
-    c(this, qt).setValue(await zs(this.getToken).catch(() => []));
+    c(this, qt).setValue(await Ws(this.getToken).catch(() => []));
   }
   updateTemplateFields(i) {
-    I(this, k, je).call(this, (a) => ({ ...a, ...i }));
+    C(this, k, je).call(this, (a) => ({ ...a, ...i }));
   }
   updateCanvas(i) {
-    I(this, k, je).call(this, (a) => ({ ...a, canvas: { ...a.canvas, ...i } }));
+    C(this, k, je).call(this, (a) => ({ ...a, canvas: { ...a.canvas, ...i } }));
   }
   updateOutput(i) {
-    I(this, k, je).call(this, (a) => ({ ...a, output: { ...a.output, ...i } }));
+    C(this, k, je).call(this, (a) => ({ ...a, output: { ...a.output, ...i } }));
   }
   updateTrigger(i) {
-    I(this, k, je).call(this, (a) => ({ ...a, trigger: { ...a.trigger, ...i } }));
+    C(this, k, je).call(this, (a) => ({ ...a, trigger: { ...a.trigger, ...i } }));
   }
   addLayer(i, a = !0) {
-    I(this, k, je).call(this, (o) => ({ ...o, layers: [...o.layers, i] })), a && this.selectLayer(i.key);
+    C(this, k, je).call(this, (o) => ({ ...o, layers: [...o.layers, i] })), a && this.selectLayer(i.key);
   }
   /** A shallow merge onto one layer. Nested objects are replaced wholesale by design. */
   updateLayer(i, a) {
-    I(this, k, je).call(this, (o) => ({
+    C(this, k, je).call(this, (o) => ({
       ...o,
       layers: o.layers.map((s) => s.key === i ? { ...s, ...a } : s)
     }));
@@ -797,12 +804,12 @@ class Zm extends dh {
    * stored coordinates.
    */
   removeLayer(i, a) {
-    I(this, k, je).call(this, (o) => ({
+    C(this, k, je).call(this, (o) => ({
       ...o,
       layers: o.layers.filter((s) => s.key !== i).map((s) => {
         var l, p;
         let n = s.position;
-        return ((l = Oo(n, "x")) == null ? void 0 : l.layerKey) === i && (n = Ns(n, "x", a == null ? void 0 : a.get(s.key))), ((p = Oo(n, "y")) == null ? void 0 : p.layerKey) === i && (n = Ns(n, "y", a == null ? void 0 : a.get(s.key))), n === s.position ? s : { ...s, position: n };
+        return ((l = Fo(n, "x")) == null ? void 0 : l.layerKey) === i && (n = Ns(n, "x", a == null ? void 0 : a.get(s.key))), ((p = Fo(n, "y")) == null ? void 0 : p.layerKey) === i && (n = Ns(n, "y", a == null ? void 0 : a.get(s.key))), n === s.position ? s : { ...s, position: n };
       })
     })), c(this, ft).getValue() === i && this.selectLayer(void 0);
   }
@@ -821,7 +828,7 @@ class Zm extends dh {
   }
   /** Moves a layer to an index in the array, which is its z-order. */
   moveLayer(i, a) {
-    I(this, k, je).call(this, (o) => {
+    C(this, k, je).call(this, (o) => {
       const s = [...o.layers], n = s.findIndex((p) => p.key === i);
       if (n < 0) return o;
       const [l] = s.splice(n, 1);
@@ -849,26 +856,26 @@ class Zm extends dh {
     i && c(this, he).begin(i);
   }
   endTransaction(i = !0) {
-    c(this, he).end(i), I(this, k, Vs).call(this);
+    c(this, he).end(i), C(this, k, Vs).call(this);
   }
   undo() {
     const i = this._data.getCurrent();
     if (!i) return;
     const a = c(this, he).undo(i);
-    a && I(this, k, zt).call(this, a);
+    a && C(this, k, zt).call(this, a);
   }
   redo() {
     const i = this._data.getCurrent();
     if (!i) return;
     const a = c(this, he).redo(i);
-    a && I(this, k, zt).call(this, a);
+    a && C(this, k, zt).call(this, a);
   }
   // ------------------------------------------------------------------ preview state
   setServerBounds(i) {
-    c(this, Si).setValue(i);
+    c(this, Ei).setValue(i);
   }
   setIssues(i) {
-    c(this, Ei).setValue(i);
+    c(this, Ii).setValue(i);
   }
   /**
    * The page previews render against, or undefined for sample data. One value for the whole
@@ -876,13 +883,13 @@ class Zm extends dh {
    * remembered per template, so coming back to it does not mean choosing again.
    */
   setSampleContentKey(i) {
-    c(this, Yt).setValue(i), c(this, gt).setValue(!i), I(this, k, nu).call(this, i);
+    c(this, Yt).setValue(i), c(this, gt).setValue(!i), C(this, k, lu).call(this, i);
   }
   setUseSampleData(i) {
     c(this, gt).setValue(i);
   }
   setZoom(i) {
-    c(this, Ii).setValue(Math.max(0.1, Math.min(4, i)));
+    c(this, Ci).setValue(Math.max(0.1, Math.min(4, i)));
   }
   // ------------------------------------------------------------------ saving
   async submit() {
@@ -890,27 +897,27 @@ class Zm extends dh {
     const i = this._data.getCurrent();
     if (!i) throw new Error("There is nothing to save.");
     try {
-      const s = c(this, Re) ? await Ah(i, this.getToken) : await Fh(i, this.getToken);
-      I(this, k, zt).call(this, s.template, { resetHistory: !0, persist: !0 });
-      const n = c(this, Re);
-      v(this, Re, !1), this.setIsNew(!1), jn(), await I(this, k, lu).call(this, s.template, n), (a = c(this, Gt)) == null || a.peek("positive", {
+      const s = c(this, Me) ? await Rh(i, this.getToken) : await Mh(i, this.getToken);
+      C(this, k, zt).call(this, s.template, { resetHistory: !0, persist: !0 });
+      const n = c(this, Me);
+      v(this, Me, !1), this.setIsNew(!1), jn(), await C(this, k, uu).call(this, s.template, n), (a = c(this, Gt)) == null || a.peek("positive", {
         data: { message: `'${s.template.name}' saved.` }
       });
       for (const l of s.warnings)
         (o = c(this, Gt)) == null || o.peek("warning", { data: { message: l.message } });
       n && window.history.replaceState({}, "", Ua(s.template.key));
     } catch (s) {
-      throw I(this, k, qs).call(this, "The template could not be saved", s), s;
+      throw C(this, k, qs).call(this, "The template could not be saved", s), s;
     }
   }
   resetState() {
     super.resetState(), this._data.clear(), v(this, Ht, !1);
   }
   destroy() {
-    window.removeEventListener("willchangestate", c(this, Ai)), window.removeEventListener("beforeunload", c(this, Fi)), c(this, he).clear(), super.destroy();
+    window.removeEventListener("willchangestate", c(this, Fi)), window.removeEventListener("beforeunload", c(this, Pi)), c(this, he).clear(), super.destroy();
   }
 }
-ki = new WeakMap(), ft = new WeakMap(), Kt = new WeakMap(), Vt = new WeakMap(), Di = new WeakMap(), qt = new WeakMap(), Si = new WeakMap(), Ei = new WeakMap(), Yt = new WeakMap(), gt = new WeakMap(), Ii = new WeakMap(), qe = new WeakMap(), Ci = new WeakMap(), Oi = new WeakMap(), he = new WeakMap(), Aa = new WeakMap(), Gt = new WeakMap(), Re = new WeakMap(), Ht = new WeakMap(), k = new WeakSet(), /**
+Di = new WeakMap(), ft = new WeakMap(), Kt = new WeakMap(), Vt = new WeakMap(), Si = new WeakMap(), qt = new WeakMap(), Ei = new WeakMap(), Ii = new WeakMap(), Yt = new WeakMap(), gt = new WeakMap(), Ci = new WeakMap(), qe = new WeakMap(), Oi = new WeakMap(), Ai = new WeakMap(), he = new WeakMap(), Aa = new WeakMap(), Gt = new WeakMap(), Me = new WeakMap(), Ht = new WeakMap(), k = new WeakSet(), /**
  * True when the new URL leaves this workspace. Switching between the four workspace views keeps
  * the workspace's own path as a prefix (`…/edit/<key>/view/<pathname>`), so this is false for
  * those and the editor is never prompted for moving between Design and Preview & test.
@@ -924,40 +931,40 @@ ki = new WeakMap(), ft = new WeakMap(), Kt = new WeakMap(), Vt = new WeakMap(), 
  * did nothing on exactly the navigations it exists for, while passing every test that
  * dispatched the event by hand.
  */
-su = function(i) {
+ru = function(i) {
   return !(i instanceof URL ? i.href : i).includes(this.routes.getActiveLocalPath());
-}, Ai = new WeakMap(), Fi = new WeakMap(), Bs = async function(i) {
+}, Fi = new WeakMap(), Pi = new WeakMap(), Bs = async function(i) {
   const [a, o] = await Promise.all([
-    zs(this.getToken).catch(() => []),
-    I(this, k, Ks).call(this, i.docTypeAliases)
+    Ws(this.getToken).catch(() => []),
+    C(this, k, Ks).call(this, i.docTypeAliases)
   ]);
-  c(this, qt).setValue(a), c(this, Kt).setValue(o), c(this, Vt).setValue(await I(this, k, js).call(this, i.docTypeAliases, o));
+  c(this, qt).setValue(a), c(this, Kt).setValue(o), c(this, Vt).setValue(await C(this, k, js).call(this, i.docTypeAliases, o));
 }, js = async function(i, a) {
   const o = {}, s = {};
   if (i.length === 0) return o;
-  let n = a.filter((p) => p.classification === "content").slice(0, Jm).map((p) => p.alias), l = 0;
-  for (let p = 1; p <= Us && n.length > 0 && l < il; p++) {
-    const y = n.slice(0, il - l);
+  let n = a.filter((p) => p.classification === "content").slice(0, iy).map((p) => p.alias), l = 0;
+  for (let p = 1; p <= Us && n.length > 0 && l < ol; p++) {
+    const y = n.slice(0, ol - l);
     l += y.length;
     const S = await Promise.all(y.map(async (E) => {
-      var Yi;
+      var Hi;
       const z = await Promise.all(
-        i.map((ne) => vm(ne, E, this.getToken).catch(() => null))
-      ), Ae = /* @__PURE__ */ new Map();
-      for (const ne of z.flatMap((ut) => (ut == null ? void 0 : ut.properties) ?? []))
-        Ae.has(ne.alias) || Ae.set(ne.alias, ne);
-      const de = z.filter((ne) => ne !== null), we = [...new Set(de.flatMap((ne) => ne.targetDocTypes.map((ut) => ut.name)))], Pt = de.some((ne) => ne.inference === "all") ? "all" : (Yi = de[0]) == null ? void 0 : Yi.inference;
-      return { prefix: E, properties: [...Ae.values()], caption: Hm(we, Pt) };
+        i.map((re) => wm(re, E, this.getToken).catch(() => null))
+      ), Fe = /* @__PURE__ */ new Map();
+      for (const re of z.flatMap((ut) => (ut == null ? void 0 : ut.properties) ?? []))
+        Fe.has(re.alias) || Fe.set(re.alias, re);
+      const de = z.filter((re) => re !== null), we = [...new Set(de.flatMap((re) => re.targetDocTypes.map((ut) => ut.name)))], Pt = de.some((re) => re.inference === "all") ? "all" : (Hi = de[0]) == null ? void 0 : Hi.inference;
+      return { prefix: E, properties: [...Fe.values()], caption: ey(we, Pt) };
     }));
     n = [];
     for (const E of S)
       E.properties.length !== 0 && (o[E.prefix] = E.properties, s[E.prefix] = E.caption, p < Us && n.push(...E.properties.filter((z) => z.classification === "content" && !z.isSystem).map((z) => `${E.prefix}.${z.alias}`)));
   }
-  return c(this, Di).setValue(s), o;
+  return c(this, Si).setValue(s), o;
 }, Ks = async function(i) {
   if (i.length === 0) return [];
   const a = await Promise.all(
-    i.map((s) => gm(s, this.getToken).catch(() => []))
+    i.map((s) => _m(s, this.getToken).catch(() => []))
   ), o = /* @__PURE__ */ new Map();
   for (const s of a.flat())
     o.has(s.alias) || o.set(s.alias, s);
@@ -972,37 +979,37 @@ je = function(i, a = !0) {
   if (!o) return;
   a && c(this, he).push(o);
   const s = i(structuredClone(o));
-  I(this, k, zt).call(this, s);
+  C(this, k, zt).call(this, s);
 }, /**
  * `persist` marks this template as the saved state too. Both halves get the *same* object, so
  * the JSON comparison behind `getHasUnpersistedChanges()` cannot report a false positive.
  */
 zt = function(i, a) {
-  a != null && a.resetHistory && c(this, he).clear(), this._data.setCurrent(i), a != null && a.persist && this._data.setPersisted(i), c(this, ki).setValue(i.layers), I(this, k, Vs).call(this);
+  a != null && a.resetHistory && c(this, he).clear(), this._data.setCurrent(i), a != null && a.persist && this._data.setPersisted(i), c(this, Di).setValue(i.layers), C(this, k, Vs).call(this);
 }, Vs = function() {
-  c(this, Ci).setValue(c(this, he).canUndo), c(this, Oi).setValue(c(this, he).canRedo);
-}, ro = function() {
+  c(this, Oi).setValue(c(this, he).canUndo), c(this, Ai).setValue(c(this, he).canRedo);
+}, lo = function() {
   var i;
   return `di:sample-node:${((i = this._data.getCurrent()) == null ? void 0 : i.key) ?? "new"}`;
-}, nu = function(i) {
+}, lu = function(i) {
   try {
-    i ? localStorage.setItem(I(this, k, ro).call(this), JSON.stringify({ key: i })) : localStorage.removeItem(I(this, k, ro).call(this));
+    i ? localStorage.setItem(C(this, k, lo).call(this), JSON.stringify({ key: i })) : localStorage.removeItem(C(this, k, lo).call(this));
   } catch {
   }
 }, /** Accepts the older remembered shape too, which stored the whole picked item. */
-ru = function() {
+cu = function() {
   let i;
   try {
-    const a = localStorage.getItem(I(this, k, ro).call(this));
+    const a = localStorage.getItem(C(this, k, lo).call(this));
     i = a ? JSON.parse(a).key : void 0;
   } catch {
     i = void 0;
   }
   c(this, Yt).setValue(i), c(this, gt).setValue(!i);
-}, lu = async function(i, a) {
+}, uu = async function(i, a) {
   const o = await this.getContext(st).catch(() => {
   });
-  o && (a ? o.dispatchEvent(new ni({
+  o && (a ? o.dispatchEvent(new ri({
     entityType: i.parentKey ? "di-template-folder" : "di-template-root",
     unique: i.parentKey ?? null
   })) : o.dispatchEvent(new zn({ entityType: "di-template", unique: i.key })));
@@ -1020,10 +1027,10 @@ const Ot = new ot(
     var t;
     return ((t = e.getEntityType) == null ? void 0 : t.call(e)) === "di-template";
   }
-), Je = "di-template-root", U = "di-template-folder", H = as, Bt = "DynamicImages.Tree.Templates", yi = "DynamicImages.Repository.TemplateTree", sa = "DynamicImages.Repository.TemplateFolder", Qm = "DynamicImages.Store.TemplateFolder", Ao = "DynamicImages.Workspace.TemplateFolder", cu = "DynamicImages.Workspace.TemplateRoot", bs = "DynamicImages.Repository.TemplateItem", ey = "DynamicImages.Store.TemplateItem", _s = "DynamicImages.Repository.TemplateDetail", ty = "DynamicImages.Store.TemplateDetail", al = "DynamicImages.Repository.MoveTemplate", ol = "DynamicImages.Repository.MoveTemplateFolder", sl = "DynamicImages.Repository.DuplicateTemplate", nl = "DynamicImages.Repository.BulkMoveTemplates", rl = "DynamicImages.Repository.BulkDuplicateTemplates", ll = "DynamicImages.Repository.SortTemplateChildren", Vn = "icon-picture", qn = "icon-picture color-grey", uu = "icon-folder", Fo = "DynamicImages.Collection.Templates", cl = "DynamicImages.Repository.TemplateCollection";
+), Je = "di-template-root", U = "di-template-folder", H = ss, Bt = "DynamicImages.Tree.Templates", fi = "DynamicImages.Repository.TemplateTree", ra = "DynamicImages.Repository.TemplateFolder", oy = "DynamicImages.Store.TemplateFolder", Po = "DynamicImages.Workspace.TemplateFolder", du = "DynamicImages.Workspace.TemplateRoot", _s = "DynamicImages.Repository.TemplateItem", sy = "DynamicImages.Store.TemplateItem", ws = "DynamicImages.Repository.TemplateDetail", ny = "DynamicImages.Store.TemplateDetail", sl = "DynamicImages.Repository.MoveTemplate", nl = "DynamicImages.Repository.MoveTemplateFolder", rl = "DynamicImages.Repository.DuplicateTemplate", ll = "DynamicImages.Repository.BulkMoveTemplates", cl = "DynamicImages.Repository.BulkDuplicateTemplates", ul = "DynamicImages.Repository.SortTemplateChildren", Vn = "icon-picture", qn = "icon-picture color-grey", pu = "icon-folder", Ro = "DynamicImages.Collection.Templates", dl = "DynamicImages.Repository.TemplateCollection";
 async function x(e, t) {
   const i = (async () => {
-    const a = await new fh(e, Ce).asPromise().catch(() => {
+    const a = await new bh(e, Oe).asPromise().catch(() => {
     });
     try {
       return { data: await t(() => a == null ? void 0 : a.getLatestToken()) };
@@ -1031,10 +1038,10 @@ async function x(e, t) {
       throw o instanceof ei ? { type: "error", title: o.message, status: o.status, detail: o.detail } : o;
     }
   })();
-  return await Eh(e, i);
+  return await Oh(e, i);
 }
 var vt;
-class iy {
+class ry {
   constructor(t) {
     $(this, vt);
     v(this, vt, t);
@@ -1042,63 +1049,63 @@ class iy {
   async createScaffold(t) {
     return { data: {
       entityType: U,
-      unique: Cc.new(),
+      unique: Ac.new(),
       name: "",
       ...t
     } };
   }
   async read(t) {
     if (!t) throw new Error("Unique is missing");
-    const { data: i, error: a } = await x(c(this, vt), (o) => Kh(t, o));
+    const { data: i, error: a } = await x(c(this, vt), (o) => Yh(t, o));
     return i ? { data: { entityType: U, unique: i.key, name: i.name } } : { error: a };
   }
   async create(t, i) {
     if (!t.unique) throw new Error("Unique is missing");
     if (!t.name) throw new Error("Name is missing");
-    const a = t.unique, { error: o } = await x(c(this, vt), (s) => jh({ key: a, name: t.name, parentKey: i }, s));
+    const a = t.unique, { error: o } = await x(c(this, vt), (s) => qh({ key: a, name: t.name, parentKey: i }, s));
     return o ? { error: o } : this.read(a);
   }
   async update(t) {
     if (!t.unique) throw new Error("Unique is missing");
     if (!t.name) throw new Error("Folder name is missing");
-    const i = t.unique, { error: a } = await x(c(this, vt), (o) => Vh(i, t.name, o));
+    const i = t.unique, { error: a } = await x(c(this, vt), (o) => Gh(i, t.name, o));
     return a ? { error: a } : this.read(i);
   }
   async delete(t) {
     if (!t) throw new Error("Unique is missing");
-    return x(c(this, vt), (i) => Nc(t, i));
+    return x(c(this, vt), (i) => Bc(t, i));
   }
 }
 vt = new WeakMap();
 const Yn = new ot("DiTemplateFolderStore");
-class du extends Na {
+class hu extends Na {
   constructor(t) {
     super(t, Yn);
   }
 }
-class ul extends Wa {
+class pl extends Wa {
   constructor(t) {
-    super(t, iy, Yn);
+    super(t, ry, Yn);
   }
 }
-const ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const ly = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   DI_TEMPLATE_FOLDER_STORE_CONTEXT: Yn,
-  DiTemplateFolderRepository: ul,
-  DiTemplateFolderStore: du,
-  api: ul
-}, Symbol.toStringTag, { value: "Module" })), oy = [
+  DiTemplateFolderRepository: pl,
+  DiTemplateFolderStore: hu,
+  api: pl
+}, Symbol.toStringTag, { value: "Module" })), cy = [
   {
     type: "repository",
-    alias: sa,
+    alias: ra,
     name: "Dynamic Images Template Folder Repository",
-    api: () => Promise.resolve().then(() => ay)
+    api: () => Promise.resolve().then(() => ly)
   },
   {
     type: "store",
-    alias: Qm,
+    alias: oy,
     name: "Dynamic Images Template Folder Store",
-    api: du
+    api: hu
   },
   {
     type: "entityAction",
@@ -1106,7 +1113,7 @@ const ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     alias: "DynamicImages.EntityAction.TemplateFolder.Rename",
     name: "Rename Dynamic Images Template Folder",
     forEntityTypes: [U],
-    meta: { folderRepositoryAlias: sa }
+    meta: { folderRepositoryAlias: ra }
   },
   {
     type: "entityAction",
@@ -1114,14 +1121,14 @@ const ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     alias: "DynamicImages.EntityAction.TemplateFolder.Delete",
     name: "Delete Dynamic Images Template Folder",
     forEntityTypes: [U],
-    meta: { folderRepositoryAlias: sa }
+    meta: { folderRepositoryAlias: ra }
   },
   {
     type: "workspace",
     kind: "routable",
-    alias: Ao,
+    alias: Po,
     name: "Dynamic Images Template Folder Workspace",
-    api: () => Promise.resolve().then(() => By),
+    api: () => Promise.resolve().then(() => Yy),
     meta: { entityType: U }
   },
   {
@@ -1129,23 +1136,23 @@ const ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "default",
     alias: "DynamicImages.WorkspaceAction.TemplateFolder.Submit",
     name: "Save Dynamic Images Template Folder",
-    api: ya,
+    api: ga,
     meta: { label: "#buttons_save", look: "primary", color: "positive" },
-    conditions: [{ alias: "Umb.Condition.WorkspaceAlias", match: Ao }]
+    conditions: [{ alias: "Umb.Condition.WorkspaceAlias", match: Po }]
   }
-], sy = [
+], uy = [
   {
     type: "repository",
-    alias: yi,
+    alias: fi,
     name: "Dynamic Images Template Tree Repository",
-    api: () => Promise.resolve().then(() => Vy)
+    api: () => Promise.resolve().then(() => Xy)
   },
   {
     type: "tree",
     kind: "default",
     alias: Bt,
     name: "Dynamic Images Template Tree",
-    meta: { repositoryAlias: yi }
+    meta: { repositoryAlias: fi }
   },
   {
     type: "treeItem",
@@ -1166,21 +1173,21 @@ const ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     // Selecting the root shows the collection of everything directly under it (collection/manifests.ts).
     type: "workspace",
     kind: "default",
-    alias: cu,
+    alias: du,
     name: "Dynamic Images Templates Root Workspace",
     meta: { entityType: Je, headline: "Templates" }
   },
-  ...oy
+  ...cy
 ], Gn = new ot("DiTemplateItemStore");
-class pu extends Ic {
+class mu extends Oc {
   constructor(t) {
     super(t, Gn);
   }
 }
-class ny extends Ec {
+class dy extends Cc {
   constructor(t) {
     super(t, {
-      getItems: (i) => x(t, (a) => ss(i, a)),
+      getItems: (i) => x(t, (a) => rs(i, a)),
       mapper: (i) => ({
         unique: i.key,
         entityType: i.entityType === "folder" ? U : H,
@@ -1191,32 +1198,32 @@ class ny extends Ec {
     });
   }
 }
-class dl extends Sc {
+class hl extends Ic {
   constructor(t) {
-    super(t, ny, Gn);
+    super(t, dy, Gn);
   }
 }
-const ry = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const py = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   DI_TEMPLATE_ITEM_STORE_CONTEXT: Gn,
-  DiTemplateItemRepository: dl,
-  DiTemplateItemStore: pu,
-  api: dl
+  DiTemplateItemRepository: hl,
+  DiTemplateItemStore: mu,
+  api: hl
 }, Symbol.toStringTag, { value: "Module" })), Hn = new ot("DiTemplateDetailStore");
-class hu extends Na {
+class yu extends Na {
   constructor(t) {
     super(t, Hn);
   }
 }
-const ws = () => Promise.resolve({ error: new Error("Templates are created and edited in the template workspace.") });
-var Pi;
-class ly {
+const $s = () => Promise.resolve({ error: new Error("Templates are created and edited in the template workspace.") });
+var Ri;
+class hy {
   constructor(t) {
-    $(this, Pi);
-    this.createScaffold = ws, this.create = ws, this.update = ws, v(this, Pi, t);
+    $(this, Ri);
+    this.createScaffold = $s, this.create = $s, this.update = $s, v(this, Ri, t);
   }
   async read(t) {
-    const { data: i, error: a } = await x(c(this, Pi), (o) => Un(t, o));
+    const { data: i, error: a } = await x(c(this, Ri), (o) => Un(t, o));
     return i ? { data: { entityType: H, unique: i.key, name: i.name } } : { error: a };
   }
   /**
@@ -1225,85 +1232,85 @@ class ly {
    * core's bulk action shows as that item's error.
    */
   delete(t) {
-    return x(c(this, Pi), async (i) => {
-      const [a] = await ss([t], i);
-      return (a == null ? void 0 : a.entityType) === "folder" ? Nc(t, i) : Ph(t, i);
+    return x(c(this, Ri), async (i) => {
+      const [a] = await rs([t], i);
+      return (a == null ? void 0 : a.entityType) === "folder" ? Bc(t, i) : Lh(t, i);
     });
   }
 }
-Pi = new WeakMap();
-class pl extends Wa {
+Ri = new WeakMap();
+class ml extends Wa {
   constructor(t) {
-    super(t, ly, Hn);
+    super(t, hy, Hn);
   }
 }
-const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const my = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   DI_TEMPLATE_DETAIL_STORE_CONTEXT: Hn,
-  DiTemplateDetailRepository: pl,
-  DiTemplateDetailStore: hu,
-  api: pl
-}, Symbol.toStringTag, { value: "Module" })), ci = [Je, U], $s = [{ alias: "Umb.Condition.CollectionAlias", match: Fo }], uy = [
+  DiTemplateDetailRepository: ml,
+  DiTemplateDetailStore: yu,
+  api: ml
+}, Symbol.toStringTag, { value: "Module" })), ui = [Je, U], xs = [{ alias: "Umb.Condition.CollectionAlias", match: Ro }], yy = [
   // ---------------------------------------------------------------- repositories
   {
     type: "repository",
-    alias: bs,
+    alias: _s,
     name: "Dynamic Images Template Item Repository",
-    api: () => Promise.resolve().then(() => ry)
+    api: () => Promise.resolve().then(() => py)
   },
   {
     type: "itemStore",
-    alias: ey,
+    alias: sy,
     name: "Dynamic Images Template Item Store",
-    api: pu
+    api: mu
   },
   {
     type: "repository",
-    alias: _s,
+    alias: ws,
     name: "Dynamic Images Template Detail Repository",
-    api: () => Promise.resolve().then(() => cy)
+    api: () => Promise.resolve().then(() => my)
   },
   {
     type: "store",
-    alias: ty,
+    alias: ny,
     name: "Dynamic Images Template Detail Store",
-    api: hu
-  },
-  {
-    type: "repository",
-    alias: al,
-    name: "Dynamic Images Move Template Repository",
-    api: () => Promise.resolve().then(() => Gy)
-  },
-  {
-    type: "repository",
-    alias: ol,
-    name: "Dynamic Images Move Template Folder Repository",
-    api: () => Promise.resolve().then(() => Hy)
+    api: yu
   },
   {
     type: "repository",
     alias: sl,
-    name: "Dynamic Images Duplicate Template Repository",
-    api: () => Promise.resolve().then(() => Xy)
-  },
-  {
-    type: "repository",
-    alias: ll,
-    name: "Dynamic Images Sort Template Children Repository",
-    api: () => Promise.resolve().then(() => Jy)
+    name: "Dynamic Images Move Template Repository",
+    api: () => Promise.resolve().then(() => Qy)
   },
   {
     type: "repository",
     alias: nl,
-    name: "Dynamic Images Bulk Move Templates Repository",
+    name: "Dynamic Images Move Template Folder Repository",
     api: () => Promise.resolve().then(() => ef)
   },
   {
     type: "repository",
     alias: rl,
-    name: "Dynamic Images Bulk Duplicate Templates Repository",
+    name: "Dynamic Images Duplicate Template Repository",
     api: () => Promise.resolve().then(() => tf)
+  },
+  {
+    type: "repository",
+    alias: ul,
+    name: "Dynamic Images Sort Template Children Repository",
+    api: () => Promise.resolve().then(() => af)
+  },
+  {
+    type: "repository",
+    alias: ll,
+    name: "Dynamic Images Bulk Move Templates Repository",
+    api: () => Promise.resolve().then(() => nf)
+  },
+  {
+    type: "repository",
+    alias: cl,
+    name: "Dynamic Images Bulk Duplicate Templates Repository",
+    api: () => Promise.resolve().then(() => rf)
   },
   // ---------------------------------------------------------------- create
   {
@@ -1312,7 +1319,7 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     alias: "DynamicImages.EntityAction.Template.Create",
     name: "Create Dynamic Images Template",
     weight: 1200,
-    forEntityTypes: ci,
+    forEntityTypes: ui,
     meta: { icon: "icon-add", label: "#actions_createFor", additionalOptions: !0, headline: "Create under Templates" }
   },
   {
@@ -1320,8 +1327,8 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     alias: "DynamicImages.EntityCreateOptionAction.Template",
     name: "Dynamic Images Template Create Option",
     weight: 100,
-    api: () => Promise.resolve().then(() => af),
-    forEntityTypes: ci,
+    api: () => Promise.resolve().then(() => lf),
+    forEntityTypes: ui,
     meta: {
       icon: "icon-picture",
       label: "Template",
@@ -1337,12 +1344,12 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     alias: "DynamicImages.EntityCreateOptionAction.TemplateFolder",
     name: "Dynamic Images Template Folder Create Option",
     weight: 90,
-    forEntityTypes: ci,
+    forEntityTypes: ui,
     meta: {
       icon: "icon-folder",
       label: "#create_folder",
       additionalOptions: !0,
-      folderRepositoryAlias: sa
+      folderRepositoryAlias: ra
     }
   },
   // ---------------------------------------------------------------- template
@@ -1353,8 +1360,8 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     name: "Move Dynamic Images Template",
     forEntityTypes: [H],
     meta: {
-      treeRepositoryAlias: yi,
-      moveRepositoryAlias: al,
+      treeRepositoryAlias: fi,
+      moveRepositoryAlias: sl,
       treeAlias: Bt,
       foldersOnly: !0,
       additionalOptions: !0
@@ -1367,8 +1374,8 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     name: "Duplicate Dynamic Images Template To",
     forEntityTypes: [H],
     meta: {
-      duplicateRepositoryAlias: sl,
-      treeRepositoryAlias: yi,
+      duplicateRepositoryAlias: rl,
+      treeRepositoryAlias: fi,
       treeAlias: Bt,
       foldersOnly: !0
     }
@@ -1378,7 +1385,7 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "default",
     alias: "DynamicImages.EntityAction.Template.Enable",
     name: "Enable Dynamic Images Template",
-    api: () => Promise.resolve().then(() => of),
+    api: () => Promise.resolve().then(() => cf),
     forEntityTypes: [H],
     weight: 560,
     meta: { icon: "icon-check", label: "Enable", additionalOptions: !0 }
@@ -1388,7 +1395,7 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "default",
     alias: "DynamicImages.EntityAction.Template.Disable",
     name: "Disable Dynamic Images Template",
-    api: () => Promise.resolve().then(() => sf),
+    api: () => Promise.resolve().then(() => uf),
     forEntityTypes: [H],
     weight: 550,
     meta: { icon: "icon-block", label: "Disable", additionalOptions: !0 }
@@ -1398,7 +1405,7 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "default",
     alias: "DynamicImages.EntityAction.Template.Export",
     name: "Export Dynamic Images Template",
-    api: () => Promise.resolve().then(() => nf),
+    api: () => Promise.resolve().then(() => df),
     forEntityTypes: [H],
     weight: 500,
     meta: { icon: "icon-download-alt", label: "Export JSON", additionalOptions: !0 }
@@ -1408,7 +1415,7 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "default",
     alias: "DynamicImages.EntityAction.Template.Regenerate",
     name: "Regenerate every image for a Dynamic Images Template",
-    api: () => Promise.resolve().then(() => lf),
+    api: () => Promise.resolve().then(() => hf),
     forEntityTypes: [H],
     weight: 400,
     meta: { icon: "icon-sync", label: "Regenerate all", additionalOptions: !0 }
@@ -1420,8 +1427,8 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     name: "Delete Dynamic Images Template",
     forEntityTypes: [H],
     meta: {
-      itemRepositoryAlias: bs,
-      detailRepositoryAlias: _s,
+      itemRepositoryAlias: _s,
+      detailRepositoryAlias: ws,
       additionalOptions: !0,
       confirm: {
         headline: "Delete template",
@@ -1437,8 +1444,8 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     name: "Move Dynamic Images Template Folder",
     forEntityTypes: [U],
     meta: {
-      treeRepositoryAlias: yi,
-      moveRepositoryAlias: ol,
+      treeRepositoryAlias: fi,
+      moveRepositoryAlias: nl,
       treeAlias: Bt,
       foldersOnly: !0,
       additionalOptions: !0
@@ -1450,8 +1457,8 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "default",
     alias: "DynamicImages.EntityAction.Template.Import",
     name: "Import a Dynamic Images Template",
-    api: () => Promise.resolve().then(() => df),
-    forEntityTypes: ci,
+    api: () => Promise.resolve().then(() => ff),
+    forEntityTypes: ui,
     weight: 300,
     meta: { icon: "icon-page-up", label: "Import JSON", additionalOptions: !0 }
   },
@@ -1460,10 +1467,10 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "sortChildrenOf",
     alias: "DynamicImages.EntityAction.Template.SortChildren",
     name: "Sort Dynamic Images Templates",
-    forEntityTypes: ci,
+    forEntityTypes: ui,
     meta: {
-      sortChildrenOfRepositoryAlias: ll,
-      treeRepositoryAlias: yi
+      sortChildrenOfRepositoryAlias: ul,
+      treeRepositoryAlias: fi
     }
   },
   {
@@ -1471,7 +1478,7 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "reloadTreeItemChildren",
     alias: "DynamicImages.EntityAction.Template.ReloadChildren",
     name: "Reload Dynamic Images Templates",
-    forEntityTypes: ci
+    forEntityTypes: ui
   },
   // ---------------------------------------------------------------- collection selection
   // Any of these applying is what turns on the collection's checkboxes.
@@ -1482,11 +1489,11 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     name: "Move Dynamic Images Templates",
     forEntityTypes: [H, U],
     meta: {
-      bulkMoveRepositoryAlias: nl,
+      bulkMoveRepositoryAlias: ll,
       treeAlias: Bt,
       foldersOnly: !0
     },
-    conditions: $s
+    conditions: xs
   },
   {
     type: "entityBulkAction",
@@ -1495,11 +1502,11 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     name: "Duplicate Dynamic Images Templates To",
     forEntityTypes: [H, U],
     meta: {
-      bulkDuplicateRepositoryAlias: rl,
+      bulkDuplicateRepositoryAlias: cl,
       treeAlias: Bt,
       foldersOnly: !0
     },
-    conditions: $s
+    conditions: xs
   },
   {
     type: "entityBulkAction",
@@ -1508,31 +1515,31 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     name: "Delete Dynamic Images Templates",
     forEntityTypes: [H, U],
     meta: {
-      itemRepositoryAlias: bs,
-      detailRepositoryAlias: _s
+      itemRepositoryAlias: _s,
+      detailRepositoryAlias: ws
     },
-    conditions: $s
+    conditions: xs
   },
   {
     type: "modal",
     alias: "DynamicImages.Modal.ImportTemplate",
     name: "Dynamic Images Import Template",
-    element: () => Promise.resolve().then(() => gf)
+    element: () => Promise.resolve().then(() => $f)
   }
-], Za = [{ alias: "Umb.Condition.CollectionAlias", match: Fo }], dy = [
+], Qa = [{ alias: "Umb.Condition.CollectionAlias", match: Ro }], fy = [
   {
     type: "repository",
-    alias: cl,
+    alias: dl,
     name: "Dynamic Images Template Collection Repository",
-    api: () => Promise.resolve().then(() => vf)
+    api: () => Promise.resolve().then(() => xf)
   },
   {
     type: "collection",
     kind: "default",
-    alias: Fo,
+    alias: Ro,
     name: "Dynamic Images Template Collection",
-    api: () => Promise.resolve().then(() => bf),
-    meta: { repositoryAlias: cl }
+    api: () => Promise.resolve().then(() => Tf),
+    meta: { repositoryAlias: dl }
   },
   {
     type: "collectionView",
@@ -1549,11 +1556,11 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
         { field: "targetProperty", label: "Target property" },
         { field: "canvas", label: "Canvas" },
         { field: "layers", label: "Layers" },
-        { field: "isEnabled", label: "Enabled", valueType: gh },
-        { field: "updated", label: "Last updated", valueType: vh }
+        { field: "isEnabled", label: "Enabled", valueType: _h },
+        { field: "updated", label: "Last updated", valueType: wh }
       ]
     },
-    conditions: Za
+    conditions: Qa
   },
   {
     type: "collectionView",
@@ -1562,13 +1569,13 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     name: "Dynamic Images Template Grid View",
     weight: 200,
     meta: { label: "Grid", icon: "icon-grid", pathName: "grid" },
-    conditions: Za
+    conditions: Qa
   },
   {
     type: "entityCollectionItemCard",
     alias: "DynamicImages.EntityCollectionItemCard.Template",
     name: "Dynamic Images Template Card",
-    element: () => Promise.resolve().then(() => Df),
+    element: () => Promise.resolve().then(() => Of),
     forEntityTypes: [H]
   },
   {
@@ -1576,14 +1583,14 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "default",
     alias: "DynamicImages.CollectionTextFilter.Templates",
     name: "Dynamic Images Template Collection Filter",
-    conditions: Za
+    conditions: Qa
   },
   {
     type: "collectionAction",
     kind: "create",
     alias: "DynamicImages.CollectionAction.Templates.Create",
     name: "Create in the Dynamic Images Template Collection",
-    conditions: Za
+    conditions: Qa
   },
   {
     type: "workspaceView",
@@ -1594,20 +1601,20 @@ const cy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
       label: "Templates",
       pathname: "templates",
       icon: "icon-grid",
-      collectionAlias: Fo
+      collectionAlias: Ro
     },
     conditions: [
       {
         alias: "Umb.Condition.WorkspaceAlias",
-        oneOf: [cu, Ao]
+        oneOf: [du, Po]
       }
     ]
   }
-], St = "di-font-root", oe = "di-font-folder", J = "di-font-family", Ze = "di-font", na = "DynamicImages.Tree.Fonts", ra = "DynamicImages.Repository.FontTree", la = "DynamicImages.Repository.FontFolder", py = "DynamicImages.Store.FontFolder", Po = "DynamicImages.Workspace.FontFolder", mu = "DynamicImages.Workspace.FontRoot", Ro = "DynamicImages.Workspace.FontFamily", lo = "DynamicImages.Workspace.Font", Qa = "DynamicImages.Repository.FontItem", hy = "DynamicImages.Store.FontItem", Xn = "DynamicImages.Repository.FontDetail", my = "DynamicImages.Store.FontDetail", Jn = "DynamicImages.Repository.FontFamilyDetail", yy = "DynamicImages.Store.FontFamilyDetail", eo = "DynamicImages.Repository.FontReference", hl = "DynamicImages.Repository.MoveFontFamily", ml = "DynamicImages.Repository.MoveFontFolder", yl = "DynamicImages.Repository.BulkMoveFonts", fl = "DynamicImages.Repository.SortFontChildren", gl = "DynamicImages.Repository.FontBulkDelete", vl = "DynamicImages.Condition.IsWebFont", Mo = "DynamicImages.Collection.Fonts", xs = "DynamicImages.Repository.FontCollection", Ys = "DynamicImages.Collection.FontVariants", fy = "icon-folder", gy = "icon-font", vy = "icon-font color-grey", by = "icon-cloud";
+], St = "di-font-root", se = "di-font-folder", J = "di-font-family", Ze = "di-font", la = "DynamicImages.Tree.Fonts", ca = "DynamicImages.Repository.FontTree", ua = "DynamicImages.Repository.FontFolder", gy = "DynamicImages.Store.FontFolder", Mo = "DynamicImages.Workspace.FontFolder", fu = "DynamicImages.Workspace.FontRoot", Lo = "DynamicImages.Workspace.FontFamily", co = "DynamicImages.Workspace.Font", eo = "DynamicImages.Repository.FontItem", vy = "DynamicImages.Store.FontItem", Xn = "DynamicImages.Repository.FontDetail", by = "DynamicImages.Store.FontDetail", Jn = "DynamicImages.Repository.FontFamilyDetail", _y = "DynamicImages.Store.FontFamilyDetail", to = "DynamicImages.Repository.FontReference", yl = "DynamicImages.Repository.MoveFontFamily", fl = "DynamicImages.Repository.MoveFontFolder", gl = "DynamicImages.Repository.BulkMoveFonts", vl = "DynamicImages.Repository.SortFontChildren", bl = "DynamicImages.Repository.FontBulkDelete", _l = "DynamicImages.Condition.IsWebFont", zo = "DynamicImages.Collection.Fonts", Ts = "DynamicImages.Repository.FontCollection", Ys = "DynamicImages.Collection.FontVariants", wy = "icon-folder", $y = "icon-font", xy = "icon-font color-grey", Ty = "icon-cloud";
 function Zn(e) {
   switch (e) {
     case "folder":
-      return oe;
+      return se;
     case "family":
       return J;
     default:
@@ -1617,33 +1624,33 @@ function Zn(e) {
 function Qn(e, t) {
   switch (e) {
     case "folder":
-      return fy;
+      return wy;
     case "family":
-      return gy;
+      return $y;
     default:
-      return t ? by : vy;
+      return t ? Ty : xy;
   }
 }
-const _y = [
+const ky = [
   {
     type: "repository",
-    alias: ra,
+    alias: ca,
     name: "Dynamic Images Font Tree Repository",
-    api: () => Promise.resolve().then(() => If)
+    api: () => Promise.resolve().then(() => Pf)
   },
   {
     type: "tree",
     kind: "default",
-    alias: na,
+    alias: la,
     name: "Dynamic Images Font Tree",
-    meta: { repositoryAlias: ra }
+    meta: { repositoryAlias: ca }
   },
   {
     type: "treeItem",
     kind: "default",
     alias: "DynamicImages.TreeItem.Fonts",
     name: "Dynamic Images Font Tree Item",
-    forEntityTypes: [St, oe, J, Ze]
+    forEntityTypes: [St, se, J, Ze]
   },
   {
     type: "menuItem",
@@ -1651,112 +1658,112 @@ const _y = [
     alias: "DynamicImages.MenuItem.Fonts",
     name: "Dynamic Images Fonts Menu Item",
     weight: 100,
-    meta: { label: "Fonts", treeAlias: na, menus: ["DynamicImages.Menu"] }
+    meta: { label: "Fonts", treeAlias: la, menus: ["DynamicImages.Menu"] }
   },
   {
     type: "workspace",
     kind: "default",
-    alias: mu,
+    alias: fu,
     name: "Dynamic Images Fonts Root Workspace",
     meta: { entityType: St, headline: "Fonts" }
   }
 ];
 var bt;
-class wy {
+class Dy {
   constructor(t) {
     $(this, bt);
     v(this, bt, t);
   }
   async createScaffold(t) {
-    return { data: { entityType: oe, unique: Cc.new(), name: "", ...t } };
+    return { data: { entityType: se, unique: Ac.new(), name: "", ...t } };
   }
   async read(t) {
     if (!t) throw new Error("Unique is missing");
-    const { data: i, error: a } = await x(c(this, bt), (o) => cm(t, o));
-    return i ? { data: { entityType: oe, unique: i.key, name: i.name } } : { error: a };
+    const { data: i, error: a } = await x(c(this, bt), (o) => pm(t, o));
+    return i ? { data: { entityType: se, unique: i.key, name: i.name } } : { error: a };
   }
   async create(t, i) {
     if (!t.unique) throw new Error("Unique is missing");
     if (!t.name) throw new Error("Name is missing");
-    const a = t.unique, { error: o } = await x(c(this, bt), (s) => lm({ key: a, name: t.name, parentKey: i }, s));
+    const a = t.unique, { error: o } = await x(c(this, bt), (s) => dm({ key: a, name: t.name, parentKey: i }, s));
     return o ? { error: o } : this.read(a);
   }
   async update(t) {
     if (!t.unique) throw new Error("Unique is missing");
     if (!t.name) throw new Error("Folder name is missing");
-    const i = t.unique, { error: a } = await x(c(this, bt), (o) => um(i, t.name, o));
+    const i = t.unique, { error: a } = await x(c(this, bt), (o) => hm(i, t.name, o));
     return a ? { error: a } : this.read(i);
   }
   async delete(t) {
     if (!t) throw new Error("Unique is missing");
-    return x(c(this, bt), (i) => jc(t, i));
+    return x(c(this, bt), (i) => Vc(t, i));
   }
 }
 bt = new WeakMap();
 const er = new ot("DiFontFolderStore");
-class yu extends Na {
+class gu extends Na {
   constructor(t) {
     super(t, er);
   }
 }
-class bl extends Wa {
+class wl extends Wa {
   constructor(t) {
-    super(t, wy, er);
+    super(t, Dy, er);
   }
 }
-const $y = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Sy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   DI_FONT_FOLDER_STORE_CONTEXT: er,
-  DiFontFolderRepository: bl,
-  DiFontFolderStore: yu,
-  api: bl
-}, Symbol.toStringTag, { value: "Module" })), xy = [
+  DiFontFolderRepository: wl,
+  DiFontFolderStore: gu,
+  api: wl
+}, Symbol.toStringTag, { value: "Module" })), Ey = [
   {
     type: "repository",
-    alias: la,
+    alias: ua,
     name: "Dynamic Images Font Folder Repository",
-    api: () => Promise.resolve().then(() => $y)
+    api: () => Promise.resolve().then(() => Sy)
   },
   {
     type: "store",
-    alias: py,
+    alias: gy,
     name: "Dynamic Images Font Folder Store",
-    api: yu
+    api: gu
   },
   {
     type: "entityAction",
     kind: "folderUpdate",
     alias: "DynamicImages.EntityAction.FontFolder.Rename",
     name: "Rename Dynamic Images Font Folder",
-    forEntityTypes: [oe],
-    meta: { folderRepositoryAlias: la }
+    forEntityTypes: [se],
+    meta: { folderRepositoryAlias: ua }
   },
   {
     type: "entityAction",
     kind: "folderDelete",
     alias: "DynamicImages.EntityAction.FontFolder.Delete",
     name: "Delete Dynamic Images Font Folder",
-    forEntityTypes: [oe],
-    meta: { folderRepositoryAlias: la }
+    forEntityTypes: [se],
+    meta: { folderRepositoryAlias: ua }
   },
   {
     type: "workspace",
     kind: "routable",
-    alias: Po,
+    alias: Mo,
     name: "Dynamic Images Font Folder Workspace",
-    api: () => Promise.resolve().then(() => Cf),
-    meta: { entityType: oe }
+    api: () => Promise.resolve().then(() => Rf),
+    meta: { entityType: se }
   },
   {
     type: "workspaceAction",
     kind: "default",
     alias: "DynamicImages.WorkspaceAction.FontFolder.Submit",
     name: "Save Dynamic Images Font Folder",
-    api: ya,
+    api: ga,
     meta: { label: "#buttons_save", look: "primary", color: "positive" },
-    conditions: [{ alias: "Umb.Condition.WorkspaceAlias", match: Po }]
+    conditions: [{ alias: "Umb.Condition.WorkspaceAlias", match: Mo }]
   }
-], _l = [{ alias: "Umb.Condition.CollectionAlias", match: Mo }], wl = [{ alias: "Umb.Condition.CollectionAlias", match: Ys }], $l = (e, t) => [
+], $l = [{ alias: "Umb.Condition.CollectionAlias", match: zo }], xl = [{ alias: "Umb.Condition.CollectionAlias", match: Ys }], Tl = (e, t) => [
   {
     type: "collectionView",
     kind: "card",
@@ -1780,28 +1787,28 @@ const $y = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     name: `Create in the Dynamic Images ${e} Collection`,
     conditions: t
   }
-], Ty = [
+], Iy = [
   {
     type: "repository",
-    alias: xs,
+    alias: Ts,
     name: "Dynamic Images Font Collection Repository",
-    api: () => Promise.resolve().then(() => Af)
+    api: () => Promise.resolve().then(() => Lf)
   },
   {
     type: "collection",
     kind: "default",
-    alias: Mo,
+    alias: zo,
     name: "Dynamic Images Font Collection",
-    api: () => Promise.resolve().then(() => Jl),
-    meta: { repositoryAlias: xs }
+    api: () => Promise.resolve().then(() => Ql),
+    meta: { repositoryAlias: Ts }
   },
   {
     type: "collection",
     kind: "default",
     alias: Ys,
     name: "Dynamic Images Font Variant Collection",
-    api: () => Promise.resolve().then(() => Jl),
-    meta: { repositoryAlias: xs }
+    api: () => Promise.resolve().then(() => Ql),
+    meta: { repositoryAlias: Ts }
   },
   // ---------------------------------------------------------------- views
   {
@@ -1819,7 +1826,7 @@ const $y = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
         { field: "usedBy", label: "Used by templates" }
       ]
     },
-    conditions: _l
+    conditions: $l
   },
   {
     type: "collectionView",
@@ -1838,16 +1845,16 @@ const $y = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
         { field: "usedBy", label: "Used by templates" }
       ]
     },
-    conditions: wl
+    conditions: xl
   },
-  ...$l("Fonts", _l),
-  ...$l("FontVariants", wl),
+  ...Tl("Fonts", $l),
+  ...Tl("FontVariants", xl),
   {
     type: "entityCollectionItemCard",
     alias: "DynamicImages.EntityCollectionItemCard.Font",
     name: "Dynamic Images Font Card",
-    element: () => Promise.resolve().then(() => Lf),
-    forEntityTypes: [oe, J, Ze]
+    element: () => Promise.resolve().then(() => Bf),
+    forEntityTypes: [se, J, Ze]
   },
   // ---------------------------------------------------------------- where they show
   {
@@ -1855,8 +1862,8 @@ const $y = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "collection",
     alias: "DynamicImages.WorkspaceView.Fonts.Collection",
     name: "Dynamic Images Fonts Collection Workspace View",
-    meta: { label: "Fonts", pathname: "fonts", icon: "icon-grid", collectionAlias: Mo },
-    conditions: [{ alias: "Umb.Condition.WorkspaceAlias", oneOf: [mu, Po] }]
+    meta: { label: "Fonts", pathname: "fonts", icon: "icon-grid", collectionAlias: zo },
+    conditions: [{ alias: "Umb.Condition.WorkspaceAlias", oneOf: [fu, Mo] }]
   },
   {
     type: "workspaceView",
@@ -1864,7 +1871,7 @@ const $y = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     alias: "DynamicImages.WorkspaceView.FontVariants.Collection",
     name: "Dynamic Images Font Variants Collection Workspace View",
     meta: { label: "Variants", pathname: "variants", icon: "icon-font", collectionAlias: Ys },
-    conditions: [{ alias: "Umb.Condition.WorkspaceAlias", match: Ro }]
+    conditions: [{ alias: "Umb.Condition.WorkspaceAlias", match: Lo }]
   }
 ];
 function tr(e) {
@@ -1877,70 +1884,70 @@ function tr(e) {
   };
 }
 const ir = new ot("DiFontItemStore");
-class fu extends Ic {
+class vu extends Oc {
   constructor(t) {
     super(t, ir);
   }
 }
-class ky extends Ec {
+class Cy extends Cc {
   constructor(t) {
     super(t, {
-      getItems: (i) => x(t, (a) => ns(i, a)),
+      getItems: (i) => x(t, (a) => ls(i, a)),
       mapper: tr
     });
   }
 }
-class xl extends Sc {
+class kl extends Ic {
   constructor(t) {
-    super(t, ky, ir);
+    super(t, Cy, ir);
   }
 }
-const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Oy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   DI_FONT_ITEM_STORE_CONTEXT: ir,
-  DiFontItemRepository: xl,
-  DiFontItemStore: fu,
-  api: xl,
+  DiFontItemRepository: kl,
+  DiFontItemStore: vu,
+  api: kl,
   mapFontItem: tr
-}, Symbol.toStringTag, { value: "Module" })), Rt = [St, oe], Tl = [{ alias: "Umb.Condition.CollectionAlias", match: Mo }], Mt = (e, t, i) => ({ type: "repository", alias: e, name: t, api: i }), Sy = [
+}, Symbol.toStringTag, { value: "Module" })), Rt = [St, se], Dl = [{ alias: "Umb.Condition.CollectionAlias", match: zo }], Mt = (e, t, i) => ({ type: "repository", alias: e, name: t, api: i }), Ay = [
   // ---------------------------------------------------------------- repositories
-  Mt(Qa, "Dynamic Images Font Item Repository", () => Promise.resolve().then(() => Dy)),
-  { type: "itemStore", alias: hy, name: "Dynamic Images Font Item Store", api: fu },
+  Mt(eo, "Dynamic Images Font Item Repository", () => Promise.resolve().then(() => Oy)),
+  { type: "itemStore", alias: vy, name: "Dynamic Images Font Item Store", api: vu },
   Mt(
-    eo,
+    to,
     "Dynamic Images Font Reference Repository",
-    () => Promise.resolve().then(() => zf)
-  ),
-  Mt(
-    gl,
-    "Dynamic Images Font Bulk Delete Repository",
-    () => Promise.resolve().then(() => Wf)
-  ),
-  Mt(
-    hl,
-    "Dynamic Images Move Font Family Repository",
     () => Promise.resolve().then(() => jf)
   ),
   Mt(
-    ml,
-    "Dynamic Images Move Font Folder Repository",
+    bl,
+    "Dynamic Images Font Bulk Delete Repository",
     () => Promise.resolve().then(() => Kf)
   ),
   Mt(
     yl,
-    "Dynamic Images Bulk Move Fonts Repository",
-    () => Promise.resolve().then(() => Vf)
+    "Dynamic Images Move Font Family Repository",
+    () => Promise.resolve().then(() => Gf)
   ),
   Mt(
     fl,
+    "Dynamic Images Move Font Folder Repository",
+    () => Promise.resolve().then(() => Hf)
+  ),
+  Mt(
+    gl,
+    "Dynamic Images Bulk Move Fonts Repository",
+    () => Promise.resolve().then(() => Xf)
+  ),
+  Mt(
+    vl,
     "Dynamic Images Sort Font Children Repository",
-    () => Promise.resolve().then(() => qf)
+    () => Promise.resolve().then(() => Jf)
   ),
   {
     type: "condition",
-    alias: vl,
+    alias: _l,
     name: "Dynamic Images Is Web Font Condition",
-    api: () => Promise.resolve().then(() => Yf)
+    api: () => Promise.resolve().then(() => Zf)
   },
   // How the delete modal draws each template still using a font. Cast because 17.5 declares the
   // entityItemRef manifest type in a file no public entry point imports - the folder create
@@ -1949,7 +1956,7 @@ const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     type: "entityItemRef",
     alias: "DynamicImages.EntityItemRef.Template",
     name: "Dynamic Images Template Item Ref",
-    element: () => Promise.resolve().then(() => Xf),
+    element: () => Promise.resolve().then(() => tg),
     forEntityTypes: [H]
   },
   // ---------------------------------------------------------------- create
@@ -1967,7 +1974,7 @@ const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     alias: "DynamicImages.EntityCreateOptionAction.Font.Upload",
     name: "Upload a Dynamic Images Font File",
     weight: 100,
-    api: () => Promise.resolve().then(() => tg),
+    api: () => Promise.resolve().then(() => ng),
     forEntityTypes: Rt,
     meta: {
       icon: "icon-cloud-upload",
@@ -1980,7 +1987,7 @@ const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     alias: "DynamicImages.EntityCreateOptionAction.Font.Web",
     name: "Add a Dynamic Images Web Font",
     weight: 90,
-    api: () => Promise.resolve().then(() => ig),
+    api: () => Promise.resolve().then(() => rg),
     forEntityTypes: Rt,
     meta: { icon: "icon-cloud", label: "Web font", description: "From Google Fonts, Bunny Fonts or a file URL" }
   },
@@ -1989,7 +1996,7 @@ const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     alias: "DynamicImages.EntityCreateOptionAction.Font.Path",
     name: "Register a Dynamic Images Font Path",
     weight: 80,
-    api: () => Promise.resolve().then(() => ag),
+    api: () => Promise.resolve().then(() => lg),
     forEntityTypes: Rt,
     meta: { icon: "icon-font", label: "Font from path", description: "A font file already in the site's wwwroot" }
   },
@@ -2005,7 +2012,7 @@ const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
       icon: "icon-folder",
       label: "#create_folder",
       additionalOptions: !0,
-      folderRepositoryAlias: la
+      folderRepositoryAlias: ua
     }
   },
   {
@@ -2013,7 +2020,7 @@ const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     alias: "DynamicImages.EntityCreateOptionAction.Font.AddVariant",
     name: "Add a Variant to a Dynamic Images Font Family",
     weight: 100,
-    api: () => Promise.resolve().then(() => og),
+    api: () => Promise.resolve().then(() => cg),
     forEntityTypes: [J],
     meta: { icon: "icon-add", label: "Add variant", description: "Another weight or slant of this family" }
   },
@@ -2025,9 +2032,9 @@ const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     name: "Move Dynamic Images Font Family",
     forEntityTypes: [J],
     meta: {
-      treeRepositoryAlias: ra,
-      moveRepositoryAlias: hl,
-      treeAlias: na,
+      treeRepositoryAlias: ca,
+      moveRepositoryAlias: yl,
+      treeAlias: la,
       foldersOnly: !0,
       additionalOptions: !0
     }
@@ -2037,7 +2044,7 @@ const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "default",
     alias: "DynamicImages.EntityAction.FontFamily.Rename",
     name: "Rename Dynamic Images Font Family",
-    api: () => Promise.resolve().then(() => sg),
+    api: () => Promise.resolve().then(() => ug),
     forEntityTypes: [J],
     weight: 650,
     meta: { icon: "icon-edit", label: "#actions_rename", additionalOptions: !0 }
@@ -2049,9 +2056,9 @@ const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     name: "Delete Dynamic Images Font Family",
     forEntityTypes: [J],
     meta: {
-      itemRepositoryAlias: Qa,
+      itemRepositoryAlias: eo,
       detailRepositoryAlias: Jn,
-      referenceRepositoryAlias: eo
+      referenceRepositoryAlias: to
     }
   },
   // ---------------------------------------------------------------- variant
@@ -2060,11 +2067,11 @@ const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "default",
     alias: "DynamicImages.EntityAction.Font.Refresh",
     name: "Refresh a Dynamic Images Web Font",
-    api: () => Promise.resolve().then(() => ng),
+    api: () => Promise.resolve().then(() => dg),
     forEntityTypes: [Ze],
     weight: 500,
     meta: { icon: "icon-sync", label: "Refresh", additionalOptions: !0 },
-    conditions: [{ alias: vl }]
+    conditions: [{ alias: _l }]
   },
   {
     type: "entityAction",
@@ -2073,9 +2080,9 @@ const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     name: "Delete a Dynamic Images Font",
     forEntityTypes: [Ze],
     meta: {
-      itemRepositoryAlias: Qa,
+      itemRepositoryAlias: eo,
       detailRepositoryAlias: Xn,
-      referenceRepositoryAlias: eo
+      referenceRepositoryAlias: to
     }
   },
   // ---------------------------------------------------------------- folder
@@ -2084,11 +2091,11 @@ const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "moveTo",
     alias: "DynamicImages.EntityAction.FontFolder.MoveTo",
     name: "Move Dynamic Images Font Folder",
-    forEntityTypes: [oe],
+    forEntityTypes: [se],
     meta: {
-      treeRepositoryAlias: ra,
-      moveRepositoryAlias: ml,
-      treeAlias: na,
+      treeRepositoryAlias: ca,
+      moveRepositoryAlias: fl,
+      treeAlias: la,
       foldersOnly: !0,
       additionalOptions: !0
     }
@@ -2101,8 +2108,8 @@ const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     name: "Sort Dynamic Images Fonts",
     forEntityTypes: Rt,
     meta: {
-      sortChildrenOfRepositoryAlias: fl,
-      treeRepositoryAlias: ra
+      sortChildrenOfRepositoryAlias: vl,
+      treeRepositoryAlias: ca
     }
   },
   // ---------------------------------------------------------------- collection selection
@@ -2111,22 +2118,22 @@ const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "moveTo",
     alias: "DynamicImages.EntityBulkAction.Font.MoveTo",
     name: "Move Dynamic Images Fonts",
-    forEntityTypes: [oe, J],
-    meta: { bulkMoveRepositoryAlias: yl, treeAlias: na, foldersOnly: !0 },
-    conditions: Tl
+    forEntityTypes: [se, J],
+    meta: { bulkMoveRepositoryAlias: gl, treeAlias: la, foldersOnly: !0 },
+    conditions: Dl
   },
   {
     type: "entityBulkAction",
     kind: "deleteWithRelation",
     alias: "DynamicImages.EntityBulkAction.Font.Delete",
     name: "Delete Dynamic Images Fonts",
-    forEntityTypes: [oe, J],
+    forEntityTypes: [se, J],
     meta: {
-      itemRepositoryAlias: Qa,
-      detailRepositoryAlias: gl,
-      referenceRepositoryAlias: eo
+      itemRepositoryAlias: eo,
+      detailRepositoryAlias: bl,
+      referenceRepositoryAlias: to
     },
-    conditions: Tl
+    conditions: Dl
   },
   // ---------------------------------------------------------------- reload
   {
@@ -2137,44 +2144,44 @@ const Dy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     forEntityTypes: [...Rt, J]
   }
 ], ar = new ot("DiFontFamilyDetailStore");
-class gu extends Na {
+class bu extends Na {
   constructor(t) {
     super(t, ar);
   }
 }
-const kl = () => Promise.resolve({ error: new Error("A font family is created by adding a font.") });
+const Sl = () => Promise.resolve({ error: new Error("A font family is created by adding a font.") });
 var Xt;
-class Ey {
+class Fy {
   constructor(t) {
     $(this, Xt);
-    this.createScaffold = kl, this.create = kl, v(this, Xt, t);
+    this.createScaffold = Sl, this.create = Sl, v(this, Xt, t);
   }
   async read(t) {
-    const { data: i, error: a } = await x(c(this, Xt), (o) => dm(t, o));
+    const { data: i, error: a } = await x(c(this, Xt), (o) => mm(t, o));
     return i ? { data: { entityType: J, unique: i.key, name: i.name } } : { error: a };
   }
   /** A rename: the server carries it onto every variant's family name. */
   async update(t) {
-    const { error: i } = await x(c(this, Xt), (a) => pm(t.unique, t.name, a));
+    const { error: i } = await x(c(this, Xt), (a) => ym(t.unique, t.name, a));
     return i ? { error: i } : this.read(t.unique);
   }
   delete(t) {
-    return x(c(this, Xt), (i) => Kc(t, i));
+    return x(c(this, Xt), (i) => qc(t, i));
   }
 }
 Xt = new WeakMap();
-class Dl extends Wa {
+class El extends Wa {
   constructor(t) {
-    super(t, Ey, ar);
+    super(t, Fy, ar);
   }
 }
-const Iy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Py = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   DI_FONT_FAMILY_DETAIL_STORE_CONTEXT: ar,
-  DiFontFamilyDetailRepository: Dl,
-  DiFontFamilyDetailStore: gu,
-  api: Dl
-}, Symbol.toStringTag, { value: "Module" })), Cy = {
+  DiFontFamilyDetailRepository: El,
+  DiFontFamilyDetailStore: bu,
+  api: El
+}, Symbol.toStringTag, { value: "Module" })), Ry = {
   100: "Thin",
   200: "ExtraLight",
   300: "Light",
@@ -2185,22 +2192,22 @@ const Iy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   800: "ExtraBold",
   900: "Black"
 };
-function Lo(e, t) {
-  const i = Cy[e], a = i ? `${i} ${e}` : String(e);
+function Wo(e, t) {
+  const i = Ry[e], a = i ? `${i} ${e}` : String(e);
   return t ? `${a} Italic` : a;
 }
 const or = new ot("DiFontDetailStore");
-class vu extends Na {
+class _u extends Na {
   constructor(t) {
     super(t, or);
   }
 }
-const Sl = () => Promise.resolve({ error: new Error("A font is added from the Fonts tree's Create….") });
+const Il = () => Promise.resolve({ error: new Error("A font is added from the Fonts tree's Create….") });
 function Gs(e) {
   return {
     entityType: Ze,
     unique: e.key,
-    name: Lo(e.weight, e.isItalic),
+    name: Wo(e.weight, e.isItalic),
     font: e,
     weight: e.weight,
     isItalic: e.isItalic,
@@ -2208,111 +2215,111 @@ function Gs(e) {
   };
 }
 var Jt;
-class Oy {
+class My {
   constructor(t) {
     $(this, Jt);
-    this.createScaffold = Sl, this.create = Sl, v(this, Jt, t);
+    this.createScaffold = Il, this.create = Il, v(this, Jt, t);
   }
   async read(t) {
-    const { data: i, error: a } = await x(c(this, Jt), (o) => Jh(t, o));
+    const { data: i, error: a } = await x(c(this, Jt), (o) => em(t, o));
     return i ? { data: Gs(i) } : { error: a };
   }
   /** The named styles, weight and slant. The family name is the family's, so it goes back unchanged. */
   async update(t) {
-    const { data: i, error: a } = await x(c(this, Jt), (o) => im(t.unique, t.font.familyName, t.styles, o, { weight: t.weight, isItalic: t.isItalic }));
+    const { data: i, error: a } = await x(c(this, Jt), (o) => sm(t.unique, t.font.familyName, t.styles, o, { weight: t.weight, isItalic: t.isItalic }));
     return i ? { data: Gs(i) } : { error: a };
   }
   delete(t) {
-    return x(c(this, Jt), (i) => Uc(t, i));
+    return x(c(this, Jt), (i) => jc(t, i));
   }
 }
 Jt = new WeakMap();
-class El extends Wa {
+class Cl extends Wa {
   constructor(t) {
-    super(t, Oy, or);
+    super(t, My, or);
   }
 }
-const Ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Ly = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   DI_FONT_DETAIL_STORE_CONTEXT: or,
-  DiFontDetailRepository: El,
-  DiFontDetailStore: vu,
-  api: El,
+  DiFontDetailRepository: Cl,
+  DiFontDetailStore: _u,
+  api: Cl,
   toDetail: Gs,
-  variantName: Lo
-}, Symbol.toStringTag, { value: "Module" })), Il = (e, t) => ({
+  variantName: Wo
+}, Symbol.toStringTag, { value: "Module" })), Ol = (e, t) => ({
   type: "workspaceAction",
   kind: "default",
   alias: e,
   name: `Save ${t}`,
-  api: ya,
+  api: ga,
   meta: { label: "#buttons_save", look: "primary", color: "positive" },
   conditions: [{ alias: "Umb.Condition.WorkspaceAlias", match: t }]
-}), Fy = [
+}), zy = [
   // ---------------------------------------------------------------- family
   {
     type: "repository",
     alias: Jn,
     name: "Dynamic Images Font Family Detail Repository",
-    api: () => Promise.resolve().then(() => Iy)
+    api: () => Promise.resolve().then(() => Py)
   },
   {
     type: "store",
-    alias: yy,
+    alias: _y,
     name: "Dynamic Images Font Family Detail Store",
-    api: gu
+    api: bu
   },
   {
     type: "workspace",
     kind: "routable",
-    alias: Ro,
+    alias: Lo,
     name: "Dynamic Images Font Family Workspace",
-    api: () => Promise.resolve().then(() => rg),
+    api: () => Promise.resolve().then(() => pg),
     meta: { entityType: J }
   },
-  Il("DynamicImages.WorkspaceAction.FontFamily.Submit", Ro),
+  Ol("DynamicImages.WorkspaceAction.FontFamily.Submit", Lo),
   // ---------------------------------------------------------------- variant
   {
     type: "repository",
     alias: Xn,
     name: "Dynamic Images Font Detail Repository",
-    api: () => Promise.resolve().then(() => Ay)
+    api: () => Promise.resolve().then(() => Ly)
   },
   {
     type: "store",
-    alias: my,
+    alias: by,
     name: "Dynamic Images Font Detail Store",
-    api: vu
+    api: _u
   },
   {
     type: "workspace",
     kind: "routable",
-    alias: lo,
+    alias: co,
     name: "Dynamic Images Font Workspace",
-    api: () => Promise.resolve().then(() => lg),
+    api: () => Promise.resolve().then(() => hg),
     meta: { entityType: Ze }
   },
   {
     type: "workspaceView",
     alias: "DynamicImages.WorkspaceView.Font",
     name: "Dynamic Images Font View",
-    element: () => Promise.resolve().then(() => mg),
+    element: () => Promise.resolve().then(() => bg),
     weight: 100,
     meta: { label: "Font", pathname: "font", icon: "icon-font" },
-    conditions: [{ alias: "Umb.Condition.WorkspaceAlias", match: lo }]
+    conditions: [{ alias: "Umb.Condition.WorkspaceAlias", match: co }]
   },
-  Il("DynamicImages.WorkspaceAction.Font.Submit", lo)
-], Py = [
-  ..._y,
-  ...xy,
-  ...Ty,
-  ...Sy,
-  ...Fy
-], Ry = [
-  ...sy,
+  Ol("DynamicImages.WorkspaceAction.Font.Submit", co)
+], Wy = [
+  ...ky,
+  ...Ey,
+  ...Iy,
+  ...Ay,
+  ...zy
+], Ny = [
   ...uy,
-  ...dy,
-  ...Py,
+  ...yy,
+  ...fy,
+  ...Wy,
   // ---------------------------------------------------------------- sidebar
   //
   // The sidebar app, the menu and the Health link item are NOT here - they live in
@@ -2327,7 +2334,7 @@ const Ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     type: "dashboard",
     alias: "DynamicImages.Dashboard.Overview",
     name: "Dynamic Images Overview",
-    element: () => Promise.resolve().then(() => vg),
+    element: () => Promise.resolve().then(() => xg),
     weight: 100,
     meta: { label: "Overview", pathname: "overview" },
     conditions: [{ alias: "Umb.Condition.SectionAlias", match: "DynamicImages.Section" }]
@@ -2338,7 +2345,7 @@ const Ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     type: "dashboard",
     alias: "DynamicImages.Dashboard.Fonts",
     name: "Dynamic Images Fonts",
-    element: () => Promise.resolve().then(() => $g),
+    element: () => Promise.resolve().then(() => Sg),
     weight: 90,
     meta: { label: "Fonts", pathname: "fonts" },
     conditions: [{ alias: "Umb.Condition.SectionAlias", match: "DynamicImages.Section" }]
@@ -2347,7 +2354,7 @@ const Ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     type: "dashboard",
     alias: "DynamicImages.Dashboard.Health",
     name: "Dynamic Images Health",
-    element: () => Promise.resolve().then(() => Dg),
+    element: () => Promise.resolve().then(() => Og),
     weight: 80,
     meta: { label: "Health", pathname: "health" },
     conditions: [{ alias: "Umb.Condition.SectionAlias", match: "DynamicImages.Section" }]
@@ -2358,14 +2365,14 @@ const Ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "routable",
     alias: "DynamicImages.Workspace.Template",
     name: "Dynamic Images Template Workspace",
-    api: Zm,
-    meta: { entityType: as }
+    api: ay,
+    meta: { entityType: ss }
   },
   {
     type: "workspaceView",
     alias: "DynamicImages.WorkspaceView.Design",
     name: "Dynamic Images Design View",
-    element: () => Promise.resolve().then(() => tb),
+    element: () => Promise.resolve().then(() => nb),
     weight: 300,
     meta: { label: "Design", pathname: "design", icon: "icon-brush" },
     conditions: [{ alias: "Umb.Condition.WorkspaceAlias", match: "DynamicImages.Workspace.Template" }]
@@ -2374,7 +2381,7 @@ const Ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     type: "workspaceView",
     alias: "DynamicImages.WorkspaceView.Preview",
     name: "Dynamic Images Preview View",
-    element: () => Promise.resolve().then(() => sb),
+    element: () => Promise.resolve().then(() => ub),
     weight: 200,
     meta: { label: "Preview & test", pathname: "preview", icon: "icon-eye" },
     conditions: [{ alias: "Umb.Condition.WorkspaceAlias", match: "DynamicImages.Workspace.Template" }]
@@ -2383,7 +2390,7 @@ const Ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     type: "workspaceView",
     alias: "DynamicImages.WorkspaceView.Settings",
     name: "Dynamic Images Settings View",
-    element: () => Promise.resolve().then(() => ub),
+    element: () => Promise.resolve().then(() => yb),
     weight: 100,
     meta: { label: "Settings", pathname: "settings", icon: "icon-settings" },
     conditions: [{ alias: "Umb.Condition.WorkspaceAlias", match: "DynamicImages.Workspace.Template" }]
@@ -2392,7 +2399,7 @@ const Ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     type: "workspaceView",
     alias: "DynamicImages.WorkspaceView.Usage",
     name: "Dynamic Images Usage View",
-    element: () => Promise.resolve().then(() => yb),
+    element: () => Promise.resolve().then(() => _b),
     weight: 50,
     meta: { label: "Usage", pathname: "usage", icon: "icon-documents" },
     conditions: [{ alias: "Umb.Condition.WorkspaceAlias", match: "DynamicImages.Workspace.Template" }]
@@ -2403,7 +2410,7 @@ const Ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "default",
     alias: "DynamicImages.WorkspaceAction.Save",
     name: "Dynamic Images Save",
-    api: () => Promise.resolve().then(() => fb),
+    api: () => Promise.resolve().then(() => wb),
     weight: 100,
     meta: { label: "Save", look: "primary", color: "positive" },
     conditions: [{ alias: "Umb.Condition.WorkspaceAlias", match: "DynamicImages.Workspace.Template" }]
@@ -2413,7 +2420,7 @@ const Ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "default",
     alias: "DynamicImages.WorkspaceAction.Regenerate",
     name: "Dynamic Images Regenerate",
-    api: () => Promise.resolve().then(() => gb),
+    api: () => Promise.resolve().then(() => $b),
     weight: 90,
     meta: { label: "Regenerate all", look: "secondary", color: "default" },
     conditions: [{ alias: "Umb.Condition.WorkspaceAlias", match: "DynamicImages.Workspace.Template" }]
@@ -2424,7 +2431,7 @@ const Ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "default",
     alias: "DynamicImages.EntityAction.RegenerateDocument",
     name: "Regenerate OG image",
-    api: () => Promise.resolve().then(() => vb),
+    api: () => Promise.resolve().then(() => xb),
     forEntityTypes: ["document"],
     weight: 100,
     meta: { icon: "icon-picture", label: "Regenerate OG image" }
@@ -2434,7 +2441,7 @@ const Ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     kind: "default",
     alias: "DynamicImages.PropertyAction.Regenerate",
     name: "Regenerate OG image",
-    api: () => Promise.resolve().then(() => bb),
+    api: () => Promise.resolve().then(() => Tb),
     // A property action rather than a custom property editor UI, so adopting the package needs no
     // data type changes on anyone's existing document types.
     forPropertyEditorUis: ["Umb.PropertyEditorUi.MediaPicker"],
@@ -2445,22 +2452,22 @@ const Ay = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     type: "modal",
     alias: "DynamicImages.Modal.FontUpload",
     name: "Dynamic Images Font Upload",
-    element: () => Promise.resolve().then(() => Db)
+    element: () => Promise.resolve().then(() => Ob)
   }
-], m_ = (e, t) => {
-  t.registerMany(Ry);
+], b_ = (e, t) => {
+  t.registerMany(Ny);
 };
-var My = Object.defineProperty, Ly = Object.getOwnPropertyDescriptor, bu = (e) => {
+var Uy = Object.defineProperty, By = Object.getOwnPropertyDescriptor, wu = (e) => {
   throw TypeError(e);
 }, sr = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? Ly(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+  for (var o = a > 1 ? void 0 : a ? By(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && My(t, i, o), o;
-}, nr = (e, t, i) => t.has(e) || bu("Cannot " + i), zy = (e, t, i) => (nr(e, t, "read from private field"), t.get(e)), Cl = (e, t, i) => t.has(e) ? bu("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Wy = (e, t, i, a) => (nr(e, t, "write to private field"), t.set(e, i), i), Ny = (e, t, i) => (nr(e, t, "access private method"), i), zo, Hs, _u;
-let ii = class extends R {
+  return a && o && Uy(t, i, o), o;
+}, nr = (e, t, i) => t.has(e) || wu("Cannot " + i), jy = (e, t, i) => (nr(e, t, "read from private field"), t.get(e)), Al = (e, t, i) => t.has(e) ? wu("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Ky = (e, t, i, a) => (nr(e, t, "write to private field"), t.set(e, i), i), Vy = (e, t, i) => (nr(e, t, "access private method"), i), No, Hs, $u;
+let ai = class extends R {
   constructor() {
-    super(), Cl(this, Hs), Cl(this, zo), this._name = "", this._loading = !0, this.consumeContext(Ot, (e) => {
-      Wy(this, zo, e), e && (this.observe(e.template, (t) => {
+    super(), Al(this, Hs), Al(this, No), this._name = "", this._loading = !0, this.consumeContext(Ot, (e) => {
+      Ky(this, No, e), e && (this.observe(e.template, (t) => {
         this._name = (t == null ? void 0 : t.name) ?? "";
       }), this.observe(e.loading, (t) => {
         this._loading = t ?? !1;
@@ -2476,7 +2483,7 @@ let ii = class extends R {
             label="Template name"
             placeholder="Give this template a name"
             .value=${this._name}
-            @input=${Ny(this, Hs, _u)}>
+            @input=${Vy(this, Hs, $u)}>
           </uui-input>
         </div>
       </umb-workspace-editor>
@@ -2484,14 +2491,14 @@ let ii = class extends R {
     `;
   }
 };
-zo = /* @__PURE__ */ new WeakMap();
+No = /* @__PURE__ */ new WeakMap();
 Hs = /* @__PURE__ */ new WeakSet();
-_u = function(e) {
+$u = function(e) {
   var i;
   const t = e.target.value;
-  (i = zy(this, zo)) == null || i.updateTemplateFields({ name: t });
+  (i = jy(this, No)) == null || i.updateTemplateFields({ name: t });
 };
-ii.styles = M`
+ai.styles = M`
     :host {
       display: block;
       width: 100%;
@@ -2510,30 +2517,30 @@ ii.styles = M`
   `;
 sr([
   m()
-], ii.prototype, "_name", 2);
+], ai.prototype, "_name", 2);
 sr([
   m()
-], ii.prototype, "_loading", 2);
-ii = sr([
-  A("di-template-editor")
-], ii);
-const Uy = ii, Ts = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+], ai.prototype, "_loading", 2);
+ai = sr([
+  F("di-template-editor")
+], ai);
+const qy = ai, ks = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiTemplateEditorElement() {
-    return ii;
+    return ai;
   },
-  default: Uy
+  default: qy
 }, Symbol.toStringTag, { value: "Module" }));
-class Ol extends Mn {
+class Fl extends Mn {
   constructor(t) {
     super(t, {
-      workspaceAlias: Ao,
+      workspaceAlias: Po,
       entityType: U,
-      detailRepositoryAlias: sa
+      detailRepositoryAlias: ra
     }), this.routes.setRoutes([
       {
         path: "edit/:unique",
-        component: () => Promise.resolve().then(() => ch),
+        component: () => Promise.resolve().then(() => ph),
         setup: (i, a) => {
           this.load(a.match.params.unique);
         }
@@ -2541,16 +2548,16 @@ class Ol extends Mn {
     ]);
   }
 }
-const By = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Yy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiTemplateFolderWorkspaceContext: Ol,
-  api: Ol
+  DiTemplateFolderWorkspaceContext: Fl,
+  api: Fl
 }, Symbol.toStringTag, { value: "Module" }));
-function ks(e) {
+function Ds(e) {
   const t = e.paging;
   return { skip: (t == null ? void 0 : t.skip) ?? e.skip ?? 0, take: (t == null ? void 0 : t.take) ?? e.take ?? 100 };
 }
-function jy(e) {
+function Gy(e) {
   const t = e.entityType === "folder";
   return {
     unique: e.key,
@@ -2562,33 +2569,33 @@ function jy(e) {
     entityType: t ? U : H,
     hasChildren: e.hasChildren,
     isFolder: t,
-    icon: t ? uu : e.isEnabled ? Vn : qn,
+    icon: t ? pu : e.isEnabled ? Vn : qn,
     isEnabled: e.isEnabled
   };
 }
-class Ky extends Oc {
+class Hy extends Fc {
   constructor(t) {
     super(t, {
       getRootItems: (i) => {
-        const { skip: a, take: o } = ks(i);
-        return x(t, (s) => Xr(a, o, i.foldersOnly ?? !1, s));
+        const { skip: a, take: o } = Ds(i);
+        return x(t, (s) => Zr(a, o, i.foldersOnly ?? !1, s));
       },
       getChildrenOf: (i) => {
         if (i.parent.unique === null) {
-          const { skip: n, take: l } = ks(i);
-          return x(t, (p) => Xr(n, l, i.foldersOnly ?? !1, p));
+          const { skip: n, take: l } = Ds(i);
+          return x(t, (p) => Zr(n, l, i.foldersOnly ?? !1, p));
         }
-        const a = i.parent.unique, { skip: o, take: s } = ks(i);
-        return x(t, (n) => Wh(a, o, s, i.foldersOnly ?? !1, n));
+        const a = i.parent.unique, { skip: o, take: s } = Ds(i);
+        return x(t, (n) => Bh(a, o, s, i.foldersOnly ?? !1, n));
       },
-      getAncestorsOf: (i) => x(t, (a) => Nh(i.treeItem.unique, a)),
-      mapper: jy
+      getAncestorsOf: (i) => x(t, (a) => jh(i.treeItem.unique, a)),
+      mapper: Gy
     });
   }
 }
-class Al extends Ac {
+class Pl extends Pc {
   constructor(t) {
-    super(t, Ky);
+    super(t, Hy);
   }
   async requestTreeRoot() {
     const { data: t } = await this._treeSource.getRootItems({ skip: 0, take: 0, paging: { skip: 0, take: 0 } });
@@ -2602,12 +2609,12 @@ class Al extends Ac {
     } };
   }
 }
-const Vy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Xy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiTemplateTreeRepository: Al,
-  api: Al
+  DiTemplateTreeRepository: Pl,
+  api: Pl
 }, Symbol.toStringTag, { value: "Module" }));
-class wu extends Ue {
+class xu extends Ue {
   async requestMoveTo(t) {
     const { error: i } = await x(this, (a) => this.move(t.unique, t.destination.unique, a));
     if (!i) {
@@ -2615,7 +2622,7 @@ class wu extends Ue {
       a == null || a.peek("positive", { data: { message: "Moved" } });
       const o = await this.getContext(st).catch(() => {
       }), s = t.destination.unique;
-      o == null || o.dispatchEvent(new ni({
+      o == null || o.dispatchEvent(new ri({
         entityType: s ? U : Je,
         unique: s
       }));
@@ -2623,32 +2630,32 @@ class wu extends Ue {
     return { error: i };
   }
 }
-class qy extends wu {
+class Jy extends xu {
   constructor() {
-    super(...arguments), this.move = qh;
+    super(...arguments), this.move = Hh;
   }
 }
-class Yy extends wu {
+class Zy extends xu {
   constructor() {
-    super(...arguments), this.move = Yh;
+    super(...arguments), this.move = Xh;
   }
 }
-const Gy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Qy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  api: qy
-}, Symbol.toStringTag, { value: "Module" })), Hy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  api: Jy
+}, Symbol.toStringTag, { value: "Module" })), ef = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  api: Yy
+  api: Zy
 }, Symbol.toStringTag, { value: "Module" }));
-class Fl extends Ue {
+class Rl extends Ue {
   async requestDuplicateTo(t) {
-    const i = t.destination.unique, { data: a, error: o } = await x(this, (s) => Rh(t.unique, i, s));
+    const i = t.destination.unique, { data: a, error: o } = await x(this, (s) => zh(t.unique, i, s));
     if (a) {
       const s = await this.getContext(Y);
       s == null || s.peek("positive", { data: { message: `'${a.template.name}' created` } });
       const n = await this.getContext(st).catch(() => {
       });
-      n == null || n.dispatchEvent(new ni({
+      n == null || n.dispatchEvent(new ri({
         entityType: i ? U : Je,
         unique: i
       }));
@@ -2656,14 +2663,14 @@ class Fl extends Ue {
     return { error: o };
   }
 }
-const Xy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const tf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiDuplicateToTemplateRepository: Fl,
-  api: Fl
+  DiDuplicateToTemplateRepository: Rl,
+  api: Rl
 }, Symbol.toStringTag, { value: "Module" }));
-class Pl extends Ue {
+class Ml extends Ue {
   async sortChildrenOf(t) {
-    const i = t.sorting.map((o) => ({ key: o.unique, sortOrder: o.sortOrder })), { error: a } = await x(this, (o) => Xh(t.unique, i, o));
+    const i = t.sorting.map((o) => ({ key: o.unique, sortOrder: o.sortOrder })), { error: a } = await x(this, (o) => Qh(t.unique, i, o));
     if (!a) {
       const o = await this.getContext(Y);
       o == null || o.peek("positive", { data: { message: "Sorted" } });
@@ -2671,16 +2678,16 @@ class Pl extends Ue {
     return { error: a };
   }
 }
-const Jy = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const af = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiSortTemplateChildrenRepository: Pl,
-  api: Pl
-}, Symbol.toStringTag, { value: "Module" })), $u = (e, t) => `${e} ${t}${e === 1 ? "" : "s"}`;
-class xu extends Ue {
+  DiSortTemplateChildrenRepository: Ml,
+  api: Ml
+}, Symbol.toStringTag, { value: "Module" })), Tu = (e, t) => `${e} ${t}${e === 1 ? "" : "s"}`;
+class ku extends Ue {
   async reloadDestination(t) {
     const i = await this.getContext(st).catch(() => {
     });
-    i == null || i.dispatchEvent(new ni({
+    i == null || i.dispatchEvent(new ri({
       entityType: t ? U : Je,
       unique: t
     }));
@@ -2690,43 +2697,43 @@ class xu extends Ue {
     a == null || a.peek(t, { data: { message: i } });
   }
 }
-class Zy extends xu {
+class of extends ku {
   async requestBulkMoveTo(t) {
-    const i = t.destination.unique, { error: a } = await x(this, (o) => Gh(t.uniques, i, o));
-    return await this.reloadDestination(i), a || await this.notify("positive", `Moved ${$u(t.uniques.length, "item")}`), { error: a };
+    const i = t.destination.unique, { error: a } = await x(this, (o) => Jh(t.uniques, i, o));
+    return await this.reloadDestination(i), a || await this.notify("positive", `Moved ${Tu(t.uniques.length, "item")}`), { error: a };
   }
 }
-class Qy extends xu {
+class sf extends ku {
   async requestBulkDuplicateTo(t) {
-    const i = t.destination.unique, { data: a, error: o } = await x(this, (s) => Hh(t.uniques, i, s));
-    return a ? (await this.reloadDestination(i), a.created.length > 0 && await this.notify("positive", `Copied ${$u(a.created.length, "template")}`), a.skippedFolders.length > 0 && await this.notify("warning", `Folders are not copied: ${a.skippedFolders.join(", ")}`), a.errors.length > 0 && await this.notify("warning", a.errors.join(" ")), {}) : { error: o };
+    const i = t.destination.unique, { data: a, error: o } = await x(this, (s) => Zh(t.uniques, i, s));
+    return a ? (await this.reloadDestination(i), a.created.length > 0 && await this.notify("positive", `Copied ${Tu(a.created.length, "template")}`), a.skippedFolders.length > 0 && await this.notify("warning", `Folders are not copied: ${a.skippedFolders.join(", ")}`), a.errors.length > 0 && await this.notify("warning", a.errors.join(" ")), {}) : { error: o };
   }
 }
-const ef = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const nf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  api: Zy
-}, Symbol.toStringTag, { value: "Module" })), tf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  api: of
+}, Symbol.toStringTag, { value: "Module" })), rf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  api: Qy
+  api: sf
 }, Symbol.toStringTag, { value: "Module" }));
-class Rl extends Fc {
+class Ll extends Rc {
   async getHref() {
-    return km({ entityType: this.args.entityType, unique: this.args.unique ?? null });
+    return Em({ entityType: this.args.entityType, unique: this.args.unique ?? null });
   }
 }
-const af = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const lf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiCreateTemplateOptionAction: Rl,
-  api: Rl
+  DiCreateTemplateOptionAction: Ll,
+  api: Ll
 }, Symbol.toStringTag, { value: "Module" }));
-class rr extends ri {
+class rr extends li {
   async execute() {
     var y;
     const t = this.args.unique;
     if (!t) return;
-    const { data: i, error: a } = await x(this, (S) => Mh(t, this.enable, S));
+    const { data: i, error: a } = await x(this, (S) => Wh(t, this.enable, S));
     if (a || !i) throw a ?? new Error("The template could not be changed.");
-    const { data: o } = await x(this, (S) => ss([t], S)), s = ((y = o == null ? void 0 : o[0]) == null ? void 0 : y.name) ?? "The template", n = this.enable ? "enabled" : "disabled", l = await this.getContext(Y);
+    const { data: o } = await x(this, (S) => rs([t], S)), s = ((y = o == null ? void 0 : o[0]) == null ? void 0 : y.name) ?? "The template", n = this.enable ? "enabled" : "disabled", l = await this.getContext(Y);
     if (!i.changed) {
       l == null || l.peek("default", { data: { message: `'${s}' is already ${n}` } });
       return;
@@ -2737,33 +2744,33 @@ class rr extends ri {
     p == null || p.dispatchEvent(new zn({ unique: t, entityType: this.args.entityType })), jn();
   }
 }
-class Ml extends rr {
+class zl extends rr {
   constructor() {
     super(...arguments), this.enable = !0;
   }
 }
-const of = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const cf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiEnableTemplateEntityAction: Ml,
+  DiEnableTemplateEntityAction: zl,
   DiSetTemplateEnabledEntityAction: rr,
-  api: Ml
+  api: zl
 }, Symbol.toStringTag, { value: "Module" }));
-class Ll extends rr {
+class Wl extends rr {
   constructor() {
     super(...arguments), this.enable = !1;
   }
 }
-const sf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const uf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiDisableTemplateEntityAction: Ll,
-  api: Ll
+  DiDisableTemplateEntityAction: Wl,
+  api: Wl
 }, Symbol.toStringTag, { value: "Module" }));
-class zl extends ri {
+class Nl extends li {
   async execute() {
     const t = this.args.unique;
     if (!t) return;
     const { data: i, error: a } = await x(this, async (n) => ({
-      blob: await Lh(t, n),
+      blob: await Nh(t, n),
       alias: (await Un(t, n)).alias
     }));
     if (a || !i) throw a ?? new Error("The template could not be exported.");
@@ -2771,17 +2778,17 @@ class zl extends ri {
     s.href = o, s.download = `${i.alias}.json`, s.click(), URL.revokeObjectURL(o);
   }
 }
-const nf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const df = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiExportTemplateEntityAction: zl,
-  api: zl
-}, Symbol.toStringTag, { value: "Module" })), rf = 1500;
-async function Tu(e, t, i) {
+  DiExportTemplateEntityAction: Nl,
+  api: Nl
+}, Symbol.toStringTag, { value: "Module" })), pf = 1500;
+async function Du(e, t, i) {
   let a = e;
   for (; a.status === "queued" || a.status === "running"; ) {
-    await new Promise((o) => setTimeout(o, rf));
+    await new Promise((o) => setTimeout(o, pf));
     try {
-      a = await bm(a.id, t);
+      a = await $m(a.id, t);
     } catch {
       i == null || i.peek("warning", { data: { message: "Lost track of the regeneration job." } });
       return;
@@ -2802,66 +2809,66 @@ async function Tu(e, t, i) {
       data: { headline: `Regeneration ${a.status}`, message: a.failures[0] ?? "" }
     });
 }
-class Wl extends ri {
+class Ul extends li {
   async execute() {
     var p;
     const t = this.args.unique;
     if (!t) return;
-    const { data: i } = await x(this, (y) => ss([t], y)), a = ((p = i == null ? void 0 : i[0]) == null ? void 0 : p.name) ?? "this template";
-    await Pc(this, {
+    const { data: i } = await x(this, (y) => rs([t], y)), a = ((p = i == null ? void 0 : i[0]) == null ? void 0 : p.name) ?? "this template";
+    await Mc(this, {
       headline: `Regenerate every image for '${a}'?`,
       content: "Each node's existing image file is replaced in place, so links keep working. This can take a while on a large site.",
       confirmLabel: "Regenerate",
       color: "warning"
     });
-    const { data: o, error: s } = await x(this, (y) => Hc(t, !1, y));
+    const { data: o, error: s } = await x(this, (y) => Jc(t, !1, y));
     if (s || !o) throw s ?? new Error("Regeneration could not be started.");
     const n = await this.getContext(Y);
     n == null || n.peek("positive", { data: { message: `Regenerating ${o.total} item(s)…` } });
-    const l = await this.getContext(Ce);
-    await Tu(o, () => l == null ? void 0 : l.getLatestToken(), n);
+    const l = await this.getContext(Oe);
+    await Du(o, () => l == null ? void 0 : l.getLatestToken(), n);
   }
 }
-const lf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const hf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiRegenerateTemplateEntityAction: Wl,
-  api: Wl
-}, Symbol.toStringTag, { value: "Module" })), cf = new Rc(
+  DiRegenerateTemplateEntityAction: Ul,
+  api: Ul
+}, Symbol.toStringTag, { value: "Module" })), mf = new Lc(
   "DynamicImages.Modal.FontUpload",
   { modal: { type: "dialog", size: "small" } }
-), uf = new Rc(
+), yf = new Lc(
   "DynamicImages.Modal.ImportTemplate",
   { modal: { type: "sidebar", size: "small" } }
 );
-class Nl extends ri {
+class Bl extends li {
   async execute() {
-    const { json: t } = await Wn(this, uf, { data: {} }), i = this.args.unique ?? null, { data: a, error: o } = await x(this, (l) => zh(t, "create", l, i));
+    const { json: t } = await Wn(this, yf, { data: {} }), i = this.args.unique ?? null, { data: a, error: o } = await x(this, (l) => Uh(t, "create", l, i));
     if (o || !a) throw o ?? new Error("The template could not be imported.");
     const s = await this.getContext(Y);
     s == null || s.peek("positive", { data: { message: `'${a.template.name}' imported` } });
     for (const l of a.warnings) s == null || s.peek("warning", { data: { message: l.message } });
     const n = await this.getContext(st);
-    n == null || n.dispatchEvent(new ni({
+    n == null || n.dispatchEvent(new ri({
       entityType: this.args.entityType,
       unique: this.args.unique
     }));
   }
 }
-const df = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const ff = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiImportTemplateEntityAction: Nl,
-  api: Nl
+  DiImportTemplateEntityAction: Bl,
+  api: Bl
 }, Symbol.toStringTag, { value: "Module" }));
-var pf = Object.defineProperty, hf = Object.getOwnPropertyDescriptor, ku = (e) => {
+var gf = Object.defineProperty, vf = Object.getOwnPropertyDescriptor, Su = (e) => {
   throw TypeError(e);
-}, Du = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? hf(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+}, Eu = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? vf(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && pf(t, i, o), o;
-}, mf = (e, t, i) => t.has(e) || ku("Cannot " + i), yf = (e, t, i) => t.has(e) ? ku("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Ul = (e, t, i) => (mf(e, t, "access private method"), i), co, Su, Eu;
-let Ni = class extends Mc {
+  return a && o && gf(t, i, o), o;
+}, bf = (e, t, i) => t.has(e) || Su("Cannot " + i), _f = (e, t, i) => t.has(e) ? Su("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), jl = (e, t, i) => (bf(e, t, "access private method"), i), uo, Iu, Cu;
+let Bi = class extends zc {
   constructor() {
-    super(...arguments), yf(this, co), this._json = "";
+    super(...arguments), _f(this, uo), this._json = "";
   }
   render() {
     return r`
@@ -2872,7 +2879,7 @@ let Ni = class extends Mc {
             label="Template JSON"
             description="Paste an exported template, or choose its .json file. An alias already in use gets a new one.">
             <div slot="editor" class="editor">
-              <input type="file" accept=".json,application/json" @change=${Ul(this, co, Su)} aria-label="Choose a file" />
+              <input type="file" accept=".json,application/json" @change=${jl(this, uo, Iu)} aria-label="Choose a file" />
               <uui-textarea
                 label="Template JSON"
                 rows="16"
@@ -2888,22 +2895,22 @@ let Ni = class extends Mc {
             color="positive"
             label="Import"
             ?disabled=${!this._json.trim()}
-            @click=${Ul(this, co, Eu)}></uui-button>
+            @click=${jl(this, uo, Cu)}></uui-button>
         </div>
       </umb-body-layout>
     `;
   }
 };
-co = /* @__PURE__ */ new WeakSet();
-Su = async function(e) {
+uo = /* @__PURE__ */ new WeakSet();
+Iu = async function(e) {
   var i;
   const t = (i = e.target.files) == null ? void 0 : i[0];
   t && (this._json = await t.text());
 };
-Eu = function() {
+Cu = function() {
   this._json.trim() && (this.value = { json: this._json }, this._submitModal());
 };
-Ni.styles = [
+Bi.styles = [
   M`
       .editor {
         display: flex;
@@ -2917,26 +2924,26 @@ Ni.styles = [
       }
     `
 ];
-Du([
+Eu([
   m()
-], Ni.prototype, "_json", 2);
-Ni = Du([
-  A("di-import-template-modal")
-], Ni);
-const ff = Ni, gf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+], Bi.prototype, "_json", 2);
+Bi = Eu([
+  F("di-import-template-modal")
+], Bi);
+const wf = Bi, $f = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiImportTemplateModalElement() {
-    return Ni;
+    return Bi;
   },
-  default: ff
+  default: wf
 }, Symbol.toStringTag, { value: "Module" }));
-function Iu(e) {
+function Ou(e) {
   const t = e.entityType === "folder";
   return {
     unique: e.key,
     entityType: t ? U : H,
     name: e.name,
-    icon: t ? uu : e.isEnabled ? Vn : qn,
+    icon: t ? pu : e.isEnabled ? Vn : qn,
     isFolder: t,
     docTypes: (e.docTypeAliases ?? []).join(", "),
     targetProperty: e.targetPropertyAlias ?? "",
@@ -2946,54 +2953,54 @@ function Iu(e) {
     updated: e.updatedUtc ?? void 0
   };
 }
-class Bl extends Ue {
+class Kl extends Ue {
   async requestCollection(t = {}) {
-    const i = await this.getContext(Nn), a = (i == null ? void 0 : i.getUnique()) ?? null, { data: o, error: s } = await x(this, (n) => Uh({ parentKey: a, filter: t.filter, skip: t.skip, take: t.take }, n));
-    return o ? { data: { total: o.total, items: o.items.map(Iu) } } : { error: s };
+    const i = await this.getContext(Nn), a = (i == null ? void 0 : i.getUnique()) ?? null, { data: o, error: s } = await x(this, (n) => Kh({ parentKey: a, filter: t.filter, skip: t.skip, take: t.take }, n));
+    return o ? { data: { total: o.total, items: o.items.map(Ou) } } : { error: s };
   }
 }
-const vf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const xf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiTemplateCollectionRepository: Bl,
-  api: Bl,
-  mapCollectionItem: Iu
+  DiTemplateCollectionRepository: Kl,
+  api: Kl,
+  mapCollectionItem: Ou
 }, Symbol.toStringTag, { value: "Module" }));
-class jl extends Lc {
+class Vl extends Wc {
   async requestItemHref(t) {
     return t.entityType === U ? ti(U, t.unique) : Ua(t.unique);
   }
 }
-const bf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Tf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiTemplateCollectionContext: jl,
-  api: jl
+  DiTemplateCollectionContext: Vl,
+  api: Vl
 }, Symbol.toStringTag, { value: "Module" }));
-var _f = Object.defineProperty, wf = Object.getOwnPropertyDescriptor, Cu = (e) => {
+var kf = Object.defineProperty, Df = Object.getOwnPropertyDescriptor, Au = (e) => {
   throw TypeError(e);
-}, Ki = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? wf(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+}, qi = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? Df(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && _f(t, i, o), o;
-}, lr = (e, t, i) => t.has(e) || Cu("Cannot " + i), Xs = (e, t, i) => (lr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), Kl = (e, t, i) => t.has(e) ? Cu("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), $f = (e, t, i, a) => (lr(e, t, "write to private field"), t.set(e, i), i), Vl = (e, t, i) => (lr(e, t, "access private method"), i), Ou = (e, t, i, a) => ({
+  return a && o && kf(t, i, o), o;
+}, lr = (e, t, i) => t.has(e) || Au("Cannot " + i), Xs = (e, t, i) => (lr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), ql = (e, t, i) => t.has(e) ? Au("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Sf = (e, t, i, a) => (lr(e, t, "write to private field"), t.set(e, i), i), Yl = (e, t, i) => (lr(e, t, "access private method"), i), Fu = (e, t, i, a) => ({
   set _(o) {
-    $f(e, t, o);
+    Sf(e, t, o);
   },
   get _() {
     return Xs(e, t, a);
   }
-}), vi, uo, Js;
+}), bi, po, Js;
 let Et = class extends R {
   constructor() {
-    super(...arguments), Kl(this, uo), this.label = "", this.drawn = !1, this._failed = !1, Kl(this, vi, 0);
+    super(...arguments), ql(this, po), this.label = "", this.drawn = !1, this._failed = !1, ql(this, bi, 0);
   }
   updated(e) {
-    e.has("blob") && Vl(this, uo, Js).call(this, this.blob ?? void 0);
+    e.has("blob") && Yl(this, po, Js).call(this, this.blob ?? void 0);
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), Ou(this, vi)._++, this._canvas && (this._canvas.width = 0, this._canvas.height = 0), this.drawn = !1;
+    super.disconnectedCallback(), Fu(this, bi)._++, this._canvas && (this._canvas.width = 0, this._canvas.height = 0), this.drawn = !1;
   }
   connectedCallback() {
-    super.connectedCallback(), this.hasUpdated && this.blob && Vl(this, uo, Js).call(this, this.blob);
+    super.connectedCallback(), this.hasUpdated && this.blob && Yl(this, po, Js).call(this, this.blob);
   }
   render() {
     return r`<canvas
@@ -3005,11 +3012,11 @@ let Et = class extends R {
       height="0"></canvas>`;
   }
 };
-vi = /* @__PURE__ */ new WeakMap();
-uo = /* @__PURE__ */ new WeakSet();
+bi = /* @__PURE__ */ new WeakMap();
+po = /* @__PURE__ */ new WeakSet();
 Js = async function(e) {
   var o;
-  const t = ++Ou(this, vi)._, i = this._canvas;
+  const t = ++Fu(this, bi)._, i = this._canvas;
   if (!i) return;
   if (!e) {
     i.width = 0, i.height = 0, this.drawn = !1;
@@ -3019,11 +3026,11 @@ Js = async function(e) {
   try {
     a = await createImageBitmap(e);
   } catch {
-    t === Xs(this, vi) && (this._failed = !0, this.drawn = !1);
+    t === Xs(this, bi) && (this._failed = !0, this.drawn = !1);
     return;
   }
   try {
-    if (t !== Xs(this, vi)) return;
+    if (t !== Xs(this, bi)) return;
     i.width = a.width, i.height = a.height, (o = i.getContext("2d")) == null || o.drawImage(a, 0, 0), this._failed = !1, this.drawn = !0;
   } finally {
     a.close();
@@ -3046,60 +3053,60 @@ Et.styles = M`
       display: none;
     }
   `;
-Ki([
+qi([
   f({ attribute: !1 })
 ], Et.prototype, "blob", 2);
-Ki([
+qi([
   f({ type: String })
 ], Et.prototype, "label", 2);
-Ki([
+qi([
   f({ type: Boolean, reflect: !0 })
 ], Et.prototype, "drawn", 2);
-Ki([
+qi([
   m()
 ], Et.prototype, "_failed", 2);
-Ki([
-  bh("canvas")
+qi([
+  $h("canvas")
 ], Et.prototype, "_canvas", 2);
-Et = Ki([
-  A("di-bitmap")
+Et = qi([
+  F("di-bitmap")
 ], Et);
-var xf = Object.defineProperty, Tf = Object.getOwnPropertyDescriptor, Au = (e) => {
+var Ef = Object.defineProperty, If = Object.getOwnPropertyDescriptor, Pu = (e) => {
   throw TypeError(e);
 }, nt = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? Tf(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+  for (var o = a > 1 ? void 0 : a ? If(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && xf(t, i, o), o;
-}, cr = (e, t, i) => t.has(e) || Au("Cannot " + i), Wo = (e, t, i) => (cr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), to = (e, t, i) => t.has(e) ? Au("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), po = (e, t, i, a) => (cr(e, t, "write to private field"), t.set(e, i), i), Ds = (e, t, i) => (cr(e, t, "access private method"), i), No, Ji, _a, Zi, Fu, Pu, Ru;
-const kf = 400;
+  return a && o && Ef(t, i, o), o;
+}, cr = (e, t, i) => t.has(e) || Pu("Cannot " + i), Uo = (e, t, i) => (cr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), io = (e, t, i) => t.has(e) ? Pu("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), ho = (e, t, i, a) => (cr(e, t, "write to private field"), t.set(e, i), i), Ss = (e, t, i) => (cr(e, t, "access private method"), i), Bo, Qi, _a, ea, Ru, Mu, Lu;
+const Cf = 400;
 let ge = class extends R {
   constructor() {
-    super(), to(this, Zi), this.selectable = !1, this.selected = !1, this.selectOnly = !1, this.disabled = !1, this._failed = !1, to(this, No), to(this, Ji), to(this, _a), this.consumeContext(Ce, (e) => {
-      po(this, No, e);
+    super(), io(this, ea), this.selectable = !1, this.selected = !1, this.selectOnly = !1, this.disabled = !1, this._failed = !1, io(this, Bo), io(this, Qi), io(this, _a), this.consumeContext(Oe, (e) => {
+      ho(this, Bo, e);
     });
   }
   connectedCallback() {
-    super.connectedCallback(), po(this, Ji, new IntersectionObserver((e) => {
-      e.some((t) => t.isIntersecting) && Ds(this, Zi, Fu).call(this);
-    })), Wo(this, Ji).observe(this);
+    super.connectedCallback(), ho(this, Qi, new IntersectionObserver((e) => {
+      e.some((t) => t.isIntersecting) && Ss(this, ea, Ru).call(this);
+    })), Uo(this, Qi).observe(this);
   }
   disconnectedCallback() {
     var e;
-    super.disconnectedCallback(), (e = Wo(this, Ji)) == null || e.disconnect(), this._thumbnail = void 0, po(this, _a, void 0);
+    super.disconnectedCallback(), (e = Uo(this, Qi)) == null || e.disconnect(), this._thumbnail = void 0, ho(this, _a, void 0);
   }
   render() {
     return this.item ? r`
       <uui-card-media
         name=${this.item.name}
-        detail=${fa(this.item.docTypes || void 0)}
-        href=${fa(this.href)}
+        detail=${va(this.item.docTypes || void 0)}
+        href=${va(this.href)}
         data-mark="${this.item.entityType}:${this.item.unique}"
         ?selectable=${this.selectable}
         ?select-only=${this.selectOnly}
         ?selected=${this.selected}
         ?disabled=${this.disabled}
-        @selected=${Ds(this, Zi, Pu)}
-        @deselected=${Ds(this, Zi, Ru)}>
+        @selected=${Ss(this, ea, Mu)}
+        @deselected=${Ss(this, ea, Lu)}>
         ${this._thumbnail ? r`<di-bitmap .blob=${this._thumbnail} label=${this.item.name}></di-bitmap>` : r`<umb-icon name=${this._failed ? "icon-picture" : this.item.icon}></umb-icon>`}
         ${this.item.isEnabled === !1 ? r`<uui-tag slot="tag" look="secondary">Disabled</uui-tag>` : h}
         <slot name="actions" slot="actions"></slot>
@@ -3107,29 +3114,29 @@ let ge = class extends R {
     ` : h;
   }
 };
-No = /* @__PURE__ */ new WeakMap();
-Ji = /* @__PURE__ */ new WeakMap();
+Bo = /* @__PURE__ */ new WeakMap();
+Qi = /* @__PURE__ */ new WeakMap();
 _a = /* @__PURE__ */ new WeakMap();
-Zi = /* @__PURE__ */ new WeakSet();
-Fu = async function() {
+ea = /* @__PURE__ */ new WeakSet();
+Ru = async function() {
   const e = this.item, t = e ? `${e.unique}:${e.updated ?? ""}` : void 0;
-  if (!(!e || e.isFolder || !t || Wo(this, _a) === t)) {
-    po(this, _a, t);
+  if (!(!e || e.isFolder || !t || Uo(this, _a) === t)) {
+    ho(this, _a, t);
     try {
-      this._thumbnail = await Bh(e.unique, kf, () => {
+      this._thumbnail = await Vh(e.unique, Cf, () => {
         var i;
-        return (i = Wo(this, No)) == null ? void 0 : i.getLatestToken();
+        return (i = Uo(this, Bo)) == null ? void 0 : i.getLatestToken();
       }), this._failed = !1;
     } catch {
       this._failed = !0;
     }
   }
 };
-Pu = function(e) {
-  this.item && (e.stopPropagation(), this.dispatchEvent(new zc(this.item.unique)));
+Mu = function(e) {
+  this.item && (e.stopPropagation(), this.dispatchEvent(new Nc(this.item.unique)));
 };
-Ru = function(e) {
-  this.item && (e.stopPropagation(), this.dispatchEvent(new Wc(this.item.unique)));
+Lu = function(e) {
+  this.item && (e.stopPropagation(), this.dispatchEvent(new Uc(this.item.unique)));
 };
 ge.styles = [
   M`
@@ -3176,9 +3183,9 @@ nt([
   m()
 ], ge.prototype, "_failed", 2);
 ge = nt([
-  A("di-template-collection-card")
+  F("di-template-collection-card")
 ], ge);
-const Df = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Of = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiTemplateCollectionCardElement() {
     return ge;
@@ -3187,12 +3194,12 @@ const Df = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     return ge;
   }
 }, Symbol.toStringTag, { value: "Module" }));
-function ql(e) {
+function Gl(e) {
   const t = e.paging;
   return { skip: (t == null ? void 0 : t.skip) ?? e.skip ?? 0, take: (t == null ? void 0 : t.take) ?? e.take ?? 100 };
 }
-function Sf(e) {
-  const t = e.parentKey ? e.entityType === "font" ? J : oe : St;
+function Af(e) {
+  const t = e.parentKey ? e.entityType === "font" ? J : se : St;
   return {
     unique: e.key,
     parent: { unique: e.parentKey, entityType: t },
@@ -3204,28 +3211,28 @@ function Sf(e) {
     isUrlFont: e.isUrlFont
   };
 }
-class Ef extends Oc {
+class Ff extends Fc {
   constructor(t) {
     super(t, {
       getRootItems: (i) => {
-        const { skip: a, take: o } = ql(i);
-        return x(t, (s) => Jr(a, o, i.foldersOnly ?? !1, s));
+        const { skip: a, take: o } = Gl(i);
+        return x(t, (s) => Qr(a, o, i.foldersOnly ?? !1, s));
       },
       getChildrenOf: (i) => {
-        const { skip: a, take: o } = ql(i);
+        const { skip: a, take: o } = Gl(i);
         if (i.parent.unique === null)
-          return x(t, (n) => Jr(a, o, i.foldersOnly ?? !1, n));
+          return x(t, (n) => Qr(a, o, i.foldersOnly ?? !1, n));
         const s = i.parent.unique;
-        return x(t, (n) => om(s, a, o, i.foldersOnly ?? !1, n));
+        return x(t, (n) => rm(s, a, o, i.foldersOnly ?? !1, n));
       },
-      getAncestorsOf: (i) => x(t, (a) => sm(i.treeItem.unique, a)),
-      mapper: Sf
+      getAncestorsOf: (i) => x(t, (a) => lm(i.treeItem.unique, a)),
+      mapper: Af
     });
   }
 }
-class Yl extends Ac {
+class Hl extends Pc {
   constructor(t) {
-    super(t, Ef);
+    super(t, Ff);
   }
   async requestTreeRoot() {
     const { data: t } = await this._treeSource.getRootItems({ skip: 0, take: 0, paging: { skip: 0, take: 0 } });
@@ -3239,22 +3246,22 @@ class Yl extends Ac {
     } };
   }
 }
-const If = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Pf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiFontTreeRepository: Yl,
-  api: Yl
+  DiFontTreeRepository: Hl,
+  api: Hl
 }, Symbol.toStringTag, { value: "Module" }));
-class Gl extends Mn {
+class Xl extends Mn {
   constructor(t) {
     super(t, {
-      workspaceAlias: Po,
-      entityType: oe,
-      detailRepositoryAlias: la
+      workspaceAlias: Mo,
+      entityType: se,
+      detailRepositoryAlias: ua
     }), this.routes.setRoutes([
       {
         path: "edit/:unique",
         // The same element as a template folder's: core's editable folder header, nothing more.
-        component: () => Promise.resolve().then(() => ch),
+        component: () => Promise.resolve().then(() => ph),
         setup: (i, a) => {
           this.load(a.match.params.unique);
         }
@@ -3262,12 +3269,12 @@ class Gl extends Mn {
     ]);
   }
 }
-const Cf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Rf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiFontFolderWorkspaceContext: Gl,
-  api: Gl
+  DiFontFolderWorkspaceContext: Xl,
+  api: Xl
 }, Symbol.toStringTag, { value: "Module" }));
-function Of(e) {
+function Mf(e) {
   switch (e.sourceKind) {
     case "path":
       return "wwwroot";
@@ -3279,7 +3286,7 @@ function Of(e) {
       return "";
   }
 }
-function Mu(e) {
+function zu(e) {
   return {
     unique: e.key,
     entityType: Zn(e.entityType),
@@ -3290,31 +3297,31 @@ function Mu(e) {
     usedBy: e.usedByTemplateCount === null ? "" : String(e.usedByTemplateCount),
     weight: e.weight === null ? "" : String(e.weight),
     style: e.isItalic === null ? "" : e.isItalic ? "Italic" : "Upright",
-    source: Of(e),
+    source: Mf(e),
     sampleFontKey: e.sampleFontKey
   };
 }
-class Hl extends Ue {
+class Jl extends Ue {
   async requestCollection(t = {}) {
-    const i = await this.getContext(Nn), a = (i == null ? void 0 : i.getUnique()) ?? null, { data: o, error: s } = await x(this, (n) => nm({ parentKey: a, filter: t.filter, skip: t.skip, take: t.take }, n));
-    return o ? { data: { total: o.total, items: o.items.map(Mu) } } : { error: s };
+    const i = await this.getContext(Nn), a = (i == null ? void 0 : i.getUnique()) ?? null, { data: o, error: s } = await x(this, (n) => cm({ parentKey: a, filter: t.filter, skip: t.skip, take: t.take }, n));
+    return o ? { data: { total: o.total, items: o.items.map(zu) } } : { error: s };
   }
 }
-const Af = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Lf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiFontCollectionRepository: Hl,
-  api: Hl,
-  mapFontCollectionItem: Mu
+  DiFontCollectionRepository: Jl,
+  api: Jl,
+  mapFontCollectionItem: zu
 }, Symbol.toStringTag, { value: "Module" }));
-class Xl extends Lc {
+class Zl extends Wc {
   async requestItemHref(t) {
     return ti(t.entityType, t.unique);
   }
 }
-const Jl = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Ql = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiFontCollectionContext: Xl,
-  api: Xl
+  DiFontCollectionContext: Zl,
+  api: Zl
 }, Symbol.toStringTag, { value: "Module" })), Zs = /* @__PURE__ */ new Map(), Ba = (e) => `di-${e}`;
 function ur(e, t) {
   if (!e) return Promise.resolve(void 0);
@@ -3322,7 +3329,7 @@ function ur(e, t) {
   if (i) return i;
   const a = (async () => {
     try {
-      const o = await am(e, t), s = new FontFace(Ba(e), o);
+      const o = await nm(e, t), s = new FontFace(Ba(e), o);
       return await s.load(), document.fonts.add(s), s;
     } catch (o) {
       console.warn("[DynamicImages] Could not load font", e, o);
@@ -3331,28 +3338,28 @@ function ur(e, t) {
   })();
   return Zs.set(e, a), a;
 }
-async function Ff(e, t) {
+async function zf(e, t) {
   const i = [...new Set([...e].filter(Boolean))];
   await Promise.all(i.map((a) => ur(a, t)));
 }
-function Pf(e) {
+function Wf(e) {
   Zs.delete(e);
 }
-var Rf = Object.defineProperty, Mf = Object.getOwnPropertyDescriptor, Lu = (e) => {
+var Nf = Object.defineProperty, Uf = Object.getOwnPropertyDescriptor, Wu = (e) => {
   throw TypeError(e);
 }, At = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? Mf(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+  for (var o = a > 1 ? void 0 : a ? Uf(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && Rf(t, i, o), o;
-}, dr = (e, t, i) => t.has(e) || Lu("Cannot " + i), Ss = (e, t, i) => (dr(e, t, "read from private field"), t.get(e)), Es = (e, t, i) => t.has(e) ? Lu("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), zu = (e, t, i, a) => (dr(e, t, "write to private field"), t.set(e, i), i), io = (e, t, i) => (dr(e, t, "access private method"), i), Uo, ca, pi, Qs, Wu, Nu;
-let Te = class extends R {
+  return a && o && Nf(t, i, o), o;
+}, dr = (e, t, i) => t.has(e) || Wu("Cannot " + i), Es = (e, t, i) => (dr(e, t, "read from private field"), t.get(e)), Is = (e, t, i) => t.has(e) ? Wu("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Nu = (e, t, i, a) => (dr(e, t, "write to private field"), t.set(e, i), i), ao = (e, t, i) => (dr(e, t, "access private method"), i), jo, da, hi, Qs, Uu, Bu;
+let ke = class extends R {
   constructor() {
-    super(), Es(this, pi), this.selectable = !1, this.selected = !1, this.selectOnly = !1, this.disabled = !1, this._loaded = !1, Es(this, Uo), Es(this, ca), this.consumeContext(Ce, (e) => {
-      zu(this, Uo, e), io(this, pi, Qs).call(this);
+    super(), Is(this, hi), this.selectable = !1, this.selected = !1, this.selectOnly = !1, this.disabled = !1, this._loaded = !1, Is(this, jo), Is(this, da), this.consumeContext(Oe, (e) => {
+      Nu(this, jo, e), ao(this, hi, Qs).call(this);
     });
   }
   willUpdate(e) {
-    super.willUpdate(e), e.has("item") && io(this, pi, Qs).call(this);
+    super.willUpdate(e), e.has("item") && ao(this, hi, Qs).call(this);
   }
   render() {
     if (!this.item) return h;
@@ -3360,38 +3367,38 @@ let Te = class extends R {
     return r`
       <uui-card-media
         name=${this.item.name}
-        detail=${fa(e)}
-        href=${fa(this.href)}
+        detail=${va(e)}
+        href=${va(this.href)}
         data-mark="${this.item.entityType}:${this.item.unique}"
         ?selectable=${this.selectable}
         ?select-only=${this.selectOnly}
         ?selected=${this.selected}
         ?disabled=${this.disabled}
-        @selected=${io(this, pi, Wu)}
-        @deselected=${io(this, pi, Nu)}>
+        @selected=${ao(this, hi, Uu)}
+        @deselected=${ao(this, hi, Bu)}>
         ${this.item.sampleFontKey && this._loaded ? r`<div class="specimen" style="font-family: ${Ba(this.item.sampleFontKey)}, serif">Aa Bb</div>` : r`<umb-icon name=${this.item.icon}></umb-icon>`}
         <slot name="actions" slot="actions"></slot>
       </uui-card-media>
     `;
   }
 };
-Uo = /* @__PURE__ */ new WeakMap();
-ca = /* @__PURE__ */ new WeakMap();
-pi = /* @__PURE__ */ new WeakSet();
+jo = /* @__PURE__ */ new WeakMap();
+da = /* @__PURE__ */ new WeakMap();
+hi = /* @__PURE__ */ new WeakSet();
 Qs = function() {
   var i;
-  const e = (i = this.item) == null ? void 0 : i.sampleFontKey, t = Ss(this, Uo);
-  !t || !e || Ss(this, ca) === e || (zu(this, ca, e), this._loaded = !1, ur(e, () => t.getLatestToken()).then((a) => {
-    Ss(this, ca) === e && (this._loaded = !!a);
+  const e = (i = this.item) == null ? void 0 : i.sampleFontKey, t = Es(this, jo);
+  !t || !e || Es(this, da) === e || (Nu(this, da, e), this._loaded = !1, ur(e, () => t.getLatestToken()).then((a) => {
+    Es(this, da) === e && (this._loaded = !!a);
   }));
 };
-Wu = function(e) {
-  this.item && (e.stopPropagation(), this.dispatchEvent(new zc(this.item.unique)));
+Uu = function(e) {
+  this.item && (e.stopPropagation(), this.dispatchEvent(new Nc(this.item.unique)));
 };
-Nu = function(e) {
-  this.item && (e.stopPropagation(), this.dispatchEvent(new Wc(this.item.unique)));
+Bu = function(e) {
+  this.item && (e.stopPropagation(), this.dispatchEvent(new Uc(this.item.unique)));
 };
-Te.styles = [
+ke.styles = [
   M`
       uui-card-media {
         height: 100%;
@@ -3414,40 +3421,40 @@ Te.styles = [
 ];
 At([
   f({ type: Object })
-], Te.prototype, "item", 2);
+], ke.prototype, "item", 2);
 At([
   f({ type: Boolean })
-], Te.prototype, "selectable", 2);
+], ke.prototype, "selectable", 2);
 At([
   f({ type: Boolean })
-], Te.prototype, "selected", 2);
+], ke.prototype, "selected", 2);
 At([
   f({ type: Boolean, attribute: "select-only" })
-], Te.prototype, "selectOnly", 2);
+], ke.prototype, "selectOnly", 2);
 At([
   f({ type: Boolean })
-], Te.prototype, "disabled", 2);
+], ke.prototype, "disabled", 2);
 At([
   f({ type: String })
-], Te.prototype, "href", 2);
+], ke.prototype, "href", 2);
 At([
   m()
-], Te.prototype, "_loaded", 2);
-Te = At([
-  A("di-font-collection-card")
-], Te);
-const Lf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+], ke.prototype, "_loaded", 2);
+ke = At([
+  F("di-font-collection-card")
+], ke);
+const Bf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiFontCollectionCardElement() {
-    return Te;
+    return ke;
   },
   get element() {
-    return Te;
+    return ke;
   }
 }, Symbol.toStringTag, { value: "Module" }));
-class Zl extends Ue {
+class ec extends Ue {
   async requestReferencedBy(t, i = 0, a = 20) {
-    const { data: o, error: s } = await x(this, (l) => Bc(t, i, a, l));
+    const { data: o, error: s } = await x(this, (l) => Kc(t, i, a, l));
     if (!o) return { error: s };
     const n = o.items.map((l) => ({
       entityType: H,
@@ -3459,36 +3466,36 @@ class Zl extends Ue {
   }
   /** Which of a bulk selection is in use - the fonts themselves, which the bulk modal names. */
   async requestAreReferenced(t, i = 0, a = 20) {
-    const { data: o, error: s } = await x(this, (n) => rm(t, i, a, n));
+    const { data: o, error: s } = await x(this, (n) => um(t, i, a, n));
     return o ? { data: { total: o.total, items: o.items.map(tr) } } : { error: s };
   }
 }
-const zf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const jf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiFontReferenceRepository: Zl,
-  api: Zl
+  DiFontReferenceRepository: ec,
+  api: ec
 }, Symbol.toStringTag, { value: "Module" }));
-class Ql extends Ue {
+class tc extends Ue {
   delete(t) {
     return x(this, async (i) => {
-      const [a] = await ns([t], i);
+      const [a] = await ls([t], i);
       switch (a == null ? void 0 : a.entityType) {
         case "folder":
-          return jc(t, i);
+          return Vc(t, i);
         case "family":
-          return Kc(t, i);
+          return qc(t, i);
         default:
-          return Uc(t, i);
+          return jc(t, i);
       }
     });
   }
 }
-const Wf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Kf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiFontBulkDeleteRepository: Ql,
-  api: Ql
+  DiFontBulkDeleteRepository: tc,
+  api: tc
 }, Symbol.toStringTag, { value: "Module" }));
-class Uu extends Ue {
+class ju extends Ue {
   async moved(t, i) {
     if (i) {
       const o = await this.getContext(Y);
@@ -3496,47 +3503,47 @@ class Uu extends Ue {
     }
     const a = await this.getContext(st).catch(() => {
     });
-    a == null || a.dispatchEvent(new ni({
-      entityType: t ? oe : St,
+    a == null || a.dispatchEvent(new ri({
+      entityType: t ? se : St,
       unique: t
     }));
   }
 }
-class Bu extends Uu {
+class Ku extends ju {
   async requestMoveTo(t) {
     const i = t.destination.unique, { error: a } = await x(this, (o) => this.move(t.unique, i, o));
     return a || await this.moved(i, "Moved"), { error: a };
   }
 }
-class Nf extends Bu {
+class Vf extends Ku {
   constructor() {
-    super(...arguments), this.move = hm;
+    super(...arguments), this.move = fm;
   }
 }
-class Uf extends Bu {
+class qf extends Ku {
   constructor() {
-    super(...arguments), this.move = mm;
+    super(...arguments), this.move = gm;
   }
 }
-class Bf extends Uu {
+class Yf extends ju {
   async requestBulkMoveTo(t) {
-    const i = t.destination.unique, { error: a } = await x(this, (o) => fm(t.uniques, i, o));
+    const i = t.destination.unique, { error: a } = await x(this, (o) => bm(t.uniques, i, o));
     return await this.moved(i, a ? void 0 : `Moved ${t.uniques.length} item${t.uniques.length === 1 ? "" : "s"}`), { error: a };
   }
 }
-const jf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Gf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  api: Nf
-}, Symbol.toStringTag, { value: "Module" })), Kf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  api: Vf
+}, Symbol.toStringTag, { value: "Module" })), Hf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  api: Uf
-}, Symbol.toStringTag, { value: "Module" })), Vf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  api: qf
+}, Symbol.toStringTag, { value: "Module" })), Xf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  api: Bf
+  api: Yf
 }, Symbol.toStringTag, { value: "Module" }));
-class ec extends Ue {
+class ic extends Ue {
   async sortChildrenOf(t) {
-    const i = t.sorting.map((o) => ({ key: o.unique, sortOrder: o.sortOrder })), { error: a } = await x(this, (o) => ym(t.unique, i, o));
+    const i = t.sorting.map((o) => ({ key: o.unique, sortOrder: o.sortOrder })), { error: a } = await x(this, (o) => vm(t.unique, i, o));
     if (!a) {
       const o = await this.getContext(Y);
       o == null || o.peek("positive", { data: { message: "Sorted" } });
@@ -3544,12 +3551,12 @@ class ec extends Ue {
     return { error: a };
   }
 }
-const qf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Jf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiSortFontChildrenRepository: ec,
-  api: ec
+  DiSortFontChildrenRepository: ic,
+  api: ic
 }, Symbol.toStringTag, { value: "Module" }));
-class tc extends wh {
+class ac extends Th {
   constructor(t, i) {
     super(t, i), this.consumeContext(Nn, (a) => {
       this.observe(a == null ? void 0 : a.unique, async (o) => {
@@ -3558,23 +3565,23 @@ class tc extends wh {
           this.permitted = !1;
           return;
         }
-        const { data: s } = await x(this, (l) => ns([o], l));
+        const { data: s } = await x(this, (l) => ls([o], l));
         this.permitted = ((n = s == null ? void 0 : s[0]) == null ? void 0 : n.isUrlFont) ?? !1;
       });
     });
   }
 }
-const Yf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Zf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiIsWebFontCondition: tc,
-  api: tc
+  DiIsWebFontCondition: ac,
+  api: ac
 }, Symbol.toStringTag, { value: "Module" }));
-var Gf = Object.defineProperty, Hf = Object.getOwnPropertyDescriptor, us = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? Hf(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+var Qf = Object.defineProperty, eg = Object.getOwnPropertyDescriptor, ps = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? eg(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && Gf(t, i, o), o;
+  return a && o && Qf(t, i, o), o;
 };
-let ai = class extends R {
+let oi = class extends R {
   constructor() {
     super(...arguments), this.readonly = !1, this.standalone = !1;
   }
@@ -3591,94 +3598,94 @@ let ai = class extends R {
     ` : h;
   }
 };
-us([
+ps([
   f({ type: Object })
-], ai.prototype, "item", 2);
-us([
+], oi.prototype, "item", 2);
+ps([
   f({ type: Boolean })
-], ai.prototype, "readonly", 2);
-us([
+], oi.prototype, "readonly", 2);
+ps([
   f({ type: Boolean })
-], ai.prototype, "standalone", 2);
-ai = us([
-  A("di-template-item-ref")
-], ai);
-const Xf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+], oi.prototype, "standalone", 2);
+oi = ps([
+  F("di-template-item-ref")
+], oi);
+const tg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiTemplateItemRefElement() {
-    return ai;
+    return oi;
   },
   get element() {
-    return ai;
+    return oi;
   }
 }, Symbol.toStringTag, { value: "Module" }));
-class ds extends Fc {
+class hs extends Rc {
   async execute() {
     var n, l;
     const t = this.args.unique ?? null, i = { mode: this.mode };
     if (this.args.entityType === J && t) {
-      const { data: p } = await x(this, (y) => ns([t], y));
+      const { data: p } = await x(this, (y) => ls([t], y));
       i.familyKey = t, i.familyName = (n = p == null ? void 0 : p[0]) == null ? void 0 : n.name;
     } else
       i.parentKey = t;
-    const a = await Wn(this, cf, { data: i });
+    const a = await Wn(this, mf, { data: i });
     if (!(a != null && a.uploaded)) return;
     const o = await this.getContext(Y);
     o == null || o.peek("positive", { data: { message: "Font added" } }), (l = a.warnings) != null && l.length && (o == null || o.peek("warning", { data: { headline: "Some variants were not added", message: a.warnings.join(" ") } }));
     const s = await this.getContext(st);
-    s == null || s.dispatchEvent(new ni({ entityType: this.args.entityType, unique: t })), jn();
+    s == null || s.dispatchEvent(new ri({ entityType: this.args.entityType, unique: t })), jn();
   }
 }
-class Jf extends ds {
+class ig extends hs {
   constructor() {
     super(...arguments), this.mode = "upload";
   }
 }
-class Zf extends ds {
+class ag extends hs {
   constructor() {
     super(...arguments), this.mode = "web";
   }
 }
-class Qf extends ds {
+class og extends hs {
   constructor() {
     super(...arguments), this.mode = "path";
   }
 }
-class eg extends ds {
+class sg extends hs {
   constructor() {
     super(...arguments), this.mode = void 0;
   }
 }
-const tg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const ng = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  api: Jf
-}, Symbol.toStringTag, { value: "Module" })), ig = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  api: ig
+}, Symbol.toStringTag, { value: "Module" })), rg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  api: Zf
-}, Symbol.toStringTag, { value: "Module" })), ag = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  api: ag
+}, Symbol.toStringTag, { value: "Module" })), lg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  api: Qf
-}, Symbol.toStringTag, { value: "Module" })), og = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  api: og
+}, Symbol.toStringTag, { value: "Module" })), cg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  api: eg
+  api: sg
 }, Symbol.toStringTag, { value: "Module" }));
-class ic extends ri {
+class oc extends li {
   async getHref() {
     return this.args.unique ? ti(this.args.entityType, this.args.unique) : void 0;
   }
 }
-const sg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const ug = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiRenameFontFamilyEntityAction: ic,
-  api: ic
+  DiRenameFontFamilyEntityAction: oc,
+  api: oc
 }, Symbol.toStringTag, { value: "Module" }));
-class ac extends ri {
+class sc extends li {
   async execute() {
     const t = this.args.unique;
     if (!t) return;
-    const { data: i, error: a } = await x(this, (n) => tm(t, n));
+    const { data: i, error: a } = await x(this, (n) => om(t, n));
     if (a || !i) throw a ?? new Error("The font could not be refreshed.");
-    Pf(t);
+    Wf(t);
     const o = await this.getContext(Y);
     o == null || o.peek("positive", { data: { message: `'${i.familyName}' refreshed` } });
     const s = await this.getContext(st).catch(() => {
@@ -3686,21 +3693,21 @@ class ac extends ri {
     s == null || s.dispatchEvent(new zn({ unique: t, entityType: this.args.entityType }));
   }
 }
-const ng = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const dg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiRefreshFontEntityAction: ac,
-  api: ac
+  DiRefreshFontEntityAction: sc,
+  api: sc
 }, Symbol.toStringTag, { value: "Module" }));
-class oc extends Mn {
+class nc extends Mn {
   constructor(t) {
     super(t, {
-      workspaceAlias: Ro,
+      workspaceAlias: Lo,
       entityType: J,
       detailRepositoryAlias: Jn
     }), this.routes.setRoutes([
       {
         path: "edit/:unique",
-        component: () => Promise.resolve().then(() => Fb),
+        component: () => Promise.resolve().then(() => zb),
         setup: (i, a) => {
           this.load(a.match.params.unique);
         }
@@ -3708,21 +3715,21 @@ class oc extends Mn {
     ]);
   }
 }
-const rg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const pg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiFontFamilyWorkspaceContext: oc,
-  api: oc
+  DiFontFamilyWorkspaceContext: nc,
+  api: nc
 }, Symbol.toStringTag, { value: "Module" }));
-class sc extends mh {
+class rc extends gh {
   constructor(t) {
     super(t, {
-      workspaceAlias: lo,
+      workspaceAlias: co,
       entityType: Ze,
       detailRepositoryAlias: Xn
     }), this.current = this._data.current, this.routes.setRoutes([
       {
         path: "edit/:unique",
-        component: () => Promise.resolve().then(() => Lb),
+        component: () => Promise.resolve().then(() => Bb),
         setup: (i, a) => {
           this.load(a.match.params.unique);
         }
@@ -3735,35 +3742,35 @@ class sc extends mh {
   /** A detected weight is a guess read out of the file's names; this is how it is corrected. */
   setWeight(t) {
     const i = this._data.getCurrent();
-    this._data.updateCurrent({ weight: t, name: Lo(t, (i == null ? void 0 : i.isItalic) ?? !1) });
+    this._data.updateCurrent({ weight: t, name: Wo(t, (i == null ? void 0 : i.isItalic) ?? !1) });
   }
   setItalic(t) {
     const i = this._data.getCurrent();
-    this._data.updateCurrent({ isItalic: t, name: Lo((i == null ? void 0 : i.weight) ?? 400, t) });
+    this._data.updateCurrent({ isItalic: t, name: Wo((i == null ? void 0 : i.weight) ?? 400, t) });
   }
 }
 const pr = new ot(
-  hh.contextAlias,
+  fh.contextAlias,
   void 0,
   (e) => {
     var t;
     return ((t = e.getEntityType) == null ? void 0 : t.call(e)) === Ze;
   }
-), lg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+), hg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   DI_FONT_WORKSPACE_CONTEXT: pr,
-  DiFontWorkspaceContext: sc,
-  api: sc
+  DiFontWorkspaceContext: rc,
+  api: rc
 }, Symbol.toStringTag, { value: "Module" }));
-var cg = Object.defineProperty, ug = Object.getOwnPropertyDescriptor, ju = (e) => {
+var mg = Object.defineProperty, yg = Object.getOwnPropertyDescriptor, Vu = (e) => {
   throw TypeError(e);
 }, ja = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? ug(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+  for (var o = a > 1 ? void 0 : a ? yg(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && cg(t, i, o), o;
-}, hr = (e, t, i) => t.has(e) || ju("Cannot " + i), oi = (e, t, i) => (hr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), ao = (e, t, i) => t.has(e) ? ju("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), en = (e, t, i, a) => (hr(e, t, "write to private field"), t.set(e, i), i), Ge = (e, t, i) => (hr(e, t, "access private method"), i), xt, Bo, jo, Se, tn, Ku, ho, Vu, qu, Yu;
-const dg = ["Regular", "Bold", "Italic", "BoldItalic"];
-function pg(e) {
+  return a && o && mg(t, i, o), o;
+}, hr = (e, t, i) => t.has(e) || Vu("Cannot " + i), si = (e, t, i) => (hr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), oo = (e, t, i) => t.has(e) ? Vu("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), en = (e, t, i, a) => (hr(e, t, "write to private field"), t.set(e, i), i), Ge = (e, t, i) => (hr(e, t, "access private method"), i), xt, Ko, Vo, Ee, tn, qu, mo, Yu, Gu, Hu;
+const fg = ["Regular", "Bold", "Italic", "BoldItalic"];
+function gg(e) {
   switch (e.sourceKind) {
     case "path":
       return `wwwroot: ${e.path ?? ""}`;
@@ -3775,11 +3782,11 @@ function pg(e) {
 }
 let Qe = class extends R {
   constructor() {
-    super(), ao(this, Se), this._sampleLoaded = !1, this._usedBy = [], this._usedByTotal = 0, ao(this, xt), ao(this, Bo), ao(this, jo), this.consumeContext(Ce, (e) => {
-      en(this, Bo, () => e == null ? void 0 : e.getLatestToken()), Ge(this, Se, tn).call(this);
+    super(), oo(this, Ee), this._sampleLoaded = !1, this._usedBy = [], this._usedByTotal = 0, oo(this, xt), oo(this, Ko), oo(this, Vo), this.consumeContext(Oe, (e) => {
+      en(this, Ko, () => e == null ? void 0 : e.getLatestToken()), Ge(this, Ee, tn).call(this);
     }), this.consumeContext(pr, (e) => {
       en(this, xt, e), this.observe(e == null ? void 0 : e.current, (t) => {
-        this._data = t, Ge(this, Se, tn).call(this);
+        this._data = t, Ge(this, Ee, tn).call(this);
       });
     });
   }
@@ -3804,7 +3811,7 @@ let Qe = class extends R {
             .value=${String(e.weight)}
             @change=${(t) => {
       var i;
-      return (i = oi(this, xt)) == null ? void 0 : i.setWeight(Number(t.target.value) || 400);
+      return (i = si(this, xt)) == null ? void 0 : i.setWeight(Number(t.target.value) || 400);
     }}>
           </uui-input>
           <uui-toggle
@@ -3813,7 +3820,7 @@ let Qe = class extends R {
             ?checked=${e.isItalic}
             @change=${(t) => {
       var i;
-      return (i = oi(this, xt)) == null ? void 0 : i.setItalic(t.target.checked);
+      return (i = si(this, xt)) == null ? void 0 : i.setItalic(t.target.checked);
     }}>
             Italic
           </uui-toggle>
@@ -3826,8 +3833,8 @@ let Qe = class extends R {
 
       <uui-box headline="Named styles">
         <small class="hint">A named style - "Title", "Meta" - applies a size and face in one click in the designer.</small>
-        ${Ge(this, Se, Yu).call(this, e.styles)}
-        <uui-button look="secondary" label="Add a named style" @click=${Ge(this, Se, Vu)}>Add a style</uui-button>
+        ${Ge(this, Ee, Hu).call(this, e.styles)}
+        <uui-button look="secondary" label="Add a named style" @click=${Ge(this, Ee, Yu)}>Add a style</uui-button>
       </uui-box>
 
       <uui-box headline="Source">
@@ -3837,13 +3844,13 @@ let Qe = class extends R {
             ${e.font.familyKey ? r`<a href=${ti(J, e.font.familyKey)}>${e.font.familyName}</a>` : e.font.familyName}
           </dd>
           <dt>File</dt>
-          <dd>${pg(e.font)}</dd>
+          <dd>${gg(e.font)}</dd>
         </dl>
       </uui-box>
 
       <uui-box headline="Used by">
         ${this._usedByTotal === 0 ? r`<p class="hint">No template uses this font.</p>` : r`<ul class="used-by">
-              ${se(
+              ${ne(
       this._usedBy,
       (t) => t.key,
       (t) => r`<li>
@@ -3859,43 +3866,43 @@ let Qe = class extends R {
   }
 };
 xt = /* @__PURE__ */ new WeakMap();
-Bo = /* @__PURE__ */ new WeakMap();
-jo = /* @__PURE__ */ new WeakMap();
-Se = /* @__PURE__ */ new WeakSet();
+Ko = /* @__PURE__ */ new WeakMap();
+Vo = /* @__PURE__ */ new WeakMap();
+Ee = /* @__PURE__ */ new WeakSet();
 tn = async function() {
   var o;
-  const e = (o = this._data) == null ? void 0 : o.unique, t = oi(this, Bo);
-  if (!e || !t || oi(this, jo) === e) return;
-  en(this, jo, e);
+  const e = (o = this._data) == null ? void 0 : o.unique, t = si(this, Ko);
+  if (!e || !t || si(this, Vo) === e) return;
+  en(this, Vo, e);
   const [i, a] = await Promise.all([
     ur(e, t),
-    Bc(e, 0, 50, t).catch(() => {
+    Kc(e, 0, 50, t).catch(() => {
     })
   ]);
   this._sampleLoaded = !!i, this._usedBy = (a == null ? void 0 : a.items) ?? [], this._usedByTotal = (a == null ? void 0 : a.total) ?? 0;
 };
-Ku = async function() {
+qu = async function() {
   var a;
   await this.updateComplete, await new Promise((o) => requestAnimationFrame(o));
   const e = this.renderRoot.querySelectorAll(".style-name"), t = e[e.length - 1];
   if (!t) return;
   await t.updateComplete, (((a = t.shadowRoot) == null ? void 0 : a.querySelector("input")) ?? t).focus();
 };
-ho = function(e, t) {
+mo = function(e, t) {
   var a, o;
   const i = [...((a = this._data) == null ? void 0 : a.styles) ?? []];
-  i[e] = { ...i[e], ...t }, (o = oi(this, xt)) == null || o.setStyles(i);
+  i[e] = { ...i[e], ...t }, (o = si(this, xt)) == null || o.setStyles(i);
 };
-Vu = function() {
+Yu = function() {
   var e, t;
-  (t = oi(this, xt)) == null || t.setStyles([...((e = this._data) == null ? void 0 : e.styles) ?? [], { name: "New style", size: 32, fontStyle: "Regular" }]), Ge(this, Se, Ku).call(this);
+  (t = si(this, xt)) == null || t.setStyles([...((e = this._data) == null ? void 0 : e.styles) ?? [], { name: "New style", size: 32, fontStyle: "Regular" }]), Ge(this, Ee, qu).call(this);
 };
-qu = function(e) {
+Gu = function(e) {
   var i, a;
   const t = [...((i = this._data) == null ? void 0 : i.styles) ?? []];
-  t.splice(e, 1), (a = oi(this, xt)) == null || a.setStyles(t);
+  t.splice(e, 1), (a = si(this, xt)) == null || a.setStyles(t);
 };
-Yu = function(e) {
+Hu = function(e) {
   return e.length === 0 ? h : r`
       <uui-table>
         <uui-table-head>
@@ -3904,7 +3911,7 @@ Yu = function(e) {
           <uui-table-head-cell>Face</uui-table-head-cell>
           <uui-table-head-cell></uui-table-head-cell>
         </uui-table-head>
-        ${se(
+        ${ne(
     e,
     (t, i) => i,
     (t, i) => r`
@@ -3914,7 +3921,7 @@ Yu = function(e) {
                   class="style-name"
                   label="Style name"
                   .value=${t.name}
-                  @change=${(a) => Ge(this, Se, ho).call(this, i, { name: a.target.value })}>
+                  @change=${(a) => Ge(this, Ee, mo).call(this, i, { name: a.target.value })}>
                 </uui-input>
               </uui-table-cell>
               <uui-table-cell>
@@ -3922,14 +3929,14 @@ Yu = function(e) {
                   type="number"
                   label="Size"
                   .value=${String(t.size)}
-                  @change=${(a) => Ge(this, Se, ho).call(this, i, { size: Number(a.target.value) })}>
+                  @change=${(a) => Ge(this, Ee, mo).call(this, i, { size: Number(a.target.value) })}>
                 </uui-input>
               </uui-table-cell>
               <uui-table-cell>
                 <uui-select
                   label="Face"
-                  .options=${dg.map((a) => ({ name: a, value: a, selected: a === t.fontStyle }))}
-                  @change=${(a) => Ge(this, Se, ho).call(this, i, { fontStyle: a.target.value })}>
+                  .options=${fg.map((a) => ({ name: a, value: a, selected: a === t.fontStyle }))}
+                  @change=${(a) => Ge(this, Ee, mo).call(this, i, { fontStyle: a.target.value })}>
                 </uui-select>
               </uui-table-cell>
               <uui-table-cell>
@@ -3938,7 +3945,7 @@ Yu = function(e) {
                   look="secondary"
                   color="danger"
                   label="Remove ${t.name}"
-                  @click=${() => Ge(this, Se, qu).call(this, i)}>
+                  @click=${() => Ge(this, Ee, Gu).call(this, i)}>
                   <uui-icon name="icon-trash"></uui-icon>
                 </uui-button>
               </uui-table-cell>
@@ -4014,88 +4021,88 @@ ja([
   m()
 ], Qe.prototype, "_usedByTotal", 2);
 Qe = ja([
-  A("di-font-workspace-view")
+  F("di-font-workspace-view")
 ], Qe);
-const hg = Qe, mg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const vg = Qe, bg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiFontWorkspaceViewElement() {
     return Qe;
   },
-  default: hg
+  default: vg
 }, Symbol.toStringTag, { value: "Module" }));
-var yg = Object.defineProperty, fg = Object.getOwnPropertyDescriptor, Gu = (e) => {
+var _g = Object.defineProperty, wg = Object.getOwnPropertyDescriptor, Xu = (e) => {
   throw TypeError(e);
 }, Ka = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? fg(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+  for (var o = a > 1 ? void 0 : a ? wg(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && yg(t, i, o), o;
-}, mr = (e, t, i) => t.has(e) || Gu("Cannot " + i), Tt = (e, t, i) => (mr(e, t, "read from private field"), t.get(e)), Xi = (e, t, i) => t.has(e) ? Gu("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), nc = (e, t, i, a) => (mr(e, t, "write to private field"), t.set(e, i), i), He = (e, t, i) => (mr(e, t, "access private method"), i), Qi, Ko, mo, ua, Ee, an, Hu, Xu, ea, Ju;
+  return a && o && _g(t, i, o), o;
+}, mr = (e, t, i) => t.has(e) || Xu("Cannot " + i), Tt = (e, t, i) => (mr(e, t, "read from private field"), t.get(e)), Zi = (e, t, i) => t.has(e) ? Xu("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), lc = (e, t, i, a) => (mr(e, t, "write to private field"), t.set(e, i), i), He = (e, t, i) => (mr(e, t, "access private method"), i), ta, qo, yo, pa, Ie, an, Ju, Zu, ia, Qu;
 let et = class extends R {
   constructor() {
-    super(), Xi(this, Ee), Xi(this, Qi), Xi(this, Ko), this._templates = [], this._fonts = [], this._loading = !0, Xi(this, mo, () => {
-      Tt(this, Qi) && He(this, Ee, an).call(this);
-    }), Xi(this, ua, () => {
+    super(), Zi(this, Ie), Zi(this, ta), Zi(this, qo), this._templates = [], this._fonts = [], this._loading = !0, Zi(this, yo, () => {
+      Tt(this, ta) && He(this, Ie, an).call(this);
+    }), Zi(this, pa, () => {
       var e;
-      return (e = Tt(this, Qi)) == null ? void 0 : e.getLatestToken();
+      return (e = Tt(this, ta)) == null ? void 0 : e.getLatestToken();
     }), this.consumeContext(Y, (e) => {
-      nc(this, Ko, e);
-    }), this.consumeContext(Ce, (e) => {
-      nc(this, Qi, e), e && He(this, Ee, an).call(this);
+      lc(this, qo, e);
+    }), this.consumeContext(Oe, (e) => {
+      lc(this, ta, e), e && He(this, Ie, an).call(this);
     });
   }
   connectedCallback() {
-    super.connectedCallback(), window.addEventListener(Ls, Tt(this, mo));
+    super.connectedCallback(), window.addEventListener(zs, Tt(this, yo));
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), window.removeEventListener(Ls, Tt(this, mo));
+    super.disconnectedCallback(), window.removeEventListener(zs, Tt(this, yo));
   }
   render() {
     return this._loading ? r`<div class="state"><uui-loader></uui-loader></div>` : r`
       <umb-body-layout headline="Dynamic Images">
-        ${He(this, Ee, Xu).call(this)} ${He(this, Ee, Ju).call(this)}
+        ${He(this, Ie, Zu).call(this)} ${He(this, Ie, Qu).call(this)}
       </umb-body-layout>
     `;
   }
 };
-Qi = /* @__PURE__ */ new WeakMap();
-Ko = /* @__PURE__ */ new WeakMap();
-mo = /* @__PURE__ */ new WeakMap();
-ua = /* @__PURE__ */ new WeakMap();
-Ee = /* @__PURE__ */ new WeakSet();
+ta = /* @__PURE__ */ new WeakMap();
+qo = /* @__PURE__ */ new WeakMap();
+yo = /* @__PURE__ */ new WeakMap();
+pa = /* @__PURE__ */ new WeakMap();
+Ie = /* @__PURE__ */ new WeakSet();
 an = async function() {
   this._loading = !0;
   try {
     const [e, t, i] = await Promise.all([
-      Oh(Tt(this, ua)),
-      zs(Tt(this, ua)).catch(() => []),
-      Xc(Tt(this, ua)).catch(() => {
+      Ph(Tt(this, pa)),
+      Ws(Tt(this, pa)).catch(() => []),
+      Zc(Tt(this, pa)).catch(() => {
       })
     ]);
     this._templates = e, this._fonts = t, this._health = i;
   } catch (e) {
-    He(this, Ee, Hu).call(this, "danger", "The dashboard could not be loaded", e);
+    He(this, Ie, Ju).call(this, "danger", "The dashboard could not be loaded", e);
   } finally {
     this._loading = !1;
   }
 };
-Hu = function(e, t, i) {
+Ju = function(e, t, i) {
   var o;
   const a = i instanceof Error ? i.message : "";
-  i && console.error("[DynamicImages]", t, i), (o = Tt(this, Ko)) == null || o.peek(e, { data: { headline: t, message: a } });
+  i && console.error("[DynamicImages]", t, i), (o = Tt(this, qo)) == null || o.peek(e, { data: { headline: t, message: a } });
 };
-Xu = function() {
+Zu = function() {
   var t, i, a;
   const e = ((t = this._health) == null ? void 0 : t.issues.filter((o) => o.severity !== "info").length) ?? 0;
   return r`
       <div class="stats">
-        ${He(this, Ee, ea).call(this, "Templates", this._templates.length, "icon-brush", !1, ti(Je))}
-        ${He(this, Ee, ea).call(this, "Fonts", this._fonts.length, "icon-font", !1, ti(St))}
-        ${He(this, Ee, ea).call(this, "Issues", e, e > 0 ? "icon-alert" : "icon-check", e > 0)}
-        ${He(this, Ee, ea).call(this, "Generation", ((i = this._health) == null ? void 0 : i.isEnabled) === !1 ? "Off" : "On", "icon-power", ((a = this._health) == null ? void 0 : a.isEnabled) === !1)}
+        ${He(this, Ie, ia).call(this, "Templates", this._templates.length, "icon-brush", !1, ti(Je))}
+        ${He(this, Ie, ia).call(this, "Fonts", this._fonts.length, "icon-font", !1, ti(St))}
+        ${He(this, Ie, ia).call(this, "Issues", e, e > 0 ? "icon-alert" : "icon-check", e > 0)}
+        ${He(this, Ie, ia).call(this, "Generation", ((i = this._health) == null ? void 0 : i.isEnabled) === !1 ? "Off" : "On", "icon-power", ((a = this._health) == null ? void 0 : a.isEnabled) === !1)}
       </div>
     `;
 };
-ea = function(e, t, i, a = !1, o) {
+ia = function(e, t, i, a = !1, o) {
   const s = r`
       <uui-icon name=${i}></uui-icon>
       <div class="stat-value">${t}</div>
@@ -4107,13 +4114,13 @@ ea = function(e, t, i, a = !1, o) {
       </uui-box>
     `;
 };
-Ju = function() {
+Qu = function() {
   var t;
   const e = ((t = this._health) == null ? void 0 : t.issues.filter((i) => i.severity !== "info")) ?? [];
   return e.length === 0 ? h : r`
       <uui-box headline="Needs attention">
         <uui-table>
-          ${se(
+          ${ne(
     e.slice(0, 8),
     (i, a) => `${i.code}-${a}`,
     (i) => r`
@@ -4130,7 +4137,7 @@ Ju = function() {
             `
   )}
         </uui-table>
-        <uui-button look="secondary" href=${Dm("health")} label="See all issues">See all</uui-button>
+        <uui-button look="secondary" href=${Im("health")} label="See all issues">See all</uui-button>
       </uui-box>
     `;
 };
@@ -4198,51 +4205,51 @@ Ka([
   m()
 ], et.prototype, "_loading", 2);
 et = Ka([
-  A("di-overview-dashboard")
+  F("di-overview-dashboard")
 ], et);
-const gg = et, vg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const $g = et, xg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiOverviewDashboardElement() {
     return et;
   },
-  default: gg
+  default: $g
 }, Symbol.toStringTag, { value: "Module" }));
-var bg = Object.getOwnPropertyDescriptor, _g = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? bg(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+var Tg = Object.getOwnPropertyDescriptor, kg = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? Tg(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = n(o) || o);
   return o;
 };
-let Vo = class extends R {
+let Yo = class extends R {
   connectedCallback() {
     super.connectedCallback(), window.history.replaceState(null, "", ti(St));
   }
 };
-Vo = _g([
-  A("di-fonts-redirect")
-], Vo);
-const wg = Vo, $g = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+Yo = kg([
+  F("di-fonts-redirect")
+], Yo);
+const Dg = Yo, Sg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiFontsRedirectElement() {
-    return Vo;
+    return Yo;
   },
-  default: wg
+  default: Dg
 }, Symbol.toStringTag, { value: "Module" }));
-var xg = Object.defineProperty, Tg = Object.getOwnPropertyDescriptor, Zu = (e) => {
+var Eg = Object.defineProperty, Ig = Object.getOwnPropertyDescriptor, ed = (e) => {
   throw TypeError(e);
 }, Va = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? Tg(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+  for (var o = a > 1 ? void 0 : a ? Ig(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && xg(t, i, o), o;
-}, yr = (e, t, i) => t.has(e) || Zu("Cannot " + i), pt = (e, t, i) => (yr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), oo = (e, t, i) => t.has(e) ? Zu("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), rc = (e, t, i, a) => (yr(e, t, "write to private field"), t.set(e, i), i), bi = (e, t, i) => (yr(e, t, "access private method"), i), yo, _i, Ui, kt, qo, on, Qu;
+  return a && o && Eg(t, i, o), o;
+}, yr = (e, t, i) => t.has(e) || ed("Cannot " + i), pt = (e, t, i) => (yr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), so = (e, t, i) => t.has(e) ? ed("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), cc = (e, t, i, a) => (yr(e, t, "write to private field"), t.set(e, i), i), _i = (e, t, i) => (yr(e, t, "access private method"), i), fo, wi, ji, kt, Go, on, td;
 let tt = class extends R {
   constructor() {
-    super(), oo(this, kt), oo(this, yo), oo(this, _i), this._loading = !0, this._busy = !1, oo(this, Ui, () => {
+    super(), so(this, kt), so(this, fo), so(this, wi), this._loading = !0, this._busy = !1, so(this, ji, () => {
       var e;
-      return (e = pt(this, yo)) == null ? void 0 : e.getLatestToken();
+      return (e = pt(this, fo)) == null ? void 0 : e.getLatestToken();
     }), this.consumeContext(Y, (e) => {
-      rc(this, _i, e);
-    }), this.consumeContext(Ce, (e) => {
-      rc(this, yo, e), e && bi(this, kt, qo).call(this);
+      cc(this, wi, e);
+    }), this.consumeContext(Oe, (e) => {
+      cc(this, fo, e), e && _i(this, kt, Go).call(this);
     });
   }
   render() {
@@ -4253,7 +4260,7 @@ let tt = class extends R {
       <umb-body-layout headline="Health">
         <uui-box headline="Summary">
           <div slot="header-actions">
-            <uui-button look="secondary" label="Re-check" @click=${() => bi(this, kt, qo).call(this)}>Re-check</uui-button>
+            <uui-button look="secondary" label="Re-check" @click=${() => _i(this, kt, Go).call(this)}>Re-check</uui-button>
           </div>
 
           <ul class="summary">
@@ -4278,7 +4285,7 @@ let tt = class extends R {
                   <uui-table-head-cell>Issue</uui-table-head-cell>
                   <uui-table-head-cell>Code</uui-table-head-cell>
                 </uui-table-head>
-                ${se(
+                ${ne(
       e,
       (a, o) => `${a.code}-${o}`,
       (a) => r`
@@ -4301,21 +4308,21 @@ let tt = class extends R {
               </uui-table>`}
         </uui-box>
 
-        ${bi(this, kt, Qu).call(this)}
+        ${_i(this, kt, td).call(this)}
       </umb-body-layout>
     `;
   }
 };
-yo = /* @__PURE__ */ new WeakMap();
-_i = /* @__PURE__ */ new WeakMap();
-Ui = /* @__PURE__ */ new WeakMap();
+fo = /* @__PURE__ */ new WeakMap();
+wi = /* @__PURE__ */ new WeakMap();
+ji = /* @__PURE__ */ new WeakMap();
 kt = /* @__PURE__ */ new WeakSet();
-qo = async function() {
+Go = async function() {
   this._loading = !0;
   try {
     const [e, t] = await Promise.all([
-      Xc(pt(this, Ui)),
-      $m(pt(this, Ui)).catch(() => {
+      Zc(pt(this, ji)),
+      km(pt(this, ji)).catch(() => {
       })
     ]);
     this._health = e, this._sync = t;
@@ -4329,25 +4336,25 @@ on = async function(e) {
   var t, i, a;
   this._busy = !0;
   try {
-    const o = e === "export" ? await xm(pt(this, Ui)) : await Tm(pt(this, Ui));
-    (t = pt(this, _i)) == null || t.peek("positive", {
+    const o = e === "export" ? await Dm(pt(this, ji)) : await Sm(pt(this, ji));
+    (t = pt(this, wi)) == null || t.peek("positive", {
       data: {
         headline: e === "export" ? "Exported" : "Imported",
         message: e === "export" ? `${o.written} file(s) written.` : `${o.imported} template(s) imported.`
       }
     });
     for (const s of o.messages.slice(0, 3))
-      (i = pt(this, _i)) == null || i.peek("warning", { data: { message: s } });
-    await bi(this, kt, qo).call(this);
+      (i = pt(this, wi)) == null || i.peek("warning", { data: { message: s } });
+    await _i(this, kt, Go).call(this);
   } catch (o) {
-    (a = pt(this, _i)) == null || a.peek("danger", {
+    (a = pt(this, wi)) == null || a.peek("danger", {
       data: { headline: "That did not work", message: o instanceof Error ? o.message : "" }
     });
   } finally {
     this._busy = !1;
   }
 };
-Qu = function() {
+td = function() {
   return this._sync ? r`
       <uui-box headline="Environment transfer">
         <p>
@@ -4360,10 +4367,10 @@ Qu = function() {
         </p>
 
         <div class="row">
-          <uui-button look="secondary" label="Export every template to disk" ?disabled=${this._busy} @click=${() => bi(this, kt, on).call(this, "export")}>
+          <uui-button look="secondary" label="Export every template to disk" ?disabled=${this._busy} @click=${() => _i(this, kt, on).call(this, "export")}>
             Export to disk
           </uui-button>
-          <uui-button look="secondary" label="Import templates from disk" ?disabled=${this._busy} @click=${() => bi(this, kt, on).call(this, "import")}>
+          <uui-button look="secondary" label="Import templates from disk" ?disabled=${this._busy} @click=${() => _i(this, kt, on).call(this, "import")}>
             Import from disk
           </uui-button>
         </div>
@@ -4432,32 +4439,32 @@ Va([
   m()
 ], tt.prototype, "_busy", 2);
 tt = Va([
-  A("di-health-dashboard")
+  F("di-health-dashboard")
 ], tt);
-const kg = tt, Dg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Cg = tt, Og = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiHealthDashboardElement() {
     return tt;
   },
-  default: kg
-}, Symbol.toStringTag, { value: "Module" })), ed = 3, td = 12, id = 0.1, ad = 0.9;
-function Sg(e) {
-  return Math.max(ed, Math.min(td, e));
-}
-function Eg(e) {
+  default: Cg
+}, Symbol.toStringTag, { value: "Module" })), id = 3, ad = 12, od = 0.1, sd = 0.9;
+function Ag(e) {
   return Math.max(id, Math.min(ad, e));
 }
-function Ig(e, t, i) {
+function Fg(e) {
+  return Math.max(od, Math.min(sd, e));
+}
+function Pg(e, t, i) {
   if (e !== "polygon" && e !== "star") return [];
-  const a = Sg(t), o = 0.5 * Eg(i), s = e === "star" ? a * 2 : a, n = e === "star" ? 180 / a : 360 / a, l = [];
+  const a = Ag(t), o = 0.5 * Fg(i), s = e === "star" ? a * 2 : a, n = e === "star" ? 180 / a : 360 / a, l = [];
   for (let p = 0; p < s; p++) {
     const y = (-90 + p * n) * Math.PI / 180, S = e === "star" && p % 2 === 1 ? o : 0.5;
     l.push({ x: 0.5 + S * Math.cos(y), y: 0.5 + S * Math.sin(y) });
   }
   return l;
 }
-function Cg(e, t, i) {
-  const a = Ig(e, t, i);
+function Rg(e, t, i) {
+  const a = Pg(e, t, i);
   if (a.length !== 0)
     return `polygon(${a.map((o) => `${(o.x * 100).toFixed(3)}% ${(o.y * 100).toFixed(3)}%`).join(", ")})`;
 }
@@ -4515,48 +4522,48 @@ const b = {
    * the server and already clamped by `clampSides` / `clampInnerRatio`. Re-exported through the
    * table so the inspector still reads every bound from one place.
    */
-  sides: { min: ed, max: td },
-  innerRatio: { min: id, max: ad }
-}, Yo = { min: 0.1, max: 4 };
-function Og(e, t, i) {
+  sides: { min: id, max: ad },
+  innerRatio: { min: od, max: sd }
+}, Ho = { min: 0.1, max: 4 };
+function Mg(e, t, i) {
   if (typeof e == "string" && e.trim() === "") return null;
   const a = Number(e);
   if (!Number.isFinite(a)) return;
   let o = a;
   return t !== void 0 && (o = Math.max(t, o)), i !== void 0 && (o = Math.min(i, o)), o;
 }
-function od(e) {
+function nd(e) {
   const t = e.composedPath()[0];
   return t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) ? !0 : (t == null ? void 0 : t.isContentEditable) === !0;
 }
-const lc = "di:designer:palette-collapsed", cc = "di:designer:tree-collapsed";
-function uc(e) {
+const uc = "di:designer:palette-collapsed", dc = "di:designer:tree-collapsed";
+function pc(e) {
   try {
     return localStorage.getItem(e) === "true";
   } catch {
     return !1;
   }
 }
-function dc(e, t) {
+function hc(e, t) {
   try {
     t ? localStorage.setItem(e, "true") : localStorage.removeItem(e);
   } catch {
   }
 }
-const Ag = "umb-split-panel-position", pc = "300px";
-var _t, Ri, wt, Mi, Li, Fa, Pa, Ra, sn;
-class Fg {
+const Lg = "umb-split-panel-position", mc = "300px";
+var _t, Mi, wt, Li, zi, Fa, Pa, Ra, sn;
+class zg {
   constructor(t) {
     $(this, Ra);
     $(this, _t);
-    $(this, Ri);
+    $(this, Mi);
     $(this, wt, !1);
-    $(this, Mi, "");
     $(this, Li, "");
+    $(this, zi, "");
     $(this, Fa, "");
     $(this, Pa, "");
     const i = t == null ? void 0 : t.shadowRoot, a = (i == null ? void 0 : i.querySelector("umb-split-panel")) ?? void 0, o = (i == null ? void 0 : i.querySelector("umb-section-sidebar")) ?? void 0;
-    a && o && (v(this, _t, a), v(this, Ri, o));
+    a && o && (v(this, _t, a), v(this, Mi, o));
   }
   get available() {
     return c(this, _t) !== void 0;
@@ -4565,44 +4572,44 @@ class Fg {
     return c(this, wt);
   }
   collapse() {
-    const t = c(this, _t), i = c(this, Ri);
+    const t = c(this, _t), i = c(this, Mi);
     if (!t || !i || c(this, wt)) return;
-    v(this, wt, !0), v(this, Mi, t.position);
+    v(this, wt, !0), v(this, Li, t.position);
     const a = c(this, Ra, sn);
-    v(this, Li, t.style.getPropertyValue("--umb-split-panel-start-min-width")), v(this, Fa, i.style.display), v(this, Pa, (a == null ? void 0 : a.style.visibility) ?? ""), t.style.setProperty("--umb-split-panel-start-min-width", "0px"), i.style.display = "none", a && (a.style.visibility = "hidden"), t.position = "0px";
+    v(this, zi, t.style.getPropertyValue("--umb-split-panel-start-min-width")), v(this, Fa, i.style.display), v(this, Pa, (a == null ? void 0 : a.style.visibility) ?? ""), t.style.setProperty("--umb-split-panel-start-min-width", "0px"), i.style.display = "none", a && (a.style.visibility = "hidden"), t.position = "0px";
   }
   restore() {
-    const t = c(this, _t), i = c(this, Ri);
+    const t = c(this, _t), i = c(this, Mi);
     if (!t || !i || !c(this, wt)) return;
-    v(this, wt, !1), c(this, Li) ? t.style.setProperty("--umb-split-panel-start-min-width", c(this, Li)) : t.style.removeProperty("--umb-split-panel-start-min-width"), i.style.display = c(this, Fa);
+    v(this, wt, !1), c(this, zi) ? t.style.setProperty("--umb-split-panel-start-min-width", c(this, zi)) : t.style.removeProperty("--umb-split-panel-start-min-width"), i.style.display = c(this, Fa);
     const a = c(this, Ra, sn);
-    a && (a.style.visibility = c(this, Pa)), t.position = sd(c(this, Mi)) ? Pg() : c(this, Mi);
+    a && (a.style.visibility = c(this, Pa)), t.position = rd(c(this, Li)) ? Wg() : c(this, Li);
   }
 }
-_t = new WeakMap(), Ri = new WeakMap(), wt = new WeakMap(), Mi = new WeakMap(), Li = new WeakMap(), Fa = new WeakMap(), Pa = new WeakMap(), Ra = new WeakSet(), sn = function() {
+_t = new WeakMap(), Mi = new WeakMap(), wt = new WeakMap(), Li = new WeakMap(), zi = new WeakMap(), Fa = new WeakMap(), Pa = new WeakMap(), Ra = new WeakSet(), sn = function() {
   var t, i;
   return ((i = (t = c(this, _t)) == null ? void 0 : t.shadowRoot) == null ? void 0 : i.querySelector("#divider")) ?? null;
 };
-function sd(e) {
+function rd(e) {
   return !e || parseFloat(e) === 0;
 }
-function Pg() {
+function Wg() {
   try {
-    const e = localStorage.getItem(Ag);
-    return e && !sd(e) ? e : pc;
+    const e = localStorage.getItem(Lg);
+    return e && !rd(e) ? e : mc;
   } catch {
-    return pc;
+    return mc;
   }
 }
 function fr(e) {
   const t = e.kind ?? "linear", i = Math.round(nn(e.centreX ?? 0.5) * 100), a = Math.round(nn(e.centreY ?? 0.5) * 100);
   switch (t) {
     case "radial":
-      return `radial-gradient(${e.shape ?? "ellipse"} ${Mg(e.extent)} at ${i}% ${a}%, ${Is(e)})`;
+      return `radial-gradient(${e.shape ?? "ellipse"} ${Ug(e.extent)} at ${i}% ${a}%, ${Cs(e)})`;
     case "angular":
-      return `conic-gradient(from ${e.angle}deg at ${i}% ${a}%, ${Is(e)})`;
+      return `conic-gradient(from ${e.angle}deg at ${i}% ${a}%, ${Cs(e)})`;
     case "reflected":
-      return `linear-gradient(${e.angle}deg, ${rn(Lg(It(e)))})`;
+      return `linear-gradient(${e.angle}deg, ${rn(Bg(It(e)))})`;
     case "diamond": {
       const o = rn(It(e).map((s) => ({ ...s, position: s.position / 2 })));
       return [
@@ -4613,32 +4620,32 @@ function fr(e) {
       ].join(", ");
     }
     default:
-      return `linear-gradient(${e.angle}deg, ${Is(e)})`;
+      return `linear-gradient(${e.angle}deg, ${Cs(e)})`;
   }
 }
 function nn(e) {
   return Math.min(1, Math.max(0, e));
 }
-const Rg = {
+const Ng = {
   farthestCorner: "farthest-corner",
   farthestSide: "farthest-side",
   closestCorner: "closest-corner",
   closestSide: "closest-side"
 };
-function Mg(e) {
-  return Rg[e ?? "farthestCorner"] ?? "farthest-corner";
+function Ug(e) {
+  return Ng[e ?? "farthestCorner"] ?? "farthest-corner";
 }
 function It(e) {
   const t = e.stops;
   return !t || t.length < 2 ? [{ colour: e.from, position: 0 }, { colour: e.to, position: 1 }] : t.map((i, a) => ({ stop: { colour: i.colour, position: nn(i.position) }, index: a })).sort((i, a) => i.stop.position - a.stop.position || i.index - a.index).map(({ stop: i }) => i);
 }
-function Lg(e) {
+function Bg(e) {
   return [
     ...[...e].reverse().map((t) => ({ colour: t.colour, position: 0.5 - t.position / 2 })),
     ...e.map((t) => ({ colour: t.colour, position: 0.5 + t.position / 2 }))
   ];
 }
-function Is(e) {
+function Cs(e) {
   const t = e.stops;
   return t && t.length >= 2 ? rn(It(e)) : `${e.from}, ${e.to}`;
 }
@@ -4650,29 +4657,29 @@ function wa(e, t) {
   const i = It({ ...e, stops: t });
   return { ...e, stops: t, from: i[0].colour, to: i[i.length - 1].colour };
 }
-function zg(e) {
+function jg(e) {
   const t = [...It(e)].reverse().map((i) => ({ colour: i.colour, position: gr(1 - i.position) }));
   return wa(e, t);
 }
-function Wg(e) {
+function Kg(e) {
   const t = It(e);
   let i = 0;
   for (let n = 1; n < t.length; n++)
     t[n].position - t[n - 1].position > t[i + 1].position - t[i].position && (i = n - 1);
   const a = t[i], o = t[i + 1], s = gr((a.position + o.position) / 2);
-  return wa(e, [...t, { colour: Ug(a.colour, o.colour, 0.5), position: s }]);
+  return wa(e, [...t, { colour: qg(a.colour, o.colour, 0.5), position: s }]);
 }
-function Ng(e, t) {
+function Vg(e, t) {
   const i = It(e);
   return i.length <= 2 ? e : wa(e, i.filter((a, o) => o !== t));
 }
-function Ug(e, t, i) {
-  const a = hc(e), o = hc(t);
+function qg(e, t, i) {
+  const a = yc(e), o = yc(t);
   if (!a || !o) return e;
   const s = (p) => Math.round(a[p] + (o[p] - a[p]) * i).toString(16).padStart(2, "0").toUpperCase(), n = `#${s(0)}${s(1)}${s(2)}`, l = s(3);
   return l === "FF" ? n : `${n}${l}`;
 }
-function hc(e) {
+function yc(e) {
   const t = (e ?? "").trim().replace(/^#/, "");
   if (!/^[0-9a-f]+$/i.test(t) || ![3, 4, 6, 8].includes(t.length)) return;
   const i = t.length <= 4 ? [...t].map((o) => o + o).join("") : t, a = (o) => parseInt(i.slice(o * 2, o * 2 + 2), 16);
@@ -4688,22 +4695,22 @@ const vr = M`
   background-size: 20px 20px;
   background-position: 0 0, 0 10px, 10px -10px, -10px 0;
 `;
-function Bg(e, t) {
-  const i = [], a = t.lockX ? void 0 : mc(
+function Yg(e, t) {
+  const i = [], a = t.lockX ? void 0 : fc(
     [
       { value: e.x, offset: 0 },
       { value: e.x + e.width / 2, offset: e.width / 2 },
       { value: e.x + e.width, offset: e.width }
     ],
-    jg(t),
+    Gg(t),
     t.threshold
-  ), o = t.lockY ? void 0 : mc(
+  ), o = t.lockY ? void 0 : fc(
     [
       { value: e.y, offset: 0 },
       { value: e.y + e.height / 2, offset: e.height / 2 },
       { value: e.y + e.height, offset: e.height }
     ],
-    Kg(t),
+    Hg(t),
     t.threshold
   );
   return a && i.push({ orientation: "vertical", at: a.at, label: a.label }), o && i.push({ orientation: "horizontal", at: o.at, label: o.label }), {
@@ -4715,7 +4722,7 @@ function Bg(e, t) {
     guides: i
   };
 }
-function jg(e) {
+function Gg(e) {
   const t = [
     { at: 0, label: "Left edge" },
     { at: e.canvasWidth / 2, label: "Centre" },
@@ -4729,7 +4736,7 @@ function jg(e) {
     );
   return t;
 }
-function Kg(e) {
+function Hg(e) {
   const t = [
     { at: 0, label: "Top edge" },
     { at: e.canvasHeight / 2, label: "Middle" },
@@ -4743,7 +4750,7 @@ function Kg(e) {
     );
   return t;
 }
-function mc(e, t, i) {
+function fc(e, t, i) {
   let a;
   for (const o of e)
     for (const s of t) {
@@ -4752,32 +4759,32 @@ function mc(e, t, i) {
     }
   return a;
 }
-var Vg = Object.defineProperty, qg = Object.getOwnPropertyDescriptor, nd = (e) => {
+var Xg = Object.defineProperty, Jg = Object.getOwnPropertyDescriptor, ld = (e) => {
   throw TypeError(e);
 }, Be = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? qg(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+  for (var o = a > 1 ? void 0 : a ? Jg(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && Vg(t, i, o), o;
-}, br = (e, t, i) => t.has(e) || nd("Cannot " + i), le = (e, t, i) => (br(e, t, "read from private field"), i ? i.call(e) : t.get(e)), Cs = (e, t, i) => t.has(e) ? nd("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Os = (e, t, i, a) => (br(e, t, "write to private field"), t.set(e, i), i), K = (e, t, i) => (br(e, t, "access private method"), i), Wt, ta, F, Go, rd, ps, _r, ld, cd, ud, dd, wr, Ho, pd, hd, md, $r, yd, fd, gd, vd, bd;
-const Yg = ["nw", "n", "ne", "e", "se", "s", "sw", "w"], As = 18;
-let ke = class extends R {
+  return a && o && Xg(t, i, o), o;
+}, br = (e, t, i) => t.has(e) || ld("Cannot " + i), ie = (e, t, i) => (br(e, t, "read from private field"), i ? i.call(e) : t.get(e)), Os = (e, t, i) => t.has(e) ? ld("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), As = (e, t, i, a) => (br(e, t, "write to private field"), t.set(e, i), i), j = (e, t, i) => (br(e, t, "access private method"), i), Wt, aa, I, Xo, cd, qa, _r, ud, dd, wr, pd, hd, $r, Jo, md, yd, fd, xr, gd, vd, bd, _d, wd;
+const Zg = ["nw", "n", "ne", "e", "se", "s", "sw", "w"], Fs = 18;
+let De = class extends R {
   constructor() {
-    super(...arguments), Cs(this, F), this.scale = 1, this.selected = !1, this.showMeasured = !1, this._box = { x: 0, y: 0, width: 0, height: 0 }, Cs(this, Wt), Cs(this, ta);
+    super(...arguments), Os(this, I), this.scale = 1, this.selected = !1, this.showMeasured = !1, this._box = { x: 0, y: 0, width: 0, height: 0 }, Os(this, Wt), Os(this, aa);
   }
   willUpdate() {
-    this._box = K(this, F, ld).call(this);
+    this._box = j(this, I, ud).call(this);
   }
   updated() {
     var t;
-    K(this, F, rd).call(this);
+    j(this, I, cd).call(this);
     const e = this.renderRoot.querySelector(".box") ?? void 0;
-    e !== le(this, ta) && ((t = le(this, Wt)) == null || t.disconnect(), Os(this, ta, e), e && (le(this, Wt) ?? Os(this, Wt, new ResizeObserver(
+    e !== ie(this, aa) && ((t = ie(this, Wt)) == null || t.disconnect(), As(this, aa, e), e && (ie(this, Wt) ?? As(this, Wt, new ResizeObserver(
       () => this.dispatchEvent(new CustomEvent("di-layer-box-resize", { bubbles: !0, composed: !0 }))
-    )), le(this, Wt).observe(e)));
+    )), ie(this, Wt).observe(e)));
   }
   disconnectedCallback() {
     var e;
-    super.disconnectedCallback(), (e = le(this, Wt)) == null || e.disconnect(), Os(this, ta, void 0);
+    super.disconnectedCallback(), (e = ie(this, Wt)) == null || e.disconnect(), As(this, aa, void 0);
   }
   // ------------------------------------------------------------------ rendering
   render() {
@@ -4792,53 +4799,63 @@ let ke = class extends R {
       width: `${e.width * this.scale}px`,
       // An auto-height layer grows downward from its anchored top instead of being cut off at
       // an estimated height - a wrapped two-line title would otherwise lose its second line.
-      ...le(this, F, cd) ? { minHeight: `${e.height * this.scale}px`, overflow: "visible" } : { height: `${e.height * this.scale}px` },
+      ...ie(this, I, wr) ? { minHeight: `${e.height * this.scale}px`, overflow: "visible" } : { height: `${e.height * this.scale}px` },
+      ...j(this, I, dd).call(this),
       opacity: String(this.layer.opacity),
-      ...K(this, F, wr).call(this, e)
+      ...j(this, I, $r).call(this, e)
     })}
         role="button"
         tabindex=${this.layer.isLocked ? -1 : 0}
         aria-label="${this.layer.name || this.layer.type} layer"
         aria-pressed=${this.selected}
         @pointerdown=${(t) => {
-      K(this, F, pd).call(this, t), K(this, F, Ho).call(this, t);
+      j(this, I, md).call(this, t), j(this, I, Jo).call(this, t);
     }}>
-        ${K(this, F, hd).call(this)}
+        ${j(this, I, yd).call(this)}
       </div>
 
-      ${this.selected ? K(this, F, vd).call(this, e) : h}
-      ${this.showMeasured && this.measured ? K(this, F, bd).call(this) : h}
+      ${this.selected ? j(this, I, _d).call(this, e) : h}
+      ${this.showMeasured && this.measured ? j(this, I, wd).call(this) : h}
     `;
   }
 };
 Wt = /* @__PURE__ */ new WeakMap();
-ta = /* @__PURE__ */ new WeakMap();
-F = /* @__PURE__ */ new WeakSet();
-Go = function() {
+aa = /* @__PURE__ */ new WeakMap();
+I = /* @__PURE__ */ new WeakSet();
+Xo = function() {
   return this.layer.type === "text" && (this.layer.size.width === null || this.layer.size.width === void 0);
 };
-rd = function() {
-  if (!le(this, F, Go)) return;
+cd = function() {
+  if (!ie(this, I, Xo)) return;
   const e = this.renderRoot.querySelector(".text-measure");
   if (!e || !this.scale) return;
   const t = e.offsetWidth / this.scale;
   t > 0 && Math.abs(t - (this._contentWidth ?? 0)) > 0.5 && (this._contentWidth = t);
 };
-ps = function() {
+qa = function() {
   return this.resolvedPosition ?? this.layer.position;
 };
 _r = function() {
   return this.layer.rotation ?? 0;
 };
-ld = function() {
+ud = function() {
   var o;
-  const e = this.layer, t = e.size.width ?? K(this, F, ud).call(this), i = e.size.height ?? ((o = this.measured) == null ? void 0 : o.height) ?? K(this, F, dd).call(this), a = cs(le(this, F, ps), t, i);
+  const e = this.layer, t = e.size.width ?? j(this, I, pd).call(this), i = e.size.height ?? ((o = this.measured) == null ? void 0 : o.height) ?? j(this, I, hd).call(this), a = ds(ie(this, I, qa), t, i);
   return { x: a.x, y: a.y, width: t, height: i };
 };
-cd = function() {
+dd = function() {
+  if (this.layer.type !== "text" || ie(this, I, wr)) return {};
+  const e = ii(ie(this, I, qa).anchor);
+  return {
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: e === 0 ? "flex-start" : e === 1 ? "flex-end" : "center"
+  };
+};
+wr = function() {
   return this.layer.size.height === null || this.layer.size.height === void 0;
 };
-ud = function() {
+pd = function() {
   var e, t;
   switch (this.layer.type) {
     case "badges": {
@@ -4849,7 +4866,7 @@ ud = function() {
     case "text": {
       if ((t = this.measured) != null && t.width) return this.measured.width;
       if (this._contentWidth) return this._contentWidth;
-      const i = this.resolvedText || K(this, F, $r).call(this), a = Math.max(...i.split(`
+      const i = this.resolvedText || j(this, I, xr).call(this), a = Math.max(...i.split(`
 `).map((o) => o.length));
       return Math.max(1, a) * this.layer.style.fontSize * 0.55;
     }
@@ -4857,7 +4874,7 @@ ud = function() {
       return 240;
   }
 };
-dd = function() {
+hd = function() {
   switch (this.layer.type) {
     case "text": {
       const { fontSize: e, lineSpacing: t, maxLines: i } = this.layer.style;
@@ -4871,16 +4888,16 @@ dd = function() {
       return 135;
   }
 };
-wr = function(e) {
-  const t = le(this, F, _r);
+$r = function(e) {
+  const t = ie(this, I, _r);
   if (t === 0) return {};
-  const i = le(this, F, ps);
+  const i = ie(this, I, qa);
   return {
     transform: `rotate(${t}deg)`,
     transformOrigin: `${(i.x - e.x) * this.scale}px ${(i.y - e.y) * this.scale}px`
   };
 };
-Ho = function(e, t) {
+Jo = function(e, t) {
   var i, a;
   this.layer.isLocked || (e.preventDefault(), e.stopPropagation(), (a = (i = e.target).setPointerCapture) == null || a.call(i, e.pointerId), this.dispatchEvent(
     new CustomEvent("di-layer-drag-start", {
@@ -4897,26 +4914,26 @@ Ho = function(e, t) {
     })
   ));
 };
-pd = function(e) {
+md = function(e) {
   e.stopPropagation(), this.dispatchEvent(
     new CustomEvent("di-layer-select", { bubbles: !0, composed: !0, detail: { key: this.layer.key } })
   );
 };
-hd = function() {
+yd = function() {
   switch (this.layer.type) {
     case "text":
-      return K(this, F, md).call(this);
+      return j(this, I, fd).call(this);
     case "image":
-      return K(this, F, yd).call(this);
+      return j(this, I, gd).call(this);
     case "badges":
-      return K(this, F, fd).call(this);
+      return j(this, I, vd).call(this);
     default:
-      return K(this, F, gd).call(this);
+      return j(this, I, bd).call(this);
   }
 };
-md = function() {
+fd = function() {
   if (this.layer.type !== "text") return h;
-  const e = this.layer.style, t = this.resolvedText || K(this, F, $r).call(this);
+  const e = this.layer.style, t = this.resolvedText || j(this, I, xr).call(this);
   return r`
       <div
         class="text"
@@ -4931,13 +4948,13 @@ md = function() {
     textAlign: e.textAlign === "centre" ? "center" : e.textAlign,
     textTransform: e.textTransform === "none" ? "none" : e.textTransform,
     // Match the server: no wrap without a width, otherwise break only between words.
-    ...le(this, F, Go) ? { whiteSpace: "pre" } : { overflowWrap: "break-word" },
+    ...ie(this, I, Xo) ? { whiteSpace: "pre" } : { overflowWrap: "break-word" },
     // -webkit-line-clamp is the closest DOM equivalent of the server's maxLines handling.
     ...e.maxLines ? { display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: String(e.maxLines), overflow: "hidden" } : {}
-  })}>${t}${le(this, F, Go) ? r`<span class="text-measure" aria-hidden="true">${t}</span>` : h}</div>
+  })}>${t}${ie(this, I, Xo) ? r`<span class="text-measure" aria-hidden="true">${t}</span>` : h}</div>
     `;
 };
-$r = function() {
+xr = function() {
   if (this.layer.type !== "text") return "";
   switch (this.layer.binding.kind) {
     case "nodeName":
@@ -4954,7 +4971,7 @@ $r = function() {
       return `{${this.layer.binding.propertyAlias ?? "property"}}`;
   }
 };
-yd = function() {
+gd = function() {
   if (this.layer.type !== "image") return h;
   const e = this.layer.border;
   return r`
@@ -4969,7 +4986,7 @@ yd = function() {
       </div>
     `;
 };
-fd = function() {
+vd = function() {
   if (this.layer.type !== "badges") return h;
   const { badge: e, label: t, gap: i, maxItems: a, direction: o, wrap: s, rowGap: n } = this.layer, l = o === "horizontal", p = l && s, y = t.position ?? "below";
   return r`
@@ -4982,7 +4999,7 @@ fd = function() {
     // Wrapped rows are a row gap apart; the item gap stays between items in a row.
     ...p ? { rowGap: `${n * this.scale}px` } : {}
   })}>
-        ${se(
+        ${ne(
     Array.from({ length: Math.max(1, a) }, (S, E) => E),
     (S) => S,
     () => r`
@@ -5014,7 +5031,7 @@ fd = function() {
       </div>
     `;
 };
-gd = function() {
+bd = function() {
   if (this.layer.type !== "rect") return h;
   const e = this.layer, t = e.shape ?? "rectangle", i = e.gradient, a = i ? fr(i) : e.fill ?? "transparent", o = e.border, s = o ? o.width * this.scale : 0;
   if (t === "rectangle" || t === "ellipse")
@@ -5028,19 +5045,19 @@ gd = function() {
     })}>
         </div>
       `;
-  const n = Cg(t, e.sides ?? 5, e.innerRatio ?? 0.5) ?? "none";
+  const n = Rg(t, e.sides ?? 5, e.innerRatio ?? 0.5) ?? "none";
   return r`
       <div class="shape" style=${V({ clipPath: n, background: o ? o.colour : "transparent" })}>
         <div class="shape-inner" style=${V({ inset: `${s}px`, clipPath: n, background: a })}></div>
       </div>
     `;
 };
-vd = function(e) {
-  const t = e.x * this.scale, i = e.y * this.scale, a = e.width * this.scale, o = e.height * this.scale, s = le(this, F, ps), n = le(this, F, _r), l = ze(this.layer.position, "x") || ze(this.layer.position, "y");
+_d = function(e) {
+  const t = e.x * this.scale, i = e.y * this.scale, a = e.width * this.scale, o = e.height * this.scale, s = ie(this, I, qa), n = ie(this, I, _r), l = Te(this.layer.position, "x") || Te(this.layer.position, "y");
   return r`
       <div
         class="chrome"
-        style=${V({ left: `${t}px`, top: `${i}px`, width: `${a}px`, height: `${o}px`, ...K(this, F, wr).call(this, e) })}>
+        style=${V({ left: `${t}px`, top: `${i}px`, width: `${a}px`, height: `${o}px`, ...j(this, I, $r).call(this, e) })}>
         <span
           class="tag"
           style=${V(n !== 0 ? { transform: `rotate(${-n}deg)` } : {})}>
@@ -5049,8 +5066,8 @@ vd = function(e) {
         </span>
 
         ${this.layer.isLocked ? h : r`
-              ${se(
-    Yg,
+              ${ne(
+    Zg,
     (p) => p,
     (p) => r`
                   <span
@@ -5058,19 +5075,19 @@ vd = function(e) {
                     role="button"
                     tabindex="-1"
                     aria-label="Resize ${p}"
-                    @pointerdown=${(y) => K(this, F, Ho).call(this, y, p)}>
+                    @pointerdown=${(y) => j(this, I, Jo).call(this, y, p)}>
                   </span>
                 `
   )}
-              <span class="stalk" style=${V({ height: `${As}px`, top: `${-As}px` })}></span>
+              <span class="stalk" style=${V({ height: `${Fs}px`, top: `${-Fs}px` })}></span>
               <span
                 class="handle rotate"
                 role="button"
                 tabindex="-1"
                 aria-label="Rotate"
                 title="Drag to rotate - hold Shift for 15° steps"
-                style=${V({ top: `${-As}px` })}
-                @pointerdown=${(p) => K(this, F, Ho).call(this, p, "rotate")}>
+                style=${V({ top: `${-Fs}px` })}
+                @pointerdown=${(p) => j(this, I, Jo).call(this, p, "rotate")}>
               </span>
             `}
 
@@ -5085,7 +5102,7 @@ vd = function(e) {
       </div>
     `;
 };
-bd = function() {
+wd = function() {
   const e = this.measured, t = e.rotation ?? 0;
   return r`
       <div
@@ -5103,7 +5120,7 @@ bd = function() {
       </div>
     `;
 };
-ke.styles = M`
+De.styles = M`
     :host {
       display: contents;
     }
@@ -5297,55 +5314,55 @@ ke.styles = M`
   `;
 Be([
   f({ type: Object })
-], ke.prototype, "layer", 2);
+], De.prototype, "layer", 2);
 Be([
   f({ type: Number })
-], ke.prototype, "scale", 2);
+], De.prototype, "scale", 2);
 Be([
   f({ type: Boolean, reflect: !0 })
-], ke.prototype, "selected", 2);
+], De.prototype, "selected", 2);
 Be([
   f({ type: Object })
-], ke.prototype, "measured", 2);
+], De.prototype, "measured", 2);
 Be([
   f({ type: Boolean })
-], ke.prototype, "showMeasured", 2);
+], De.prototype, "showMeasured", 2);
 Be([
   f({ type: String })
-], ke.prototype, "resolvedText", 2);
+], De.prototype, "resolvedText", 2);
 Be([
   f({ attribute: !1 })
-], ke.prototype, "resolvedPosition", 2);
+], De.prototype, "resolvedPosition", 2);
 Be([
   m()
-], ke.prototype, "_box", 2);
+], De.prototype, "_box", 2);
 Be([
   m()
-], ke.prototype, "_contentWidth", 2);
-ke = Be([
-  A("di-layer-box")
-], ke);
-var Gg = Object.defineProperty, Hg = Object.getOwnPropertyDescriptor, _d = (e) => {
+], De.prototype, "_contentWidth", 2);
+De = Be([
+  F("di-layer-box")
+], De);
+var Qg = Object.defineProperty, ev = Object.getOwnPropertyDescriptor, $d = (e) => {
   throw TypeError(e);
-}, xr = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? Hg(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+}, Tr = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? ev(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && Gg(t, i, o), o;
-}, Xg = (e, t, i) => t.has(e) || _d("Cannot " + i), Jg = (e, t, i) => t.has(e) ? _d("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Zg = (e, t, i) => (Xg(e, t, "access private method"), i), ln, wd;
+  return a && o && Qg(t, i, o), o;
+}, tv = (e, t, i) => t.has(e) || $d("Cannot " + i), iv = (e, t, i) => t.has(e) ? $d("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), av = (e, t, i) => (tv(e, t, "access private method"), i), ln, xd;
 let $a = class extends R {
   constructor() {
-    super(...arguments), Jg(this, ln), this.guides = [], this.scale = 1;
+    super(...arguments), iv(this, ln), this.guides = [], this.scale = 1;
   }
   render() {
-    return r`${se(
+    return r`${ne(
       this.guides,
       (e, t) => `${e.orientation}-${e.at}-${t}`,
-      (e) => Zg(this, ln, wd).call(this, e)
+      (e) => av(this, ln, xd).call(this, e)
     )}`;
   }
 };
 ln = /* @__PURE__ */ new WeakSet();
-wd = function(e) {
+xd = function(e) {
   const t = `${e.at * this.scale}px`;
   return e.orientation === "vertical" ? r`<div class="guide vertical" style="left:${t}"><span class="label">${e.label}</span></div>` : r`<div class="guide horizontal" style="top:${t}"><span class="label">${e.label}</span></div>`;
 };
@@ -5413,28 +5430,28 @@ $a.styles = M`
       }
     }
   `;
-xr([
+Tr([
   f({ type: Array })
 ], $a.prototype, "guides", 2);
-xr([
+Tr([
   f({ type: Number })
 ], $a.prototype, "scale", 2);
-$a = xr([
-  A("di-guides")
+$a = Tr([
+  F("di-guides")
 ], $a);
-var Qg = Object.defineProperty, ev = Object.getOwnPropertyDescriptor, $d = (e) => {
+var ov = Object.defineProperty, sv = Object.getOwnPropertyDescriptor, Td = (e) => {
   throw TypeError(e);
-}, qa = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? ev(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+}, Ya = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? sv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && Qg(t, i, o), o;
-}, tv = (e, t, i) => t.has(e) || $d("Cannot " + i), iv = (e, t, i) => t.has(e) ? $d("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), yc = (e, t, i) => (tv(e, t, "access private method"), i), fo, cn;
+  return a && o && ov(t, i, o), o;
+}, nv = (e, t, i) => t.has(e) || Td("Cannot " + i), rv = (e, t, i) => t.has(e) ? Td("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), gc = (e, t, i) => (nv(e, t, "access private method"), i), go, cn;
 let te = class extends R {
   constructor() {
-    super(...arguments), iv(this, fo), this.canvasWidth = 1200, this.canvasHeight = 630, this.scale = 1;
+    super(...arguments), rv(this, go), this.canvasWidth = 1200, this.canvasHeight = 630, this.scale = 1;
   }
   updated() {
-    yc(this, fo, cn).call(this, "top"), yc(this, fo, cn).call(this, "left");
+    gc(this, go, cn).call(this, "top"), gc(this, go, cn).call(this, "left");
   }
   render() {
     const e = this.pointer ? this.pointer.x * this.scale : void 0, t = this.pointer ? this.pointer.y * this.scale : void 0;
@@ -5451,7 +5468,7 @@ let te = class extends R {
     `;
   }
 };
-fo = /* @__PURE__ */ new WeakSet();
+go = /* @__PURE__ */ new WeakSet();
 cn = function(e) {
   const t = this.renderRoot.querySelector(`#${e}`), i = t == null ? void 0 : t.getContext("2d");
   if (!t || !i) return;
@@ -5519,35 +5536,35 @@ te.styles = M`
       height: 1px;
     }
   `;
-qa([
+Ya([
   f({ type: Number })
 ], te.prototype, "canvasWidth", 2);
-qa([
+Ya([
   f({ type: Number })
 ], te.prototype, "canvasHeight", 2);
-qa([
+Ya([
   f({ type: Number })
 ], te.prototype, "scale", 2);
-qa([
+Ya([
   f({ type: Object })
 ], te.prototype, "pointer", 2);
-te = qa([
-  A("di-rulers")
+te = Ya([
+  F("di-rulers")
 ], te);
-var av = Object.defineProperty, ov = Object.getOwnPropertyDescriptor, xd = (e) => {
+var lv = Object.defineProperty, cv = Object.getOwnPropertyDescriptor, kd = (e) => {
   throw TypeError(e);
 }, Q = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? ov(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+  for (var o = a > 1 ? void 0 : a ? cv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && av(t, i, o), o;
-}, Tr = (e, t, i) => t.has(e) || xd("Cannot " + i), D = (e, t, i) => (Tr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), W = (e, t, i) => t.has(e) ? xd("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Ke = (e, t, i, a) => (Tr(e, t, "write to private field"), t.set(e, i), i), P = (e, t, i) => (Tr(e, t, "access private method"), i), Nt, Ut, ia, xa, aa, Dt, O, kr, un, Dr, hs, Sr, dn, Td, kd, Er, Dd, Sd, pn, go, Ed, Id, hi, Ir, Cd, Od, hn, mn, yn, vo, bo, _o, fn, gn, vn, Ad, bn, _n, wn, Fd;
-const sv = 6, Pd = 20, nv = 2, rv = 15, lv = 0.1, fc = 48, cv = 16;
+  return a && o && lv(t, i, o), o;
+}, kr = (e, t, i) => t.has(e) || kd("Cannot " + i), D = (e, t, i) => (kr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), W = (e, t, i) => t.has(e) ? kd("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Ke = (e, t, i, a) => (kr(e, t, "write to private field"), t.set(e, i), i), P = (e, t, i) => (kr(e, t, "access private method"), i), Nt, Ut, oa, xa, sa, Dt, A, Dr, un, Sr, ms, Er, dn, Dd, Sd, Ir, Ed, Id, pn, vo, Cd, Od, mi, Cr, Ad, Fd, hn, mn, yn, bo, _o, wo, fn, gn, vn, Pd, bn, _n, wn, Rd;
+const uv = 6, Md = 20, dv = 2, pv = 15, hv = 0.1, vc = 48, mv = 16;
 let q = class extends R {
   constructor() {
-    super(...arguments), W(this, O), this.serverBounds = [], this.showMeasured = !1, this.snapEnabled = !0, this.showRulers = !0, this.showSafeArea = !1, this._fitScale = 1, this._guides = [], this._dropTarget = !1, this._spaceHeld = !1, this._panning = !1, this._offset = { x: 0, y: 0 }, W(this, Nt), W(this, Ut), W(this, ia, !1), W(this, xa, { x: 0, y: 0 }), W(this, aa), W(this, Dt, /* @__PURE__ */ new Map()), W(this, pn, (e) => {
+    super(...arguments), W(this, A), this.serverBounds = [], this.showMeasured = !1, this.snapEnabled = !0, this.showRulers = !0, this.showSafeArea = !1, this._fitScale = 1, this._guides = [], this._dropTarget = !1, this._spaceHeld = !1, this._panning = !1, this._offset = { x: 0, y: 0 }, W(this, Nt), W(this, Ut), W(this, oa, !1), W(this, xa, { x: 0, y: 0 }), W(this, sa), W(this, Dt, /* @__PURE__ */ new Map()), W(this, pn, (e) => {
       const t = this.template.layers.find((n) => n.key === e.detail.key);
       if (!t || t.isLocked) return;
-      const i = P(this, O, Sr).call(this, t), a = P(this, O, dn).call(this, t), o = P(this, O, Td).call(this, t), s = P(this, O, hs).call(this, e.detail.startX, e.detail.startY);
+      const i = P(this, A, Er).call(this, t), a = P(this, A, dn).call(this, t), o = P(this, A, Dd).call(this, t), s = P(this, A, ms).call(this, e.detail.startX, e.detail.startY);
       Ke(this, Nt, {
         key: t.key,
         handle: e.detail.handle,
@@ -5562,37 +5579,37 @@ let q = class extends R {
         shiftKey: e.detail.shiftKey,
         altKey: e.detail.altKey
       }), this.dispatchEvent(new CustomEvent("di-transaction-begin", { bubbles: !0, composed: !0 }));
-    }), W(this, go, (e) => {
-      var ne, ut;
-      P(this, O, Cd).call(this, e.clientX, e.clientY);
+    }), W(this, vo, (e) => {
+      var re, ut;
+      P(this, A, Ad).call(this, e.clientX, e.clientY);
       const t = D(this, Ut);
       if (t) {
         if (e.pointerId !== t.pointerId) return;
-        P(this, O, mn).call(this, t.startOffset.x + e.clientX - t.startX, t.startOffset.y + e.clientY - t.startY);
+        P(this, A, mn).call(this, t.startOffset.x + e.clientX - t.startX, t.startOffset.y + e.clientY - t.startY);
         return;
       }
       const i = D(this, Nt);
       if (!i) return;
-      const a = this.template.layers.find((Gi) => Gi.key === i.key);
+      const a = this.template.layers.find((Xi) => Xi.key === i.key);
       if (!a) return;
       const o = (e.clientX - i.startClientX) / this.scale, s = (e.clientY - i.startClientY) / this.scale;
       if (!i.moved && Math.abs(o) < 1 && Math.abs(s) < 1) return;
       if (i.moved = !0, i.handle === "rotate") {
-        P(this, O, Id).call(this, a, i, e);
+        P(this, A, Od).call(this, a, i, e);
         return;
       }
-      const n = ze(a.position, "x"), l = ze(a.position, "y"), p = i.startRotation, y = e.shiftKey || a.type === "rect" && a.lockAspect === !0;
+      const n = Te(a.position, "x"), l = Te(a.position, "y"), p = i.startRotation, y = e.shiftKey || a.type === "rect" && a.lockAspect === !0;
       if (i.handle && p !== 0) {
-        P(this, O, Ed).call(this, a, i, i.handle, o, s, y, n, l);
+        P(this, A, Cd).call(this, a, i, i.handle, o, s, y, n, l);
         return;
       }
-      let S = i.handle ? P(this, O, Ir).call(this, i.startBox, i.handle, o, s, y) : { ...i.startBox, x: i.startBox.x + o, y: i.startBox.y + s };
-      n && (S = { ...S, x: i.startBox.x, width: (ne = i.handle) != null && ne.includes("w") ? i.startBox.width : S.width }), l && (S = { ...S, y: i.startBox.y, height: (ut = i.handle) != null && ut.includes("n") ? i.startBox.height : S.height });
-      const E = { x: i.startExtent.x - i.startBox.x, y: i.startExtent.y - i.startBox.y }, z = p !== 0 ? { x: S.x + E.x, y: S.y + E.y, width: i.startExtent.width, height: i.startExtent.height } : S, de = this.snapEnabled && !e.altKey ? Bg(z, {
+      let S = i.handle ? P(this, A, Cr).call(this, i.startBox, i.handle, o, s, y) : { ...i.startBox, x: i.startBox.x + o, y: i.startBox.y + s };
+      n && (S = { ...S, x: i.startBox.x, width: (re = i.handle) != null && re.includes("w") ? i.startBox.width : S.width }), l && (S = { ...S, y: i.startBox.y, height: (ut = i.handle) != null && ut.includes("n") ? i.startBox.height : S.height });
+      const E = { x: i.startExtent.x - i.startBox.x, y: i.startExtent.y - i.startBox.y }, z = p !== 0 ? { x: S.x + E.x, y: S.y + E.y, width: i.startExtent.width, height: i.startExtent.height } : S, de = this.snapEnabled && !e.altKey ? Yg(z, {
         canvasWidth: this.template.canvas.width,
         canvasHeight: this.template.canvas.height,
-        others: this.template.layers.filter((Gi) => Gi.key !== a.key).map((Gi) => P(this, O, dn).call(this, Gi)),
-        threshold: sv / this.scale,
+        others: this.template.layers.filter((Xi) => Xi.key !== a.key).map((Xi) => P(this, A, dn).call(this, Xi)),
+        threshold: uv / this.scale,
         lockX: n,
         lockY: l
       }) : {
@@ -5604,16 +5621,16 @@ let q = class extends R {
         guides: []
       };
       this._guides = de.guides;
-      const we = p !== 0 ? { ...S, x: de.box.x - E.x, y: de.box.y - E.y } : de.box, Pt = Rm(we, a.position);
+      const we = p !== 0 ? { ...S, x: de.box.x - E.x, y: de.box.y - E.y } : de.box, Pt = Nm(we, a.position);
       n && (Pt.x = a.position.x), l && (Pt.y = a.position.y);
-      const Yi = { position: Pt };
-      i.handle && (Yi.size = {
+      const Hi = { position: Pt };
+      i.handle && (Hi.size = {
         width: Math.max(1, Math.round(we.width)),
         height: Math.max(1, Math.round(we.height))
       }), this.dispatchEvent(
-        new CustomEvent("di-layer-change", { bubbles: !0, composed: !0, detail: { key: a.key, patch: Yi } })
+        new CustomEvent("di-layer-change", { bubbles: !0, composed: !0, detail: { key: a.key, patch: Hi } })
       );
-    }), W(this, hi, (e) => {
+    }), W(this, mi, (e) => {
       if (D(this, Ut)) {
         if (e.pointerId !== D(this, Ut).pointerId) return;
         Ke(this, Ut, void 0), this._panning = !1;
@@ -5643,11 +5660,11 @@ let q = class extends R {
       }
     }), W(this, yn, (e) => {
       e.button === 1 && e.preventDefault();
-    }), W(this, vo, (e) => {
-      e.key !== " " || !D(this, ia) || od(e) || (e.preventDefault(), !e.repeat && (this._spaceHeld = !0));
     }), W(this, bo, (e) => {
+      e.key !== " " || !D(this, oa) || nd(e) || (e.preventDefault(), !e.repeat && (this._spaceHeld = !0));
+    }), W(this, _o, (e) => {
       e.key !== " " || !this._spaceHeld || (e.preventDefault(), this._spaceHeld = !1);
-    }), W(this, _o, () => {
+    }), W(this, wo, () => {
       this._spaceHeld = !1;
     }), W(this, fn, (e) => {
       var t;
@@ -5660,26 +5677,26 @@ let q = class extends R {
       const t = (a = e.dataTransfer) == null ? void 0 : a.getData("application/x-di-palette-item");
       if (!t) return;
       e.preventDefault();
-      const i = P(this, O, Dr).call(this, e.clientX, e.clientY);
+      const i = P(this, A, Sr).call(this, e.clientX, e.clientY);
       this.dispatchEvent(
         new CustomEvent("di-palette-drop", {
           bubbles: !0,
           composed: !0,
-          detail: { payload: JSON.parse(t), x: i.x, y: i.y, targetKey: P(this, O, Ad).call(this, e) }
+          detail: { payload: JSON.parse(t), x: i.x, y: i.y, targetKey: P(this, A, Pd).call(this, e) }
         })
       );
     }), W(this, bn, (e) => {
       if (e.preventDefault(), !e.ctrlKey && !e.metaKey) {
-        const i = e.deltaMode === WheelEvent.DOM_DELTA_LINE ? cv : 1;
+        const i = e.deltaMode === WheelEvent.DOM_DELTA_LINE ? mv : 1;
         let a = e.deltaX * i, o = e.deltaY * i;
-        e.shiftKey && a === 0 && ([a, o] = [o, 0]), P(this, O, mn).call(this, this._offset.x - a, this._offset.y - o);
+        e.shiftKey && a === 0 && ([a, o] = [o, 0]), P(this, A, mn).call(this, this._offset.x - a, this._offset.y - o);
         return;
       }
       const t = this.scale * (e.deltaY < 0 ? 1.1 : 1 / 1.1);
       this.dispatchEvent(new CustomEvent("di-zoom-change", { bubbles: !0, composed: !0, detail: { zoom: t } }));
     }), W(this, _n, () => {
       var e;
-      (e = this.template) != null && e.layers.some((t) => ou(t.position)) && this.requestUpdate();
+      (e = this.template) != null && e.layers.some((t) => nu(t.position)) && this.requestUpdate();
     }), W(this, wn, (e) => {
       e.target === e.currentTarget && this.dispatchEvent(new CustomEvent("di-layer-select", { bubbles: !0, composed: !0, detail: { key: void 0 } }));
     });
@@ -5688,11 +5705,11 @@ let q = class extends R {
     return this.zoom ?? this._fitScale;
   }
   connectedCallback() {
-    super.connectedCallback(), Ke(this, aa, new ResizeObserver(() => P(this, O, un).call(this))), D(this, aa).observe(this), window.addEventListener("pointermove", D(this, go)), window.addEventListener("pointerup", D(this, hi)), window.addEventListener("pointercancel", D(this, hi)), window.addEventListener("keydown", D(this, vo)), window.addEventListener("keyup", D(this, bo)), window.addEventListener("blur", D(this, _o));
+    super.connectedCallback(), Ke(this, sa, new ResizeObserver(() => P(this, A, un).call(this))), D(this, sa).observe(this), window.addEventListener("pointermove", D(this, vo)), window.addEventListener("pointerup", D(this, mi)), window.addEventListener("pointercancel", D(this, mi)), window.addEventListener("keydown", D(this, bo)), window.addEventListener("keyup", D(this, _o)), window.addEventListener("blur", D(this, wo));
   }
   disconnectedCallback() {
     var e;
-    super.disconnectedCallback(), (e = D(this, aa)) == null || e.disconnect(), window.removeEventListener("pointermove", D(this, go)), window.removeEventListener("pointerup", D(this, hi)), window.removeEventListener("pointercancel", D(this, hi)), window.removeEventListener("keydown", D(this, vo)), window.removeEventListener("keyup", D(this, bo)), window.removeEventListener("blur", D(this, _o));
+    super.disconnectedCallback(), (e = D(this, sa)) == null || e.disconnect(), window.removeEventListener("pointermove", D(this, vo)), window.removeEventListener("pointerup", D(this, mi)), window.removeEventListener("pointercancel", D(this, mi)), window.removeEventListener("keydown", D(this, bo)), window.removeEventListener("keyup", D(this, _o)), window.removeEventListener("blur", D(this, wo));
   }
   willUpdate(e) {
     if (!e.has("zoom") && !e.has("_fitScale")) return;
@@ -5710,7 +5727,7 @@ let q = class extends R {
     this._offset = { x: 0, y: 0 };
   }
   updated(e) {
-    P(this, O, un).call(this), e.has("zoom") && P(this, O, kr).call(this);
+    P(this, A, un).call(this), e.has("zoom") && P(this, A, Dr).call(this);
   }
   /**
    * Where a layer ends up once any tracked axis is resolved, as of the last render. The inspector
@@ -5725,8 +5742,8 @@ let q = class extends R {
   render() {
     if (!this.template) return h;
     const e = this.template.canvas, t = e.width * this.scale, i = e.height * this.scale, a = new Map(this.serverBounds.map((s) => [s.key, s]));
-    P(this, O, kd).call(this);
-    const o = this.showRulers ? Pd : 0;
+    P(this, A, Sd).call(this);
+    const o = this.showRulers ? Md : 0;
     return Ke(this, xa, this._offset), r`
       <div
         class=${Ln({
@@ -5738,10 +5755,10 @@ let q = class extends R {
         @pointerdown=${D(this, hn)}
         @mousedown=${D(this, yn)}
         @pointerenter=${() => {
-      Ke(this, ia, !0);
+      Ke(this, oa, !0);
     }}
         @pointerleave=${() => {
-      Ke(this, ia, !1);
+      Ke(this, oa, !1);
     }}
         @wheel=${D(this, bn)}
         @dragover=${D(this, fn)}
@@ -5779,7 +5796,7 @@ let q = class extends R {
                   alt=""
                   style=${V({ objectFit: e.baseImageFit === "stretch" ? "fill" : e.baseImageFit })} />` : h}
 
-            ${se(
+            ${ne(
       this.template.layers,
       (s) => s.key,
       (s) => {
@@ -5799,7 +5816,7 @@ let q = class extends R {
       }
     )}
 
-            ${this.showSafeArea ? P(this, O, Fd).call(this) : h}
+            ${this.showSafeArea ? P(this, A, Rd).call(this) : h}
 
             <di-guides .guides=${this._guides} .scale=${this.scale}></di-guides>
           </div>
@@ -5810,19 +5827,19 @@ let q = class extends R {
 };
 Nt = /* @__PURE__ */ new WeakMap();
 Ut = /* @__PURE__ */ new WeakMap();
-ia = /* @__PURE__ */ new WeakMap();
+oa = /* @__PURE__ */ new WeakMap();
 xa = /* @__PURE__ */ new WeakMap();
-aa = /* @__PURE__ */ new WeakMap();
+sa = /* @__PURE__ */ new WeakMap();
 Dt = /* @__PURE__ */ new WeakMap();
-O = /* @__PURE__ */ new WeakSet();
-kr = function() {
+A = /* @__PURE__ */ new WeakSet();
+Dr = function() {
   this.dispatchEvent(
     new CustomEvent("di-scale-change", { bubbles: !0, composed: !0, detail: { scale: this.scale } })
   );
 };
 un = function() {
   if (!this.template) return;
-  const e = 48 + (this.showRulers ? Pd : 0) + nv, t = {
+  const e = 48 + (this.showRulers ? Md : 0) + dv, t = {
     width: Math.max(1, this.clientWidth - e),
     height: Math.max(1, this.clientHeight - e)
   }, i = Math.min(
@@ -5831,64 +5848,64 @@ un = function() {
     // Never scale a small canvas up past 1:1 by default - it would look soft for no reason.
     1
   );
-  Math.abs(i - this._fitScale) > 1e-3 && (this._fitScale = i, P(this, O, kr).call(this));
+  Math.abs(i - this._fitScale) > 1e-3 && (this._fitScale = i, P(this, A, Dr).call(this));
 };
-Dr = function(e, t) {
-  const i = P(this, O, hs).call(this, e, t);
+Sr = function(e, t) {
+  const i = P(this, A, ms).call(this, e, t);
   return { x: Math.round(i.x), y: Math.round(i.y) };
 };
-hs = function(e, t) {
+ms = function(e, t) {
   const i = this.renderRoot.querySelector(".stage");
   if (!i) return { x: 0, y: 0 };
   const a = i.getBoundingClientRect();
   return { x: (e - a.left) / this.scale, y: (t - a.top) / this.scale };
 };
-Sr = function(e) {
+Er = function(e) {
   const t = D(this, Dt).get(e.key);
   if (t) return t.box;
-  const i = P(this, O, Er).call(this, e), a = cs(e.position, i.width, i.height);
+  const i = P(this, A, Ir).call(this, e), a = ds(e.position, i.width, i.height);
   return { x: a.x, y: a.y, ...i };
 };
 dn = function(e) {
   const t = D(this, Dt).get(e.key);
-  return t ? t.extent : au(P(this, O, Sr).call(this, e), e.position.x, e.position.y, e.rotation ?? 0);
+  return t ? t.extent : su(P(this, A, Er).call(this, e), e.position.x, e.position.y, e.rotation ?? 0);
 };
-Td = function(e) {
+Dd = function(e) {
   var t;
   return ((t = D(this, Dt).get(e.key)) == null ? void 0 : t.position) ?? e.position;
 };
-kd = function() {
+Sd = function() {
   const e = new Map(this.serverBounds.map((i) => [i.key, i])), t = this.serverBounds.length > 0;
-  Ke(this, Dt, Um(
+  Ke(this, Dt, qm(
     this.template.layers,
-    (i) => P(this, O, Er).call(this, i, e.get(i.key)),
+    (i) => P(this, A, Ir).call(this, i, e.get(i.key)),
     (i) => !i.isVisible || t && !e.has(i.key)
   ));
 };
-Er = function(e, t) {
+Ir = function(e, t) {
   const i = this.renderRoot.querySelector(`di-layer-box[data-key="${e.key}"]`), a = (e.type === "badges" || e.type === "text") && (t != null && t.width) ? t.width : void 0;
   return {
-    width: e.size.width ?? a ?? P(this, O, Dd).call(this, e, i),
-    height: e.size.height ?? (t == null ? void 0 : t.height) ?? P(this, O, Sd).call(this, e, i)
+    width: e.size.width ?? a ?? P(this, A, Ed).call(this, e, i),
+    height: e.size.height ?? (t == null ? void 0 : t.height) ?? P(this, A, Id).call(this, e, i)
   };
 };
-Dd = function(e, t) {
+Ed = function(e, t) {
   var a;
   const i = (a = t == null ? void 0 : t.querySelector(".box")) == null ? void 0 : a.offsetWidth;
   return i ? i / this.scale : e.type === "text" ? 600 : 240;
 };
-Sd = function(e, t) {
+Id = function(e, t) {
   var a;
   const i = (a = t == null ? void 0 : t.querySelector(".box")) == null ? void 0 : a.offsetHeight;
   return i ? i / this.scale : e.type === "text" ? 80 : 135;
 };
 pn = /* @__PURE__ */ new WeakMap();
-go = /* @__PURE__ */ new WeakMap();
-Ed = function(e, t, i, a, o, s, n, l) {
-  const p = t.startRotation, y = t.startPosition, S = Mm(a, o, 0, 0, p);
-  let E = P(this, O, Ir).call(this, t.startBox, i, S.x, S.y, s);
+vo = /* @__PURE__ */ new WeakMap();
+Cd = function(e, t, i, a, o, s, n, l) {
+  const p = t.startRotation, y = t.startPosition, S = Um(a, o, 0, 0, p);
+  let E = P(this, A, Cr).call(this, t.startBox, i, S.x, S.y, s);
   n && (E = { ...E, x: t.startBox.x, width: i.includes("w") ? t.startBox.width : E.width }), l && (E = { ...E, y: t.startBox.y, height: i.includes("n") ? t.startBox.height : E.height });
-  const z = Math.max(1, Math.round(E.width)), Ae = Math.max(1, Math.round(E.height)), de = Kn(E.x, E.y, z, Ae, y.anchor), we = mi(de.x, de.y, y.x, y.y, p), Pt = {
+  const z = Math.max(1, Math.round(E.width)), Fe = Math.max(1, Math.round(E.height)), de = Kn(E.x, E.y, z, Fe, y.anchor), we = yi(de.x, de.y, y.x, y.y, p), Pt = {
     ...e.position,
     x: n ? e.position.x : Math.round(we.x),
     y: l ? e.position.y : Math.round(we.y)
@@ -5897,12 +5914,12 @@ Ed = function(e, t, i, a, o, s, n, l) {
     new CustomEvent("di-layer-change", {
       bubbles: !0,
       composed: !0,
-      detail: { key: e.key, patch: { position: Pt, size: { width: z, height: Ae } } }
+      detail: { key: e.key, patch: { position: Pt, size: { width: z, height: Fe } } }
     })
   );
 };
-Id = function(e, t, i) {
-  const a = t.startPosition, o = P(this, O, hs).call(this, i.clientX, i.clientY), n = (Math.atan2(o.y - a.y, o.x - a.x) - t.startAngle) * 180 / Math.PI, l = t.startRotation + n, p = i.shiftKey ? rv : lv, y = iu(Math.round(l / p) * p);
+Od = function(e, t, i) {
+  const a = t.startPosition, o = P(this, A, ms).call(this, i.clientX, i.clientY), n = (Math.atan2(o.y - a.y, o.x - a.x) - t.startAngle) * 180 / Math.PI, l = t.startRotation + n, p = i.shiftKey ? pv : hv, y = ou(Math.round(l / p) * p);
   this._guides = [], y !== (e.rotation ?? 0) && this.dispatchEvent(
     new CustomEvent("di-layer-change", {
       bubbles: !0,
@@ -5911,8 +5928,8 @@ Id = function(e, t, i) {
     })
   );
 };
-hi = /* @__PURE__ */ new WeakMap();
-Ir = function(e, t, i, a, o) {
+mi = /* @__PURE__ */ new WeakMap();
+Cr = function(e, t, i, a, o) {
   let { x: s, y: n, width: l, height: p } = e;
   if (t.includes("w") && (s = e.x + i, l = e.width - i), t.includes("e") && (l = e.width + i), t.includes("n") && (n = e.y + a, p = e.height - a), t.includes("s") && (p = e.height + a), o && e.width > 0 && e.height > 0) {
     const y = e.width / e.height;
@@ -5920,32 +5937,32 @@ Ir = function(e, t, i, a, o) {
   }
   return { x: s, y: n, width: Math.max(4, l), height: Math.max(4, p) };
 };
-Cd = function(e, t) {
+Ad = function(e, t) {
   var s, n, l;
-  const i = (s = this.template) == null ? void 0 : s.canvas, a = i ? P(this, O, Dr).call(this, e, t) : void 0, o = i && a && a.x >= 0 && a.y >= 0 && a.x <= i.width && a.y <= i.height ? a : void 0;
+  const i = (s = this.template) == null ? void 0 : s.canvas, a = i ? P(this, A, Sr).call(this, e, t) : void 0, o = i && a && a.x >= 0 && a.y >= 0 && a.x <= i.width && a.y <= i.height ? a : void 0;
   (o == null ? void 0 : o.x) === ((n = this._pointer) == null ? void 0 : n.x) && (o == null ? void 0 : o.y) === ((l = this._pointer) == null ? void 0 : l.y) || (this._pointer = o);
 };
-Od = function() {
+Fd = function() {
   return this.renderRoot.querySelector(".viewport");
 };
 hn = /* @__PURE__ */ new WeakMap();
 mn = function(e, t) {
   var o, s;
-  const i = (o = P(this, O, Od).call(this)) == null ? void 0 : o.getBoundingClientRect(), a = (s = this.renderRoot.querySelector(".artboard")) == null ? void 0 : s.getBoundingClientRect();
+  const i = (o = P(this, A, Fd).call(this)) == null ? void 0 : o.getBoundingClientRect(), a = (s = this.renderRoot.querySelector(".artboard")) == null ? void 0 : s.getBoundingClientRect();
   if (i && a) {
-    const n = a.left - D(this, xa).x, l = a.top - D(this, xa).y, p = Math.min(fc, a.width), y = Math.min(fc, a.height);
+    const n = a.left - D(this, xa).x, l = a.top - D(this, xa).y, p = Math.min(vc, a.width), y = Math.min(vc, a.height);
     e = Math.min(Math.max(e, i.left + p - (n + a.width)), i.right - p - n), t = Math.min(Math.max(t, i.top + y - (l + a.height)), i.bottom - y - l);
   }
   e === this._offset.x && t === this._offset.y || (this._offset = { x: e, y: t });
 };
 yn = /* @__PURE__ */ new WeakMap();
-vo = /* @__PURE__ */ new WeakMap();
 bo = /* @__PURE__ */ new WeakMap();
 _o = /* @__PURE__ */ new WeakMap();
+wo = /* @__PURE__ */ new WeakMap();
 fn = /* @__PURE__ */ new WeakMap();
 gn = /* @__PURE__ */ new WeakMap();
 vn = /* @__PURE__ */ new WeakMap();
-Ad = function(e) {
+Pd = function(e) {
   const t = e.composedPath().find(
     (i) => i.tagName === "DI-LAYER-BOX"
   );
@@ -5954,7 +5971,7 @@ Ad = function(e) {
 bn = /* @__PURE__ */ new WeakMap();
 _n = /* @__PURE__ */ new WeakMap();
 wn = /* @__PURE__ */ new WeakMap();
-Fd = function() {
+Rd = function() {
   const e = this.template.canvas, t = e.width / 1.91, i = Math.max(0, (e.height - t) / 2) * this.scale;
   return r`<div class="safe-area" style=${V({ top: `${i}px`, bottom: `${i}px` })}></div>`;
 };
@@ -6088,16 +6105,16 @@ Q([
   m()
 ], q.prototype, "_offset", 2);
 q = Q([
-  A("di-designer-canvas")
+  F("di-designer-canvas")
 ], q);
-var uv = Object.defineProperty, dv = Object.getOwnPropertyDescriptor, Rd = (e) => {
+var yv = Object.defineProperty, fv = Object.getOwnPropertyDescriptor, Ld = (e) => {
   throw TypeError(e);
-}, ms = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? dv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+}, ys = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? fv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && uv(t, i, o), o;
-}, Md = (e, t, i) => t.has(e) || Rd("Cannot " + i), pv = (e, t, i) => (Md(e, t, "read from private field"), i ? i.call(e) : t.get(e)), hv = (e, t, i) => t.has(e) ? Rd("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), ce = (e, t, i) => (Md(e, t, "access private method"), i), Z, Ld, Cr, Or, $n, zd, Wd, Nd, Ud, da;
-const gc = {
+  return a && o && yv(t, i, o), o;
+}, zd = (e, t, i) => t.has(e) || Ld("Cannot " + i), gv = (e, t, i) => (zd(e, t, "read from private field"), i ? i.call(e) : t.get(e)), vv = (e, t, i) => t.has(e) ? Ld("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), ce = (e, t, i) => (zd(e, t, "access private method"), i), Z, Wd, Or, Ar, $n, Nd, Ud, Bd, jd, ha;
+const bc = {
   text: "icon-font",
   richtext: "icon-article",
   date: "icon-calendar",
@@ -6109,9 +6126,9 @@ const gc = {
   readingTime: "icon-time",
   other: "icon-block"
 };
-let Bi = class extends R {
+let Ki = class extends R {
   constructor() {
-    super(...arguments), hv(this, Z), this.properties = [], this.collapsed = !1, this._search = "";
+    super(...arguments), vv(this, Z), this.properties = [], this.collapsed = !1, this._search = "";
   }
   render() {
     if (this.collapsed)
@@ -6122,7 +6139,7 @@ let Bi = class extends R {
           </uui-button>
         </div>
       `;
-    const e = mv(pv(this, Z, Ld));
+    const e = bv(gv(this, Z, Wd));
     return r`
       <div class="palette">
         <div class="top">
@@ -6140,28 +6157,28 @@ let Bi = class extends R {
           </uui-button>
         </div>
 
-        ${ce(this, Z, Wd).call(this)}
+        ${ce(this, Z, Ud).call(this)}
 
-        ${this.properties.length === 0 ? r`<p class="empty">Pick one or more document types in Settings to see their properties here.</p>` : se(
+        ${this.properties.length === 0 ? r`<p class="empty">Pick one or more document types in Settings to see their properties here.</p>` : ne(
       [...e.entries()],
       ([t]) => t,
-      ([t, i]) => ce(this, Z, zd).call(this, t, i)
+      ([t, i]) => ce(this, Z, Nd).call(this, t, i)
     )}
       </div>
     `;
   }
 };
 Z = /* @__PURE__ */ new WeakSet();
-Ld = function() {
+Wd = function() {
   const e = this._search.trim().toLowerCase();
   return e ? this.properties.filter(
     (t) => t.name.toLowerCase().includes(e) || t.alias.toLowerCase().includes(e)
   ) : this.properties;
 };
-Cr = function(e) {
+Or = function(e) {
   this.dispatchEvent(new CustomEvent("di-palette-add", { bubbles: !0, composed: !0, detail: { payload: e } }));
 };
-Or = function(e, t) {
+Ar = function(e, t) {
   var i;
   (i = e.dataTransfer) == null || i.setData("application/x-di-palette-item", JSON.stringify(t)), e.dataTransfer && (e.dataTransfer.effectAllowed = "copy");
 };
@@ -6170,17 +6187,17 @@ $n = function() {
     new CustomEvent("di-palette-toggle", { bubbles: !0, composed: !0, detail: { collapsed: !this.collapsed } })
   );
 };
-zd = function(e, t) {
+Nd = function(e, t) {
   return r`
       <div class="group">
         <h5>${e}</h5>
-        ${se(
+        ${ne(
     t,
     (i) => i.alias,
-    (i) => ce(this, Z, da).call(
+    (i) => ce(this, Z, ha).call(
       this,
       i.name,
-      gc[i.classification] ?? gc.other,
+      bc[i.classification] ?? bc.other,
       i.classification,
       { kind: "property", property: i },
       // A Yes/No chip does not add a layer, so the button must not claim it does.
@@ -6190,25 +6207,25 @@ zd = function(e, t) {
       </div>
     `;
 };
-Wd = function() {
+Ud = function() {
   return r`
       <div class="group">
         <h5>Elements</h5>
-        ${ce(this, Z, da).call(this, "Text", "icon-font", "text", { kind: "static", layerType: "text" })}
-        ${ce(this, Z, da).call(this, "Image", "icon-picture", "media", { kind: "static", layerType: "image" })}
-        ${ce(this, Z, da).call(this, "Badge row", "icon-tags", "list", { kind: "static", layerType: "badges" })}
-        ${ce(this, Z, Nd).call(this)}
+        ${ce(this, Z, ha).call(this, "Text", "icon-font", "text", { kind: "static", layerType: "text" })}
+        ${ce(this, Z, ha).call(this, "Image", "icon-picture", "media", { kind: "static", layerType: "image" })}
+        ${ce(this, Z, ha).call(this, "Badge row", "icon-tags", "list", { kind: "static", layerType: "badges" })}
+        ${ce(this, Z, Bd).call(this)}
       </div>
     `;
 };
-Nd = function() {
+Bd = function() {
   const e = { kind: "static", layerType: "rect", preset: "rectangle" };
   return r`
       <div
         class="chip other shape"
         draggable="true"
         title="Shape"
-        @dragstart=${(t) => ce(this, Z, Or).call(this, t, e)}>
+        @dragstart=${(t) => ce(this, Z, Ar).call(this, t, e)}>
         <uui-icon name="icon-shape-circle"></uui-icon>
         <button type="button" class="label chip-open" popovertarget="shape-menu" aria-label="Choose a shape">
           Shape
@@ -6220,43 +6237,43 @@ Nd = function() {
       <uui-popover-container id="shape-menu" placement="bottom-end">
         <div class="menu">
           <uui-menu-item label="Add shape" class="menu-heading" disabled></uui-menu-item>
-          ${Sm.map((t) => r`
+          ${Cm.map((t) => r`
             <uui-menu-item
-              label=${ga[t].label}
+              label=${ba[t].label}
               data-preset=${t}
-              @click-label=${() => ce(this, Z, Ud).call(this, t)}>
-              <uui-icon slot="icon" name=${ga[t].icon}></uui-icon>
+              @click-label=${() => ce(this, Z, jd).call(this, t)}>
+              <uui-icon slot="icon" name=${ba[t].icon}></uui-icon>
             </uui-menu-item>
           `)}
         </div>
       </uui-popover-container>
     `;
 };
-Ud = function(e) {
+jd = function(e) {
   var t, i, a;
-  (a = (i = (t = this.shadowRoot) == null ? void 0 : t.querySelector("#shape-menu")) == null ? void 0 : i.hidePopover) == null || a.call(i), ce(this, Z, Cr).call(this, { kind: "static", layerType: "rect", preset: e });
+  (a = (i = (t = this.shadowRoot) == null ? void 0 : t.querySelector("#shape-menu")) == null ? void 0 : i.hidePopover) == null || a.call(i), ce(this, Z, Or).call(this, { kind: "static", layerType: "rect", preset: e });
 };
-da = function(e, t, i, a, o) {
+ha = function(e, t, i, a, o) {
   const s = o ?? e;
   return r`
       <div
         class="chip ${i}"
         draggable="true"
         title=${s}
-        @dragstart=${(n) => ce(this, Z, Or).call(this, n, a)}>
+        @dragstart=${(n) => ce(this, Z, Ar).call(this, n, a)}>
         <uui-icon name=${t}></uui-icon>
         <span class="label" title=${s}>${e}</span>
         <uui-button
           compact
           look="secondary"
           label=${o ?? `Add ${e} to the canvas`}
-          @click=${() => ce(this, Z, Cr).call(this, a)}>
+          @click=${() => ce(this, Z, Or).call(this, a)}>
           <uui-icon name="icon-add"></uui-icon>
         </uui-button>
       </div>
     `;
 };
-Bi.styles = M`
+Ki.styles = M`
     :host {
       display: block;
       height: 100%;
@@ -6379,19 +6396,19 @@ Bi.styles = M`
       font-size: 13px;
     }
   `;
-ms([
+ys([
   f({ type: Array })
-], Bi.prototype, "properties", 2);
-ms([
+], Ki.prototype, "properties", 2);
+ys([
   f({ type: Boolean, reflect: !0 })
-], Bi.prototype, "collapsed", 2);
-ms([
+], Ki.prototype, "collapsed", 2);
+ys([
   m()
-], Bi.prototype, "_search", 2);
-Bi = ms([
-  A("di-property-palette")
-], Bi);
-function mv(e) {
+], Ki.prototype, "_search", 2);
+Ki = ys([
+  F("di-property-palette")
+], Ki);
+function bv(e) {
   const t = /* @__PURE__ */ new Map();
   for (const a of e) {
     const o = a.group || "Other", s = t.get(o) ?? [];
@@ -6403,28 +6420,28 @@ function mv(e) {
     a !== "Node" && i.set(a, o);
   return i;
 }
-function yv(e) {
-  return e.backgroundGradient ? "gradient" : fv(e.background) ? "transparent" : "colour";
+function _v(e) {
+  return e.backgroundGradient ? "gradient" : wv(e.background) ? "transparent" : "colour";
 }
-function fv(e) {
+function wv(e) {
   if (!e || e.trim() === "") return !0;
   const t = e.trim().replace(/^#/, "");
   return t.length === 8 && t.slice(6).toUpperCase() === "00";
 }
-function gv(e, t) {
+function $v(e, t) {
   const i = (e ?? "").trim().replace(/^#/, ""), a = i.length === 3 ? [...i].map((o) => o + o).join("") : i.length === 6 || i.length === 8 ? i.slice(0, 6) : "000000";
   return t === "FF" ? `#${a.toUpperCase()}` : `#${a.toUpperCase()}00`;
 }
-var vv = Object.defineProperty, bv = Object.getOwnPropertyDescriptor, Bd = (e) => {
+var xv = Object.defineProperty, Tv = Object.getOwnPropertyDescriptor, Kd = (e) => {
   throw TypeError(e);
-}, Ar = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? bv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+}, Fr = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? Tv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && vv(t, i, o), o;
-}, _v = (e, t, i) => t.has(e) || Bd("Cannot " + i), wv = (e, t, i) => t.has(e) ? Bd("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), vc = (e, t, i) => (_v(e, t, "access private method"), i), wo, xn;
+  return a && o && xv(t, i, o), o;
+}, kv = (e, t, i) => t.has(e) || Kd("Cannot " + i), Dv = (e, t, i) => t.has(e) ? Kd("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), _c = (e, t, i) => (kv(e, t, "access private method"), i), $o, xn;
 let Ta = class extends R {
   constructor() {
-    super(...arguments), wv(this, wo), this.value = "#FFFFFF", this.label = "Colour";
+    super(...arguments), Dv(this, $o), this.value = "#FFFFFF", this.label = "Colour";
   }
   /**
    * The picker's swatch, and the value as text beside it: the compact picker shows only a swatch,
@@ -6439,21 +6456,21 @@ let Ta = class extends R {
           opacity
           uppercase
           .value=${this.value}
-          @change=${vc(this, wo, xn)}></uui-color-picker>
+          @change=${_c(this, $o, xn)}></uui-color-picker>
         <uui-input
           label="${this.label} (hex)"
           spellcheck="false"
           .value=${this.value}
-          @change=${vc(this, wo, xn)}></uui-input>
+          @change=${_c(this, $o, xn)}></uui-input>
       </div>
     `;
   }
 };
-wo = /* @__PURE__ */ new WeakSet();
+$o = /* @__PURE__ */ new WeakSet();
 xn = function(e) {
   e.stopPropagation();
-  const t = bc(e.target.value);
-  !t || t === bc(this.value) || (this.value = t, this.dispatchEvent(new CustomEvent("change", { bubbles: !0, composed: !0, detail: { value: t } })));
+  const t = wc(e.target.value);
+  !t || t === wc(this.value) || (this.value = t, this.dispatchEvent(new CustomEvent("change", { bubbles: !0, composed: !0, detail: { value: t } })));
 };
 Ta.styles = M`
     :host {
@@ -6479,27 +6496,27 @@ Ta.styles = M`
       min-width: 0;
     }
   `;
-Ar([
+Fr([
   f({ type: String })
 ], Ta.prototype, "value", 2);
-Ar([
+Fr([
   f({ type: String })
 ], Ta.prototype, "label", 2);
-Ta = Ar([
-  A("di-colour-input")
+Ta = Fr([
+  F("di-colour-input")
 ], Ta);
-function bc(e) {
+function wc(e) {
   const t = (e ?? "").trim(), i = t.replace(/^#/, "");
   if (!/^[0-9a-f]+$/i.test(i) || ![3, 4, 6, 8].includes(i.length)) return t;
   const o = (i.length <= 4 ? [...i].map((s) => s + s).join("") : i).toUpperCase();
   return o.length === 8 && o.endsWith("FF") ? `#${o.slice(0, 6)}` : `#${o}`;
 }
-var $v = Object.defineProperty, xv = Object.getOwnPropertyDescriptor, jd = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? xv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+var Sv = Object.defineProperty, Ev = Object.getOwnPropertyDescriptor, Vd = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? Ev(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && $v(t, i, o), o;
+  return a && o && Sv(t, i, o), o;
 };
-const _c = {
+const $c = {
   topLeft: "Top left",
   topCentre: "Top centre",
   topRight: "Top right",
@@ -6510,15 +6527,15 @@ const _c = {
   bottomCentre: "Bottom centre",
   bottomRight: "Bottom right"
 };
-let Xo = class extends R {
+let Zo = class extends R {
   constructor() {
     super(...arguments), this.value = "topLeft";
   }
   render() {
     return r`
       <div class="grid" role="radiogroup" aria-label="Anchor point">
-        ${se(
-      tu,
+        ${ne(
+      au,
       (e) => e,
       (e) => r`
             <button
@@ -6526,8 +6543,8 @@ let Xo = class extends R {
               role="radio"
               class=${e === this.value ? "cell active" : "cell"}
               aria-checked=${e === this.value}
-              aria-label=${_c[e]}
-              title=${_c[e]}
+              aria-label=${$c[e]}
+              title=${$c[e]}
               @click=${() => this.dispatchEvent(
         new CustomEvent("change", { bubbles: !0, composed: !0, detail: { value: e } })
       )}>
@@ -6538,7 +6555,7 @@ let Xo = class extends R {
     `;
   }
 };
-Xo.styles = M`
+Zo.styles = M`
     :host {
       display: inline-block;
     }
@@ -6572,22 +6589,22 @@ Xo.styles = M`
       outline-offset: 1px;
     }
   `;
-jd([
+Vd([
   f({ type: String })
-], Xo.prototype, "value", 2);
-Xo = jd([
-  A("di-anchor-picker")
-], Xo);
-var Tv = Object.defineProperty, kv = Object.getOwnPropertyDescriptor, Kd = (e) => {
+], Zo.prototype, "value", 2);
+Zo = Vd([
+  F("di-anchor-picker")
+], Zo);
+var Iv = Object.defineProperty, Cv = Object.getOwnPropertyDescriptor, qd = (e) => {
   throw TypeError(e);
 }, rt = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? kv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+  for (var o = a > 1 ? void 0 : a ? Cv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && Tv(t, i, o), o;
-}, Dv = (e, t, i) => t.has(e) || Kd("Cannot " + i), Sv = (e, t, i) => t.has(e) ? Kd("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Ev = (e, t, i) => (Dv(e, t, "access private method"), i), Tn, Vd;
-let Ie = class extends R {
+  return a && o && Iv(t, i, o), o;
+}, Ov = (e, t, i) => t.has(e) || qd("Cannot " + i), Av = (e, t, i) => t.has(e) ? qd("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Fv = (e, t, i) => (Ov(e, t, "access private method"), i), Tn, Yd;
+let Ce = class extends R {
   constructor() {
-    super(...arguments), Sv(this, Tn), this.label = "", this.suffix = "px", this.step = 1, this.compact = !1, this.placeholder = "Auto";
+    super(...arguments), Av(this, Tn), this.label = "", this.suffix = "px", this.step = 1, this.compact = !1, this.placeholder = "Auto";
   }
   render() {
     const e = r`
@@ -6600,7 +6617,7 @@ let Ie = class extends R {
           step=${this.step}
           min=${this.min ?? h}
           max=${this.max ?? h}
-          @change=${Ev(this, Tn, Vd)} />
+          @change=${Fv(this, Tn, Yd)} />
         ${this.suffix ? r`<span class="suffix">${this.suffix}</span>` : h}
       </span>
     `;
@@ -6608,8 +6625,8 @@ let Ie = class extends R {
   }
 };
 Tn = /* @__PURE__ */ new WeakSet();
-Vd = function(e) {
-  const t = e.target, i = t.value, a = Og(i, this.min, this.max);
+Yd = function(e) {
+  const t = e.target, i = t.value, a = Mg(i, this.min, this.max);
   if (a === void 0) {
     t.value = this.value === null || this.value === void 0 ? "" : String(this.value);
     return;
@@ -6617,7 +6634,7 @@ Vd = function(e) {
   const o = a === null ? "" : String(a);
   o !== i && (t.value = o), this.dispatchEvent(new CustomEvent("change", { bubbles: !0, composed: !0, detail: { value: a } }));
 };
-Ie.styles = M`
+Ce.styles = M`
     :host {
       display: block;
     }
@@ -6691,53 +6708,53 @@ Ie.styles = M`
   `;
 rt([
   f({ type: Number })
-], Ie.prototype, "value", 2);
+], Ce.prototype, "value", 2);
 rt([
   f({ type: String })
-], Ie.prototype, "label", 2);
+], Ce.prototype, "label", 2);
 rt([
   f({ type: String })
-], Ie.prototype, "suffix", 2);
+], Ce.prototype, "suffix", 2);
 rt([
   f({ type: Number })
-], Ie.prototype, "step", 2);
+], Ce.prototype, "step", 2);
 rt([
   f({ type: Number })
-], Ie.prototype, "min", 2);
+], Ce.prototype, "min", 2);
 rt([
   f({ type: Number })
-], Ie.prototype, "max", 2);
+], Ce.prototype, "max", 2);
 rt([
   f({ type: Boolean, reflect: !0 })
-], Ie.prototype, "compact", 2);
+], Ce.prototype, "compact", 2);
 rt([
   f({ type: String })
-], Ie.prototype, "placeholder", 2);
-Ie = rt([
-  A("di-number-field")
-], Ie);
-var Iv = Object.defineProperty, Cv = Object.getOwnPropertyDescriptor, qd = (e) => {
+], Ce.prototype, "placeholder", 2);
+Ce = rt([
+  F("di-number-field")
+], Ce);
+var Pv = Object.defineProperty, Rv = Object.getOwnPropertyDescriptor, Gd = (e) => {
   throw TypeError(e);
 }, Ft = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? Cv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+  for (var o = a > 1 ? void 0 : a ? Rv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && Iv(t, i, o), o;
-}, Ov = (e, t, i) => t.has(e) || qd("Cannot " + i), Av = (e, t, i) => t.has(e) ? qd("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), d = (e, t, i) => (Ov(e, t, "access private method"), i), u, w, $e, Yd, Gd, Hd, Fr, Xd, Jd, Zd, kn, Qd, ep, tp, ip, ap, op, Dn, sp, np, Sn, rp, $o, lp, cp, Pr, We, Vi, up, Rr, dp;
-const Fv = (e, t) => {
+  return a && o && Pv(t, i, o), o;
+}, Mv = (e, t, i) => t.has(e) || Gd("Cannot " + i), Lv = (e, t, i) => t.has(e) ? Gd("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), d = (e, t, i) => (Mv(e, t, "access private method"), i), u, _, $e, Hd, Xd, Jd, Pr, Zd, Qd, ep, kn, tp, ip, ap, op, sp, np, Dn, rp, lp, Sn, cp, xo, up, dp, Rr, pp, Mr, We, Yi, hp, Lr, mp;
+const zv = (e, t) => {
   if (!t) return e;
   const i = Array.isArray(t) ? t : [t];
   return e.filter((a) => i.includes(a.classification));
 };
 let Ne = class extends R {
   constructor() {
-    super(...arguments), Av(this, u), this.properties = [], this.linkedProperties = {}, this.linkedCaptions = {}, this.fonts = [];
+    super(...arguments), Lv(this, u), this.properties = [], this.linkedProperties = {}, this.linkedCaptions = {}, this.fonts = [];
   }
   render() {
-    return this.template ? r`<div class="inspector">${this.layer ? d(this, u, Qd).call(this, this.layer) : d(this, u, Yd).call(this)}</div>` : h;
+    return this.template ? r`<div class="inspector">${this.layer ? d(this, u, tp).call(this, this.layer) : d(this, u, Hd).call(this)}</div>` : h;
   }
 };
 u = /* @__PURE__ */ new WeakSet();
-w = function(e) {
+_ = function(e) {
   this.layer && this.dispatchEvent(
     new CustomEvent("di-layer-change", {
       bubbles: !0,
@@ -6749,7 +6766,7 @@ w = function(e) {
 $e = function(e) {
   this.dispatchEvent(new CustomEvent("di-canvas-change", { bubbles: !0, composed: !0, detail: { patch: e } }));
 };
-Yd = function() {
+Hd = function() {
   const e = this.template.canvas;
   return r`
       <uui-box headline="Canvas">
@@ -6770,7 +6787,7 @@ Yd = function() {
           </di-number-field>
         </div>
 
-        ${d(this, u, Gd).call(this, e)}
+        ${d(this, u, Xd).call(this, e)}
 
         <umb-property-layout orientation="vertical" label="Base image">
 
@@ -6778,7 +6795,7 @@ Yd = function() {
           <uui-select
             label="Base image source"
             .value=${e.baseImage.kind}
-            .options=${pp(e.baseImage.kind)}
+            .options=${yp(e.baseImage.kind)}
             @change=${(t) => d(this, u, $e).call(this, {
     baseImage: { ...e.baseImage, kind: t.target.value }
   })}>
@@ -6787,7 +6804,7 @@ Yd = function() {
 
         </umb-property-layout>
 
-        ${e.baseImage.kind === "media" ? d(this, u, We).call(this, "Media item", d(this, u, Pr).call(this, e.baseImage.mediaKey, (t) => d(this, u, $e).call(this, { baseImage: { ...e.baseImage, kind: "media", mediaKey: t } }))) : h}
+        ${e.baseImage.kind === "media" ? d(this, u, We).call(this, "Media item", d(this, u, Mr).call(this, e.baseImage.mediaKey, (t) => d(this, u, $e).call(this, { baseImage: { ...e.baseImage, kind: "media", mediaKey: t } }))) : h}
 
         ${e.baseImage.kind === "path" ? r`<umb-property-layout orientation="vertical" label="Path">
 
@@ -6806,7 +6823,7 @@ Yd = function() {
         ${e.baseImage.kind === "property" ? r`<umb-property-layout orientation="vertical" label="From property">
 
               <div slot="editor" class="editor">
-              ${d(this, u, Vi).call(this, e.baseImage.propertyAlias ?? "", (t) => d(this, u, $e).call(this, { baseImage: { ...e.baseImage, propertyAlias: t } }), { root: ["media", "content"], tail: "media" })}
+              ${d(this, u, Yi).call(this, e.baseImage.propertyAlias ?? "", (t) => d(this, u, $e).call(this, { baseImage: { ...e.baseImage, propertyAlias: t } }), { root: ["media", "content"], tail: "media" })}
             </div>
 
             </umb-property-layout>` : h}
@@ -6834,8 +6851,8 @@ Yd = function() {
       <p class="hint">Select a layer to edit it, or drag a property from the left onto the canvas.</p>
     `;
 };
-Gd = function(e) {
-  const t = yv(e);
+Xd = function(e) {
+  const t = _v(e);
   return r`
       <umb-property-layout orientation="vertical" label="Fill">
 
@@ -6843,7 +6860,7 @@ Gd = function(e) {
         <uui-select
           .value=${t}
           .options=${X(["colour", "gradient", "transparent"], t)}
-          @change=${(i) => d(this, u, Hd).call(this, e, i.target.value)}>
+          @change=${(i) => d(this, u, Jd).call(this, e, i.target.value)}>
         </uui-select>
       </div>
 
@@ -6861,48 +6878,48 @@ Gd = function(e) {
 
           </umb-property-layout>` : h}
 
-      ${t === "gradient" && e.backgroundGradient ? d(this, u, Fr).call(this, e.backgroundGradient, (i) => d(this, u, $e).call(this, { backgroundGradient: i })) : h}
+      ${t === "gradient" && e.backgroundGradient ? d(this, u, Pr).call(this, e.backgroundGradient, (i) => d(this, u, $e).call(this, { backgroundGradient: i })) : h}
 
       ${t === "transparent" ? r`<p class="hint">
             The canvas is transparent. PNG and WebP keep transparency; JPEG does not, and will flatten it.
           </p>` : h}
     `;
 };
-Hd = function(e, t) {
+Jd = function(e, t) {
   if (t === "gradient") {
-    d(this, u, $e).call(this, { backgroundGradient: e.backgroundGradient ?? eu() });
+    d(this, u, $e).call(this, { backgroundGradient: e.backgroundGradient ?? iu() });
     return;
   }
   d(this, u, $e).call(this, {
-    background: gv(e.background, t === "transparent" ? "00" : "FF"),
+    background: $v(e.background, t === "transparent" ? "00" : "FF"),
     backgroundGradient: null
   });
 };
-Fr = function(e, t) {
+Pr = function(e, t) {
   const i = e.kind ?? "linear", a = i === "linear" || i === "reflected" || i === "angular", o = i === "radial" || i === "angular" || i === "diamond";
   return r`
       ${d(this, u, We).call(this, "Gradient type", r`
         <uui-select
           label="Gradient type"
           .value=${i}
-          .options=${X(["linear", "radial", "angular", "diamond", "reflected"], i, Pv)}
+          .options=${X(["linear", "radial", "angular", "diamond", "reflected"], i, Wv)}
           @change=${(s) => t({ ...e, kind: s.target.value })}>
         </uui-select>
       `)}
 
       <div class="gradient-preview" role="img" aria-label="The gradient" style="background: ${fr(e)}"></div>
 
-      ${a ? d(this, u, Xd).call(this, e, t) : h}
-      ${i === "radial" ? d(this, u, Jd).call(this, e, t) : h}
+      ${a ? d(this, u, Zd).call(this, e, t) : h}
+      ${i === "radial" ? d(this, u, Qd).call(this, e, t) : h}
       ${o ? r`
             ${d(this, u, kn).call(this, "Centre X", e.centreX, (s) => t({ ...e, centreX: s }))}
             ${d(this, u, kn).call(this, "Centre Y", e.centreY, (s) => t({ ...e, centreY: s }))}
           ` : h}
 
-      ${d(this, u, Zd).call(this, e, t)}
+      ${d(this, u, ep).call(this, e, t)}
     `;
 };
-Xd = function(e, t) {
+Zd = function(e, t) {
   const i = Math.round(e.angle ?? 180) % 360, a = (o) => t({ ...e, angle: (Math.round(o) % 360 + 360) % 360 });
   return d(this, u, We).call(this, e.kind === "angular" ? "Start angle" : "Angle", r`
       <div class="angle">
@@ -6924,7 +6941,7 @@ Xd = function(e, t) {
           @change=${(o) => a(o.detail.value ?? 180)}>
         </di-number-field>
         <uui-button-group>
-          ${Mv.map(([o, s, n]) => r`
+          ${Uv.map(([o, s, n]) => r`
             <uui-button
               compact
               look=${i === s ? "primary" : "secondary"}
@@ -6936,7 +6953,7 @@ Xd = function(e, t) {
       </div>
     `);
 };
-Jd = function(e, t) {
+Qd = function(e, t) {
   const i = e.shape ?? "ellipse", a = e.extent ?? "farthestCorner";
   return r`
       ${d(this, u, We).call(this, "Shape", r`
@@ -6951,13 +6968,13 @@ Jd = function(e, t) {
         <uui-select
           label="Radial size"
           .value=${a}
-          .options=${X(["farthestCorner", "farthestSide", "closestCorner", "closestSide"], a, Rv)}
+          .options=${X(["farthestCorner", "farthestSide", "closestCorner", "closestSide"], a, Nv)}
           @change=${(o) => t({ ...e, extent: o.target.value })}>
         </uui-select>
       `, "Where the last colour lands.")}
     `;
 };
-Zd = function(e, t) {
+ep = function(e, t) {
   const i = It(e);
   return d(this, u, We).call(this, "Colour stops", r`
       <div class="stops">
@@ -6983,17 +7000,17 @@ Zd = function(e, t) {
                 color="danger"
                 label="Remove stop ${o + 1}"
                 ?disabled=${i.length <= 2}
-                @click=${() => t(Ng(e, o))}>
+                @click=${() => t(Vg(e, o))}>
                 <uui-icon name="icon-trash"></uui-icon>
               </uui-button>
             </div>
           </div>
         `)}
         <div class="stop-actions">
-          <uui-button look="secondary" label="Add stop" @click=${() => t(Wg(e))}>
+          <uui-button look="secondary" label="Add stop" @click=${() => t(Kg(e))}>
             <uui-icon name="icon-add"></uui-icon> Add stop
           </uui-button>
-          <uui-button look="secondary" label="Reverse the gradient" @click=${() => t(zg(e))}>
+          <uui-button look="secondary" label="Reverse the gradient" @click=${() => t(jg(e))}>
             <uui-icon name="icon-sync"></uui-icon> Reverse
           </uui-button>
         </div>
@@ -7010,26 +7027,26 @@ kn = function(e, t, i) {
       @change=${(a) => i((a.detail.value ?? 50) / 100)}>
     </di-number-field>`;
 };
-Qd = function(e) {
+tp = function(e) {
   return r`
       <div class="head">
         <uui-input
           label="Layer name"
           .value=${e.name}
-          @change=${(t) => d(this, u, w).call(this, { name: t.target.value })}>
+          @change=${(t) => d(this, u, _).call(this, { name: t.target.value })}>
         </uui-input>
         <uui-tag look="secondary">${e.type}</uui-tag>
       </div>
 
-      ${e.type === "text" ? d(this, u, ep).call(this, e) : h}
-      ${e.type === "text" ? d(this, u, tp).call(this, e) : h}
-      ${e.type === "image" ? d(this, u, ip).call(this, e) : h}
-      ${e.type === "badges" ? d(this, u, ap).call(this, e) : h}
-      ${e.type === "rect" ? d(this, u, sp).call(this, e) : h}
-      ${d(this, u, np).call(this, e)} ${d(this, u, cp).call(this, e)}
+      ${e.type === "text" ? d(this, u, ip).call(this, e) : h}
+      ${e.type === "text" ? d(this, u, ap).call(this, e) : h}
+      ${e.type === "image" ? d(this, u, op).call(this, e) : h}
+      ${e.type === "badges" ? d(this, u, sp).call(this, e) : h}
+      ${e.type === "rect" ? d(this, u, rp).call(this, e) : h}
+      ${d(this, u, lp).call(this, e)} ${d(this, u, pp).call(this, e)}
     `;
 };
-ep = function(e) {
+ip = function(e) {
   const t = e.binding;
   return r`
       <uui-box headline="Content">
@@ -7050,7 +7067,7 @@ ep = function(e) {
       expression: "Expression"
     }
   )}
-            @change=${(i) => d(this, u, w).call(this, {
+            @change=${(i) => d(this, u, _).call(this, {
     binding: { ...t, kind: i.target.value }
   })}>
           </uui-select>
@@ -7058,7 +7075,7 @@ ep = function(e) {
 
         </umb-property-layout>
 
-        ${t.kind === "property" || t.kind === "date" || t.kind === "readingTime" ? d(this, u, We).call(this, "Property", d(this, u, Vi).call(this, t.propertyAlias ?? "", (i) => d(this, u, w).call(this, { binding: { ...t, propertyAlias: i } }))) : h}
+        ${t.kind === "property" || t.kind === "date" || t.kind === "readingTime" ? d(this, u, We).call(this, "Property", d(this, u, Yi).call(this, t.propertyAlias ?? "", (i) => d(this, u, _).call(this, { binding: { ...t, propertyAlias: i } }))) : h}
 
         ${t.kind === "date" ? r`<umb-property-layout orientation="vertical" label="Date format">
 
@@ -7066,7 +7083,7 @@ ep = function(e) {
               <uui-input
                 .value=${t.format ?? ""}
                 placeholder="d MMMM yyyy"
-                @change=${(i) => d(this, u, w).call(this, {
+                @change=${(i) => d(this, u, _).call(this, {
     binding: { ...t, format: i.target.value }
   })}>
               </uui-input>
@@ -7080,7 +7097,7 @@ ep = function(e) {
               <uui-textarea
                 rows="2"
                 .value=${t.text ?? ""}
-                @change=${(i) => d(this, u, w).call(this, {
+                @change=${(i) => d(this, u, _).call(this, {
     binding: { ...t, text: i.target.value }
   })}>
               </uui-textarea>
@@ -7098,7 +7115,7 @@ ep = function(e) {
             <div slot="editor" class="editor">
             <uui-input
               .value=${e.prefix ?? ""}
-              @change=${(i) => d(this, u, w).call(this, { prefix: i.target.value })}>
+              @change=${(i) => d(this, u, _).call(this, { prefix: i.target.value })}>
             </uui-input>
           </div>
 
@@ -7108,7 +7125,7 @@ ep = function(e) {
             <div slot="editor" class="editor">
             <uui-input
               .value=${e.suffix ?? ""}
-              @change=${(i) => d(this, u, w).call(this, { suffix: i.target.value })}>
+              @change=${(i) => d(this, u, _).call(this, { suffix: i.target.value })}>
             </uui-input>
           </div>
 
@@ -7117,8 +7134,8 @@ ep = function(e) {
       </uui-box>
     `;
 };
-tp = function(e) {
-  const t = e.style, i = (a) => d(this, u, w).call(this, { style: { ...t, ...a } });
+ap = function(e) {
+  const t = e.style, i = (a) => d(this, u, _).call(this, { style: { ...t, ...a } });
   return r`
       <uui-box headline="Typography">
         <umb-property-layout orientation="vertical" label="Font">
@@ -7126,14 +7143,14 @@ tp = function(e) {
           <div slot="editor" class="editor">
           <uui-select
             .value=${t.fontKey}
-            .options=${d(this, u, Rr).call(this, t.fontKey)}
+            .options=${d(this, u, Lr).call(this, t.fontKey)}
             @change=${(a) => i({ fontKey: a.target.value })}>
           </uui-select>
         </div>
 
         </umb-property-layout>
 
-        ${d(this, u, dp).call(this, t.fontKey, t.styleName ?? "", (a, o, s) => i({ styleName: a || null, fontSize: o ?? t.fontSize, fontStyle: s ?? t.fontStyle }))}
+        ${d(this, u, mp).call(this, t.fontKey, t.styleName ?? "", (a, o, s) => i({ styleName: a || null, fontSize: o ?? t.fontSize, fontStyle: s ?? t.fontStyle }))}
 
         <div class="stack">
           <di-number-field
@@ -7174,7 +7191,7 @@ tp = function(e) {
           <uui-select
             .value=${t.textAlign}
             .options=${X(["left", "centre", "right"], t.textAlign)}
-            @change=${(a) => i({ textAlign: a.target.value })}>
+            @change=${(a) => d(this, u, dp).call(this, e, a.target.value)}>
           </uui-select>
         </div>
 
@@ -7240,7 +7257,7 @@ tp = function(e) {
       </uui-box>
     `;
 };
-ip = function(e) {
+op = function(e) {
   var i;
   const t = e.source;
   return r`
@@ -7250,8 +7267,8 @@ ip = function(e) {
           <div slot="editor" class="editor">
           <uui-select
             .value=${t.kind}
-            .options=${pp(t.kind)}
-            @change=${(a) => d(this, u, w).call(this, {
+            .options=${yp(t.kind)}
+            @change=${(a) => d(this, u, _).call(this, {
     source: { ...t, kind: a.target.value }
   })}>
           </uui-select>
@@ -7259,10 +7276,10 @@ ip = function(e) {
 
         </umb-property-layout>
 
-        ${t.kind === "property" ? d(this, u, We).call(this, "Property", d(this, u, Vi).call(
+        ${t.kind === "property" ? d(this, u, We).call(this, "Property", d(this, u, Yi).call(
     this,
     t.propertyAlias ?? "",
-    (a) => d(this, u, w).call(this, { source: { ...t, propertyAlias: a } }),
+    (a) => d(this, u, _).call(this, { source: { ...t, propertyAlias: a } }),
     // The root widens from media to media + content, and the media filter moves to the
     // tail: that is exactly the author.mainImage case, and it never offers a text
     // property as an image source.
@@ -7275,7 +7292,7 @@ ip = function(e) {
               <uui-input
                 .value=${t.path ?? ""}
                 placeholder="/assets/logo.png"
-                @change=${(a) => d(this, u, w).call(this, {
+                @change=${(a) => d(this, u, _).call(this, {
     source: { ...t, path: a.target.value }
   })}>
               </uui-input>
@@ -7283,7 +7300,7 @@ ip = function(e) {
 
             </umb-property-layout>` : h}
 
-        ${t.kind === "media" ? d(this, u, We).call(this, "Media item", d(this, u, Pr).call(this, t.mediaKey, (a) => d(this, u, w).call(this, { source: { ...t, kind: "media", mediaKey: a } }))) : h}
+        ${t.kind === "media" ? d(this, u, We).call(this, "Media item", d(this, u, Mr).call(this, t.mediaKey, (a) => d(this, u, _).call(this, { source: { ...t, kind: "media", mediaKey: a } }))) : h}
 
         <umb-property-layout orientation="vertical" label="Fit">
 
@@ -7291,7 +7308,7 @@ ip = function(e) {
           <uui-select
             .value=${e.fit}
             .options=${X(["cover", "contain", "stretch"], e.fit)}
-            @change=${(a) => d(this, u, w).call(this, { fit: a.target.value })}>
+            @change=${(a) => d(this, u, _).call(this, { fit: a.target.value })}>
           </uui-select>
         </div>
 
@@ -7302,7 +7319,7 @@ ip = function(e) {
           .max=${b.cornerRadius.max}
           label="Corner radius"
           .value=${e.cornerRadius}
-          @change=${(a) => d(this, u, w).call(this, { cornerRadius: a.detail.value ?? 0 })}>
+          @change=${(a) => d(this, u, _).call(this, { cornerRadius: a.detail.value ?? 0 })}>
         </di-number-field>
 
         <umb-property-layout orientation="vertical" label="Border">
@@ -7317,7 +7334,7 @@ ip = function(e) {
               @change=${(a) => {
     var s;
     const o = a.detail.value ?? 0;
-    d(this, u, w).call(this, {
+    d(this, u, _).call(this, {
       border: o > 0 ? { width: o, colour: ((s = e.border) == null ? void 0 : s.colour) ?? "#FFFFFF" } : null
     });
   }}>
@@ -7325,7 +7342,7 @@ ip = function(e) {
             ${e.border ? r`<di-colour-input
                   label="Border colour"
                   .value=${e.border.colour}
-                  @change=${(a) => d(this, u, w).call(this, { border: { ...e.border, colour: a.detail.value } })}>
+                  @change=${(a) => d(this, u, _).call(this, { border: { ...e.border, colour: a.detail.value } })}>
                 </di-colour-input>` : h}
           </div>
         </div>
@@ -7334,14 +7351,14 @@ ip = function(e) {
       </uui-box>
     `;
 };
-ap = function(e) {
-  const t = (o) => d(this, u, w).call(this, { badge: { ...e.badge, ...o } }), i = (o) => d(this, u, w).call(this, { label: { ...e.label, ...o } }), a = (o) => d(this, u, w).call(this, { icon: { ...e.icon, ...o } });
+sp = function(e) {
+  const t = (o) => d(this, u, _).call(this, { badge: { ...e.badge, ...o } }), i = (o) => d(this, u, _).call(this, { label: { ...e.label, ...o } }), a = (o) => d(this, u, _).call(this, { icon: { ...e.icon, ...o } });
   return r`
       <uui-box headline="Badges">
         <umb-property-layout orientation="vertical" label="Items from">
 
           <div slot="editor" class="editor">
-          ${d(this, u, Vi).call(this, e.itemsPropertyAlias, (o) => d(this, u, w).call(this, { itemsPropertyAlias: o }))}
+          ${d(this, u, Yi).call(this, e.itemsPropertyAlias, (o) => d(this, u, _).call(this, { itemsPropertyAlias: o }))}
         </div>
 
         </umb-property-layout>
@@ -7353,14 +7370,14 @@ ap = function(e) {
             label="Max items"
             suffix=""
             .value=${e.maxItems}
-            @change=${(o) => d(this, u, w).call(this, { maxItems: o.detail.value ?? 2 })}>
+            @change=${(o) => d(this, u, _).call(this, { maxItems: o.detail.value ?? 2 })}>
           </di-number-field>
           <di-number-field
             .min=${b.gap.min}
             .max=${b.gap.max}
             label="Gap"
             .value=${e.gap}
-            @change=${(o) => d(this, u, w).call(this, { gap: o.detail.value ?? 40 })}>
+            @change=${(o) => d(this, u, _).call(this, { gap: o.detail.value ?? 40 })}>
           </di-number-field>
         </div>
 
@@ -7370,7 +7387,7 @@ ap = function(e) {
           <uui-select
             .value=${e.direction}
             .options=${X(["horizontal", "vertical"], e.direction)}
-            @change=${(o) => d(this, u, w).call(this, { direction: o.target.value })}>
+            @change=${(o) => d(this, u, _).call(this, { direction: o.target.value })}>
           </uui-select>
         </div>
 
@@ -7382,7 +7399,7 @@ ap = function(e) {
                 <div slot="editor" class="editor">
                 <uui-toggle
                   ?checked=${e.wrap}
-                  @change=${(o) => d(this, u, w).call(this, { wrap: o.target.checked })}>
+                  @change=${(o) => d(this, u, _).call(this, { wrap: o.target.checked })}>
                 </uui-toggle>
               </div>
 
@@ -7394,7 +7411,7 @@ ap = function(e) {
                       .max=${b.rowGap.max}
                       label="Row gap"
                       .value=${e.rowGap}
-                      @change=${(o) => d(this, u, w).call(this, { rowGap: o.detail.value ?? 20 })}>
+                      @change=${(o) => d(this, u, _).call(this, { rowGap: o.detail.value ?? 20 })}>
                     </di-number-field>
                     <small class="hint">Rows are wrapped against the Width in the Layout box below.</small>
                   ` : h}
@@ -7487,7 +7504,7 @@ ap = function(e) {
                 <div slot="editor" class="editor">
                 <uui-select
                   .value=${e.label.fontKey}
-                  .options=${d(this, u, Rr).call(this, e.label.fontKey)}
+                  .options=${d(this, u, Lr).call(this, e.label.fontKey)}
                   @change=${(o) => i({ fontKey: o.target.value })}>
                 </uui-select>
               </div>
@@ -7538,14 +7555,14 @@ ap = function(e) {
       </uui-box>
     `;
 };
-op = function(e, t) {
+np = function(e, t) {
   if (t === "circle") {
     const a = e.size.width ?? e.size.height ?? 200;
-    d(this, u, w).call(this, { shape: "ellipse", lockAspect: !0, size: { ...e.size, width: a, height: a } });
+    d(this, u, _).call(this, { shape: "ellipse", lockAspect: !0, size: { ...e.size, width: a, height: a } });
     return;
   }
   const i = En(e) === "circle";
-  d(this, u, w).call(this, {
+  d(this, u, _).call(this, {
     shape: t,
     ...i ? { lockAspect: !1 } : {}
   });
@@ -7553,13 +7570,13 @@ op = function(e, t) {
 Dn = function(e, t, i) {
   const a = e.type === "rect" && e.lockAspect === !0, { width: o, height: s } = e.size;
   if (!a || i === null || !o || !s) {
-    d(this, u, w).call(this, { size: { ...e.size, [t]: i } });
+    d(this, u, _).call(this, { size: { ...e.size, [t]: i } });
     return;
   }
   const n = t === "width" ? { width: i, height: Math.round(i * s / o) } : { width: Math.round(i * o / s), height: i };
-  d(this, u, w).call(this, { size: n });
+  d(this, u, _).call(this, { size: n });
 };
-sp = function(e) {
+rp = function(e) {
   var a;
   const t = e.shape ?? "rectangle", i = e.fill !== null && e.fill !== void 0;
   return r`
@@ -7570,7 +7587,7 @@ sp = function(e) {
           <uui-select
             .value=${En(e)}
             .options=${X(["rectangle", "circle", "ellipse", "polygon", "star"], En(e))}
-            @change=${(o) => d(this, u, op).call(this, e, o.target.value)}>
+            @change=${(o) => d(this, u, np).call(this, e, o.target.value)}>
           </uui-select>
         </div>
 
@@ -7582,7 +7599,7 @@ sp = function(e) {
           <uui-toggle
             label="Lock aspect ratio"
             ?checked=${e.lockAspect === !0}
-            @change=${(o) => d(this, u, w).call(this, { lockAspect: o.target.checked })}>
+            @change=${(o) => d(this, u, _).call(this, { lockAspect: o.target.checked })}>
           </uui-toggle>
         </div>
 
@@ -7596,7 +7613,7 @@ sp = function(e) {
                   .min=${b.sides.min}
                   .max=${b.sides.max}
                   .value=${e.sides ?? 5}
-                  @change=${(o) => d(this, u, w).call(this, { sides: Math.round(o.detail.value ?? 5) })}>
+                  @change=${(o) => d(this, u, _).call(this, { sides: Math.round(o.detail.value ?? 5) })}>
                 </di-number-field>
                 ${t === "star" ? r`<di-number-field
                       label="Inner ratio"
@@ -7605,7 +7622,7 @@ sp = function(e) {
                       .min=${b.innerRatio.min}
                       .max=${b.innerRatio.max}
                       .value=${e.innerRatio ?? 0.5}
-                      @change=${(o) => d(this, u, w).call(this, { innerRatio: o.detail.value ?? 0.5 })}>
+                      @change=${(o) => d(this, u, _).call(this, { innerRatio: o.detail.value ?? 0.5 })}>
                     </di-number-field>` : h}
               </div>
             ` : h}
@@ -7615,7 +7632,7 @@ sp = function(e) {
           <div slot="editor" class="editor">
           <uui-toggle
             ?checked=${i}
-            @change=${(o) => d(this, u, w).call(this, { fill: o.target.checked ? "#000000" : null })}>
+            @change=${(o) => d(this, u, _).call(this, { fill: o.target.checked ? "#000000" : null })}>
           </uui-toggle>
         </div>
 
@@ -7627,7 +7644,7 @@ sp = function(e) {
               <di-colour-input
                 label="Fill colour"
                 .value=${e.fill ?? "#000000"}
-                @change=${(o) => d(this, u, w).call(this, { fill: o.detail.value })}>
+                @change=${(o) => d(this, u, _).call(this, { fill: o.detail.value })}>
               </di-colour-input>
             </div>
 
@@ -7638,22 +7655,22 @@ sp = function(e) {
           <div slot="editor" class="editor">
           <uui-toggle
             ?checked=${!!e.gradient}
-            @change=${(o) => d(this, u, w).call(this, {
-    gradient: o.target.checked ? eu() : null
+            @change=${(o) => d(this, u, _).call(this, {
+    gradient: o.target.checked ? iu() : null
   })}>
           </uui-toggle>
         </div>
 
         </umb-property-layout>
 
-        ${e.gradient ? d(this, u, Fr).call(this, e.gradient, (o) => d(this, u, w).call(this, { gradient: o })) : h}
+        ${e.gradient ? d(this, u, Pr).call(this, e.gradient, (o) => d(this, u, _).call(this, { gradient: o })) : h}
 
         ${t === "rectangle" ? r`<di-number-field
             .min=${b.cornerRadius.min}
             .max=${b.cornerRadius.max}
               label="Corner radius"
               .value=${e.cornerRadius}
-              @change=${(o) => d(this, u, w).call(this, { cornerRadius: o.detail.value ?? 0 })}>
+              @change=${(o) => d(this, u, _).call(this, { cornerRadius: o.detail.value ?? 0 })}>
             </di-number-field>` : h}
 
         <umb-property-layout orientation="vertical" label="Border">
@@ -7668,7 +7685,7 @@ sp = function(e) {
               @change=${(o) => {
     var n;
     const s = o.detail.value ?? 0;
-    d(this, u, w).call(this, {
+    d(this, u, _).call(this, {
       border: s > 0 ? { width: s, colour: ((n = e.border) == null ? void 0 : n.colour) ?? "#FFFFFF" } : null
     });
   }}>
@@ -7676,7 +7693,7 @@ sp = function(e) {
             ${e.border ? r`<di-colour-input
                   label="Border colour"
                   .value=${e.border.colour}
-                  @change=${(o) => d(this, u, w).call(this, { border: { ...e.border, colour: o.detail.value } })}>
+                  @change=${(o) => d(this, u, _).call(this, { border: { ...e.border, colour: o.detail.value } })}>
                 </di-colour-input>` : h}
           </div>
           <small class="hint">Drawn inside the box. Turn Fill off for an outline only.</small>
@@ -7686,8 +7703,8 @@ sp = function(e) {
       </uui-box>
     `;
 };
-np = function(e) {
-  const t = ze(e.position, "x"), i = ze(e.position, "y"), a = e.rotation ?? 0;
+lp = function(e) {
+  const t = Te(e.position, "x"), i = Te(e.position, "y"), a = e.rotation ?? 0;
   return r`
       <uui-box headline="Layout">
         ${d(this, u, Sn).call(this, e, "x")} ${d(this, u, Sn).call(this, e, "y")}
@@ -7697,7 +7714,7 @@ np = function(e) {
           <div slot="editor" class="editor">
           <di-anchor-picker
             .value=${e.position.anchor}
-            @change=${(o) => d(this, u, lp).call(this, e, o.detail.value)}>
+            @change=${(o) => d(this, u, up).call(this, e, o.detail.value)}>
           </di-anchor-picker>
           <small class="hint">
             Where X and Y sit on the layer's box.
@@ -7717,7 +7734,7 @@ np = function(e) {
             step="1"
             placeholder="0"
             .value=${a}
-            @change=${(o) => d(this, u, w).call(this, { rotation: iu(o.detail.value ?? 0) })}>
+            @change=${(o) => d(this, u, _).call(this, { rotation: ou(o.detail.value ?? 0) })}>
           </di-number-field>
           <small class="hint">Clockwise, around the anchor point. Drag the handle above the selection on the canvas; hold Shift for 15° steps.</small>
         </div>
@@ -7744,7 +7761,7 @@ np = function(e) {
     `;
 };
 Sn = function(e, t) {
-  const i = ze(e.position, t), a = Oo(e.position, t), o = this.template.layers.filter((n) => n.key !== e.key), s = t === "x" ? ["rightOf", "leftOf"] : ["below", "above"];
+  const i = Te(e.position, t), a = Fo(e.position, t), o = this.template.layers.filter((n) => n.key !== e.key), s = t === "x" ? ["rightOf", "leftOf"] : ["below", "above"];
   return r`
       <div class="axis">
         <umb-property-layout orientation="vertical" label="${t === "x" ? "Horizontal position" : "Vertical position"}">
@@ -7756,7 +7773,7 @@ Sn = function(e, t) {
     { name: "Absolute", value: "absolute", selected: !i },
     { name: "Relative to a layer", value: "relative", selected: i }
   ]}
-            @change=${(n) => d(this, u, rp).call(this, e, t, n.target.value)}>
+            @change=${(n) => d(this, u, cp).call(this, e, t, n.target.value)}>
           </uui-select>
           ${!i && o.length === 0 ? r`<small class="hint">Add another layer to position this one against it.</small>` : h}
         </div>
@@ -7775,7 +7792,7 @@ Sn = function(e, t) {
     value: n.key,
     selected: n.key === a.layerKey
   }))}
-                    @change=${(n) => d(this, u, $o).call(this, e, t, { layerKey: n.target.value })}>
+                    @change=${(n) => d(this, u, xo).call(this, e, t, { layerKey: n.target.value })}>
                   </uui-select>
                   <uui-select
                     .value=${a.edge}
@@ -7785,7 +7802,7 @@ Sn = function(e, t) {
     rightOf: "Right of it",
     leftOf: "Left of it"
   })}
-                    @change=${(n) => d(this, u, $o).call(this, e, t, { edge: n.target.value })}>
+                    @change=${(n) => d(this, u, xo).call(this, e, t, { edge: n.target.value })}>
                   </uui-select>
                 </div>
               </div>
@@ -7797,7 +7814,7 @@ Sn = function(e, t) {
                 .max=${b.referenceGap.max}
                 label="Gap"
                 .value=${a.gap}
-                @change=${(n) => d(this, u, $o).call(this, e, t, { gap: n.detail.value ?? 0 })}>
+                @change=${(n) => d(this, u, xo).call(this, e, t, { gap: n.detail.value ?? 0 })}>
               </di-number-field>
             ` : r`
               <di-number-field
@@ -7805,7 +7822,7 @@ Sn = function(e, t) {
                 .max=${t === "x" ? b.x.max : b.y.max}
                 label=${t === "x" ? "X" : "Y"}
                 .value=${t === "x" ? e.position.x : e.position.y}
-                @change=${(n) => d(this, u, w).call(this, {
+                @change=${(n) => d(this, u, _).call(this, {
     position: { ...e.position, [t]: n.detail.value ?? 0 }
   })}>
               </di-number-field>
@@ -7813,38 +7830,56 @@ Sn = function(e, t) {
       </div>
     `;
 };
-rp = function(e, t, i) {
+cp = function(e, t, i) {
   if (i === "absolute") {
     this.dispatchEvent(
       new CustomEvent("di-layer-detach", { bubbles: !0, composed: !0, detail: { key: e.key, axis: t } })
     );
     return;
   }
-  if (ze(e.position, t)) return;
+  if (Te(e.position, t)) return;
   const a = this.template.layers.findIndex((s) => s.key === e.key), o = this.template.layers[a - 1] ?? this.template.layers.find((s) => s.key !== e.key);
-  o && d(this, u, w).call(this, {
+  o && d(this, u, _).call(this, {
     position: {
       ...e.position,
       [t === "x" ? "relativeX" : "relativeY"]: {
         layerKey: o.key,
         edge: t === "x" ? "rightOf" : "below",
-        gap: Lm
+        gap: Bm
       }
     }
   });
 };
-$o = function(e, t, i) {
-  const a = Oo(e.position, t);
-  a && d(this, u, w).call(this, {
+xo = function(e, t, i) {
+  const a = Fo(e.position, t);
+  a && d(this, u, _).call(this, {
     position: { ...e.position, [t === "x" ? "relativeX" : "relativeY"]: { ...a, ...i } }
   });
 };
-lp = function(e, t) {
+up = function(e, t) {
+  const i = d(this, u, Rr).call(this, e, t);
+  if (e.type === "text" && !Te(e.position, "x")) {
+    d(this, u, _).call(this, { position: i, style: { ...e.style, textAlign: Mm(t) } });
+    return;
+  }
+  d(this, u, _).call(this, { position: i });
+};
+dp = function(e, t) {
+  if (e.type !== "text") return;
+  const i = { ...e.style, textAlign: t };
+  if (Te(e.position, "x")) {
+    d(this, u, _).call(this, { style: i });
+    return;
+  }
+  const a = d(this, u, Rr).call(this, e, Lm(e.position.anchor, t));
+  d(this, u, _).call(this, { position: a, style: i });
+};
+Rr = function(e, t) {
   var s;
   const i = ((s = this.measured) == null ? void 0 : s.key) === e.key ? this.measured : void 0, a = e.size.width ?? (i == null ? void 0 : i.width), o = e.size.height ?? (i == null ? void 0 : i.height);
-  d(this, u, w).call(this, { position: Pm(e.position, a, o, t) });
+  return Wm(e.position, a, o, t);
 };
-cp = function(e) {
+pp = function(e) {
   return r`
       <uui-box headline="Behaviour">
         <umb-property-layout orientation="vertical" label="Visible">
@@ -7852,7 +7887,7 @@ cp = function(e) {
           <div slot="editor" class="editor">
           <uui-toggle
             ?checked=${e.isVisible}
-            @change=${(t) => d(this, u, w).call(this, { isVisible: t.target.checked })}>
+            @change=${(t) => d(this, u, _).call(this, { isVisible: t.target.checked })}>
           </uui-toggle>
         </div>
 
@@ -7863,7 +7898,7 @@ cp = function(e) {
           <div slot="editor" class="editor">
           <uui-toggle
             ?checked=${e.isLocked}
-            @change=${(t) => d(this, u, w).call(this, { isLocked: t.target.checked })}>
+            @change=${(t) => d(this, u, _).call(this, { isLocked: t.target.checked })}>
           </uui-toggle>
         </div>
 
@@ -7876,7 +7911,7 @@ cp = function(e) {
           .min=${b.opacity.min}
           .max=${b.opacity.max}
           .value=${e.opacity}
-          @change=${(t) => d(this, u, w).call(this, { opacity: t.detail.value ?? 1 })}>
+          @change=${(t) => d(this, u, _).call(this, { opacity: t.detail.value ?? 1 })}>
         </di-number-field>
 
         <umb-property-layout orientation="vertical" label="Show this layer">
@@ -7889,7 +7924,7 @@ cp = function(e) {
     whenNotEmpty: "When it has a value",
     whenPropertyTruthy: "When another property is set"
   })}
-            @change=${(t) => d(this, u, w).call(this, {
+            @change=${(t) => d(this, u, _).call(this, {
     visibility: { ...e.visibility, rule: t.target.value }
   })}>
           </uui-select>
@@ -7900,14 +7935,14 @@ cp = function(e) {
         ${e.visibility.rule === "whenPropertyTruthy" ? r`<umb-property-layout orientation="vertical" label="Controlled by">
 
               <div slot="editor" class="editor">
-              ${d(this, u, Vi).call(this, e.visibility.propertyAlias ?? "", (t) => d(this, u, w).call(this, { visibility: { ...e.visibility, propertyAlias: t } }))}
+              ${d(this, u, Yi).call(this, e.visibility.propertyAlias ?? "", (t) => d(this, u, _).call(this, { visibility: { ...e.visibility, propertyAlias: t } }))}
             </div>
 
             </umb-property-layout>` : h}
       </uui-box>
     `;
 };
-Pr = function(e, t) {
+Mr = function(e, t) {
   return r`
       <umb-input-media
         max="1"
@@ -7918,22 +7953,22 @@ Pr = function(e, t) {
 };
 We = function(e, t, i) {
   return r`
-      <umb-property-layout orientation="vertical" label=${e} description=${fa(i)}>
+      <umb-property-layout orientation="vertical" label=${e} description=${va(i)}>
         <div slot="editor" class="editor">${t}</div>
       </umb-property-layout>
     `;
 };
-Vi = function(e, t, i = {}) {
-  const a = jm(e), o = [];
+Yi = function(e, t, i = {}) {
+  const a = Gm(e), o = [];
   for (let s = 0; s <= Us; s++) {
-    const n = tl(a, s), l = s === 0 ? this.properties : this.linkedProperties[n] ?? [], p = a[s] ?? "";
+    const n = al(a, s), l = s === 0 ? this.properties : this.linkedProperties[n] ?? [], p = a[s] ?? "";
     if (s > 0) {
-      const E = (s === 1 ? this.properties : this.linkedProperties[tl(a, s - 1)] ?? []).some(
+      const E = (s === 1 ? this.properties : this.linkedProperties[al(a, s - 1)] ?? []).some(
         (z) => z.alias === a[s - 1] && z.classification === "content"
       );
       if (!a[s - 1] || !E && !p) break;
     }
-    const y = d(this, u, up).call(this, Fv(l, s === 0 ? i.root : i.tail), p, (S) => t([...a.slice(0, s), S].filter(Boolean).join(".")));
+    const y = d(this, u, hp).call(this, zv(l, s === 0 ? i.root : i.tail), p, (S) => t([...a.slice(0, s), S].filter(Boolean).join(".")));
     o.push(s === 0 ? y : r`<div class="hop">
             <span class="hop-caption">${this.linkedCaptions[n] ?? "Property on the linked item"}</span>
             ${y}
@@ -7941,19 +7976,19 @@ Vi = function(e, t, i = {}) {
   }
   return o.length === 1 ? o[0] : r`<div class="path">${o}</div>`;
 };
-up = function(e, t, i) {
+hp = function(e, t, i) {
   return r`
       <uui-select
         class="property-select"
         label="Property"
         title=${t || "No property"}
         .value=${t}
-        .options=${Gm(e, t)}
+        .options=${Qm(e, t)}
         @change=${(a) => i(a.target.value)}>
       </uui-select>
     `;
 };
-Rr = function(e) {
+Lr = function(e) {
   return [
     { name: "- none -", value: "" },
     ...this.fonts.map((t) => ({
@@ -7963,7 +7998,7 @@ Rr = function(e) {
     }))
   ];
 };
-dp = function(e, t, i) {
+mp = function(e, t, i) {
   const a = this.fonts.find((o) => o.key === e);
   return !a || a.styles.length === 0 ? h : r`
       <umb-property-layout orientation="vertical" label="Named style">
@@ -8160,7 +8195,7 @@ Ft([
   f({ type: Object })
 ], Ne.prototype, "measured", 2);
 Ne = Ft([
-  A("di-layer-inspector")
+  F("di-layer-inspector")
 ], Ne);
 function X(e, t, i = {}) {
   return e.map((a) => ({
@@ -8169,24 +8204,24 @@ function X(e, t, i = {}) {
     selected: a === t
   }));
 }
-const Pv = {
+const Wv = {
   linear: "Linear",
   radial: "Radial",
   angular: "Angular (conic)",
   diamond: "Diamond",
   reflected: "Reflected"
-}, Rv = {
+}, Nv = {
   farthestCorner: "Farthest corner",
   farthestSide: "Farthest side",
   closestCorner: "Closest corner",
   closestSide: "Closest side"
-}, Mv = [
+}, Uv = [
   ["↑", 0, "Upwards (0°)"],
   ["→", 90, "To the right (90°)"],
   ["↓", 180, "Downwards (180°)"],
   ["←", 270, "To the left (270°)"]
 ];
-function pp(e) {
+function yp(e) {
   return X(["none", "media", "path", "property"], e, {
     none: "Nothing",
     media: "A media item",
@@ -8198,14 +8233,14 @@ function En(e) {
   const t = e.shape ?? "rectangle";
   return t === "ellipse" && e.lockAspect === !0 ? "circle" : t;
 }
-var Lv = Object.defineProperty, zv = Object.getOwnPropertyDescriptor, hp = (e) => {
+var Bv = Object.defineProperty, jv = Object.getOwnPropertyDescriptor, fp = (e) => {
   throw TypeError(e);
-}, qi = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? zv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+}, Gi = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? jv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && Lv(t, i, o), o;
-}, Wv = (e, t, i) => t.has(e) || hp("Cannot " + i), Nv = (e, t, i) => t.has(e) ? hp("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), me = (e, t, i) => (Wv(e, t, "access private method"), i), ae, ht, mp, yp, fp, gp, vp, bp;
-const Uv = {
+  return a && o && Bv(t, i, o), o;
+}, Kv = (e, t, i) => t.has(e) || fp("Cannot " + i), Vv = (e, t, i) => t.has(e) ? fp("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), me = (e, t, i) => (Kv(e, t, "access private method"), i), oe, ht, gp, vp, bp, _p, wp, $p;
+const qv = {
   text: "icon-font",
   image: "icon-picture",
   badges: "icon-tags",
@@ -8213,12 +8248,12 @@ const Uv = {
 };
 let Ct = class extends R {
   constructor() {
-    super(...arguments), Nv(this, ae), this.layers = [], this.expanded = !1;
+    super(...arguments), Vv(this, oe), this.layers = [], this.expanded = !1;
   }
   render() {
     const e = [...this.layers].reverse();
     return r`
-      <div class="panel" @drop=${me(this, ae, fp)}>
+      <div class="panel" @drop=${me(this, oe, bp)}>
         <h5>
           <!-- The panel is docked at the bottom and grows upwards, so the chevron points where the
                header is about to move: up to open, down to close - the same as the preview strip. -->
@@ -8232,40 +8267,40 @@ let Ct = class extends R {
           </button>
         </h5>
 
-        ${this.expanded ? me(this, ae, gp).call(this, e) : h}
+        ${this.expanded ? me(this, oe, _p).call(this, e) : h}
       </div>
     `;
   }
 };
-ae = /* @__PURE__ */ new WeakSet();
+oe = /* @__PURE__ */ new WeakSet();
 ht = function(e, t) {
   this.dispatchEvent(new CustomEvent(e, { bubbles: !0, composed: !0, detail: t }));
 };
-mp = function(e, t) {
+gp = function(e, t) {
   this._dragKey = t, e.dataTransfer && (e.dataTransfer.effectAllowed = "move");
 };
-yp = function(e, t) {
+vp = function(e, t) {
   this._dragKey && (e.preventDefault(), this._dropIndex = t);
 };
-fp = function(e) {
+bp = function(e) {
   if (!this._dragKey || this._dropIndex === void 0) return;
   e.preventDefault();
   const t = this.layers.length - 1 - this._dropIndex;
-  me(this, ae, ht).call(this, "di-layer-move", { key: this._dragKey, toIndex: Math.max(0, t) }), this._dragKey = void 0, this._dropIndex = void 0;
+  me(this, oe, ht).call(this, "di-layer-move", { key: this._dragKey, toIndex: Math.max(0, t) }), this._dragKey = void 0, this._dropIndex = void 0;
 };
-gp = function(e) {
+_p = function(e) {
   return r`
-        ${e.length === 0 ? r`<p class="empty">No layers yet. Drag a property from the left onto the canvas.</p>` : se(
+        ${e.length === 0 ? r`<p class="empty">No layers yet. Drag a property from the left onto the canvas.</p>` : ne(
     e,
     (t) => t.key,
-    (t, i) => me(this, ae, bp).call(this, t, i)
+    (t, i) => me(this, oe, $p).call(this, t, i)
   )}
 
-        ${me(this, ae, vp).call(this)}
+        ${me(this, oe, wp).call(this)}
     `;
 };
-vp = function() {
-  const e = !this.selectedLayerKey, t = () => me(this, ae, ht).call(this, "di-layer-select", { key: void 0 });
+wp = function() {
+  const e = !this.selectedLayerKey, t = () => me(this, oe, ht).call(this, "di-layer-select", { key: void 0 });
   return r`
       <div
         class="row background ${e ? "selected" : ""}"
@@ -8282,7 +8317,7 @@ vp = function() {
       </div>
     `;
 };
-bp = function(e, t) {
+$p = function(e, t) {
   const i = e.key === this.selectedLayerKey;
   return r`
       <div
@@ -8291,10 +8326,10 @@ bp = function(e, t) {
         role="button"
         tabindex="0"
         aria-pressed=${i}
-        @dragstart=${(a) => me(this, ae, mp).call(this, a, e.key)}
-        @dragover=${(a) => me(this, ae, yp).call(this, a, t)}
-        @click=${() => me(this, ae, ht).call(this, "di-layer-select", { key: e.key })}>
-        <uui-icon name=${Uv[e.type]}></uui-icon>
+        @dragstart=${(a) => me(this, oe, gp).call(this, a, e.key)}
+        @dragover=${(a) => me(this, oe, vp).call(this, a, t)}
+        @click=${() => me(this, oe, ht).call(this, "di-layer-select", { key: e.key })}>
+        <uui-icon name=${qv[e.type]}></uui-icon>
         <span class="name" title=${e.name}>${e.name || e.type}</span>
 
         <uui-button
@@ -8303,7 +8338,7 @@ bp = function(e, t) {
           look=${e.isVisible ? "primary" : "secondary"}
           label="${e.isVisible ? "Hide" : "Show"} ${e.name}"
           @click=${(a) => {
-    a.stopPropagation(), me(this, ae, ht).call(this, "di-layer-visibility", { key: e.key, isVisible: !e.isVisible });
+    a.stopPropagation(), me(this, oe, ht).call(this, "di-layer-visibility", { key: e.key, isVisible: !e.isVisible });
   }}>
           <uui-icon name="icon-eye"></uui-icon>
         </uui-button>
@@ -8313,7 +8348,7 @@ bp = function(e, t) {
           look="secondary"
           label="${e.isLocked ? "Unlock" : "Lock"} ${e.name}"
           @click=${(a) => {
-    a.stopPropagation(), me(this, ae, ht).call(this, "di-layer-lock", { key: e.key, isLocked: !e.isLocked });
+    a.stopPropagation(), me(this, oe, ht).call(this, "di-layer-lock", { key: e.key, isLocked: !e.isLocked });
   }}>
           <uui-icon name=${e.isLocked ? "icon-lock" : "icon-unlocked"}></uui-icon>
         </uui-button>
@@ -8323,7 +8358,7 @@ bp = function(e, t) {
           look="secondary"
           label="Duplicate ${e.name}"
           @click=${(a) => {
-    a.stopPropagation(), me(this, ae, ht).call(this, "di-layer-duplicate", { key: e.key });
+    a.stopPropagation(), me(this, oe, ht).call(this, "di-layer-duplicate", { key: e.key });
   }}>
           <uui-icon name="icon-documents"></uui-icon>
         </uui-button>
@@ -8334,7 +8369,7 @@ bp = function(e, t) {
           color="danger"
           label="Delete ${e.name}"
           @click=${(a) => {
-    a.stopPropagation(), me(this, ae, ht).call(this, "di-layer-delete", { key: e.key });
+    a.stopPropagation(), me(this, oe, ht).call(this, "di-layer-delete", { key: e.key });
   }}>
           <uui-icon name="icon-trash"></uui-icon>
         </uui-button>
@@ -8436,34 +8471,34 @@ Ct.styles = M`
       color: var(--uui-color-text-alt);
     }
   `;
-qi([
+Gi([
   f({ type: Array })
 ], Ct.prototype, "layers", 2);
-qi([
+Gi([
   f({ type: String })
 ], Ct.prototype, "selectedLayerKey", 2);
-qi([
+Gi([
   f({ type: Boolean, reflect: !0 })
 ], Ct.prototype, "expanded", 2);
-qi([
+Gi([
   m()
 ], Ct.prototype, "_dragKey", 2);
-qi([
+Gi([
   m()
 ], Ct.prototype, "_dropIndex", 2);
-Ct = qi([
-  A("di-layers-panel")
+Ct = Gi([
+  F("di-layers-panel")
 ], Ct);
-var Bv = Object.defineProperty, jv = Object.getOwnPropertyDescriptor, _p = (e) => {
+var Yv = Object.defineProperty, Gv = Object.getOwnPropertyDescriptor, xp = (e) => {
   throw TypeError(e);
-}, Oe = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? jv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+}, Ae = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? Gv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && Bv(t, i, o), o;
-}, Mr = (e, t, i) => t.has(e) || _p("Cannot " + i), Kv = (e, t, i) => (Mr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), wc = (e, t, i) => t.has(e) ? _p("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Vv = (e, t, i, a) => (Mr(e, t, "write to private field"), t.set(e, i), i), ee = (e, t, i) => (Mr(e, t, "access private method"), i), G, Me, Jo, wp, $p, xp, oa;
+  return a && o && Yv(t, i, o), o;
+}, zr = (e, t, i) => t.has(e) || xp("Cannot " + i), Hv = (e, t, i) => (zr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), xc = (e, t, i) => t.has(e) ? xp("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Xv = (e, t, i, a) => (zr(e, t, "write to private field"), t.set(e, i), i), ee = (e, t, i) => (zr(e, t, "access private method"), i), G, Le, Qo, Tp, kp, Dp, na;
 let ve = class extends R {
   constructor() {
-    super(...arguments), wc(this, G), this.effectiveScale = 1, this.snapEnabled = !0, this.showRulers = !0, this.showSafeArea = !1, this.showMeasured = !1, this.canUndo = !1, this.canRedo = !1, this.previewing = !1, this.treeAvailable = !1, this.treeCollapsed = !1, wc(this, Jo, 100);
+    super(...arguments), xc(this, G), this.effectiveScale = 1, this.snapEnabled = !0, this.showRulers = !0, this.showSafeArea = !1, this.showMeasured = !1, this.canUndo = !1, this.canRedo = !1, this.previewing = !1, this.treeAvailable = !1, this.treeCollapsed = !1, xc(this, Qo, 100);
   }
   /**
    * The zoom buttons carry the registry's matched `icon-zoom-out` / `icon-zoom-in` magnifier pair.
@@ -8479,7 +8514,7 @@ let ve = class extends R {
   render() {
     return r`
       <div class="toolbar" @focusout=${() => this.requestUpdate()}>
-        ${ee(this, G, xp).call(this)}
+        ${ee(this, G, Dp).call(this)}
 
         <div class="zoom">
           <!-- One segmented control, [-|27 %|+], the way Figma, Photoshop and Affinity draw zoom:
@@ -8492,7 +8527,7 @@ let ve = class extends R {
               compact
               look="secondary"
               label="Zoom out"
-              @click=${() => ee(this, G, Me).call(this, "di-zoom-change", { zoom: this.effectiveScale / 1.25 })}>
+              @click=${() => ee(this, G, Le).call(this, "di-zoom-change", { zoom: this.effectiveScale / 1.25 })}>
               <uui-icon name="icon-zoom-out"></uui-icon>
             </uui-button>
             <di-number-field
@@ -8501,43 +8536,43 @@ let ve = class extends R {
               label="Zoom"
               suffix="%"
               step="5"
-              .min=${Yo.min * 100}
-              .max=${Yo.max * 100}
-              .value=${ee(this, G, wp).call(this)}
-              @change=${ee(this, G, $p)}>
+              .min=${Ho.min * 100}
+              .max=${Ho.max * 100}
+              .value=${ee(this, G, Tp).call(this)}
+              @change=${ee(this, G, kp)}>
             </di-number-field>
             <uui-button
               compact
               look="secondary"
               label="Zoom in"
-              @click=${() => ee(this, G, Me).call(this, "di-zoom-change", { zoom: this.effectiveScale * 1.25 })}>
+              @click=${() => ee(this, G, Le).call(this, "di-zoom-change", { zoom: this.effectiveScale * 1.25 })}>
               <uui-icon name="icon-zoom-in"></uui-icon>
             </uui-button>
           </div>
-          <uui-button compact look="secondary" label="Fit to the window" @click=${() => ee(this, G, Me).call(this, "di-zoom-fit")}>
+          <uui-button compact look="secondary" label="Fit to the window" @click=${() => ee(this, G, Le).call(this, "di-zoom-fit")}>
             Fit
           </uui-button>
         </div>
 
         <div class="toggles">
-          ${ee(this, G, oa).call(this, "Snap", this.snapEnabled, "di-toggle-snap")}
-          ${ee(this, G, oa).call(this, "Rulers", this.showRulers, "di-toggle-rulers")}
-          ${ee(this, G, oa).call(this, "Safe area", this.showSafeArea, "di-toggle-safe-area")}
-          ${ee(this, G, oa).call(this, "Layer bounds", this.showMeasured, "di-toggle-measured")}
+          ${ee(this, G, na).call(this, "Snap", this.snapEnabled, "di-toggle-snap")}
+          ${ee(this, G, na).call(this, "Rulers", this.showRulers, "di-toggle-rulers")}
+          ${ee(this, G, na).call(this, "Safe area", this.showSafeArea, "di-toggle-safe-area")}
+          ${ee(this, G, na).call(this, "Layer bounds", this.showMeasured, "di-toggle-measured")}
         </div>
 
         <div class="actions">
-          <uui-button compact look="secondary" label="Undo" ?disabled=${!this.canUndo} @click=${() => ee(this, G, Me).call(this, "di-undo")}>
+          <uui-button compact look="secondary" label="Undo" ?disabled=${!this.canUndo} @click=${() => ee(this, G, Le).call(this, "di-undo")}>
             <uui-icon name="icon-undo"></uui-icon>
           </uui-button>
-          <uui-button compact look="secondary" label="Redo" ?disabled=${!this.canRedo} @click=${() => ee(this, G, Me).call(this, "di-redo")}>
+          <uui-button compact look="secondary" label="Redo" ?disabled=${!this.canRedo} @click=${() => ee(this, G, Le).call(this, "di-redo")}>
             <uui-icon name="icon-redo"></uui-icon>
           </uui-button>
           <uui-button
             look="secondary"
             label="Render this template on the server"
             ?disabled=${this.previewing}
-            @click=${() => ee(this, G, Me).call(this, "di-request-preview")}>
+            @click=${() => ee(this, G, Le).call(this, "di-request-preview")}>
             <uui-icon name="icon-sync"></uui-icon> Server preview
           </uui-button>
         </div>
@@ -8546,38 +8581,38 @@ let ve = class extends R {
   }
 };
 G = /* @__PURE__ */ new WeakSet();
-Me = function(e, t) {
+Le = function(e, t) {
   this.dispatchEvent(new CustomEvent(e, { bubbles: !0, composed: !0, detail: t }));
 };
-Jo = /* @__PURE__ */ new WeakMap();
-wp = function() {
-  return this.matches(":focus-within") || Vv(this, Jo, Math.round(this.effectiveScale * 100)), Kv(this, Jo);
+Qo = /* @__PURE__ */ new WeakMap();
+Tp = function() {
+  return this.matches(":focus-within") || Xv(this, Qo, Math.round(this.effectiveScale * 100)), Hv(this, Qo);
 };
-$p = function(e) {
+kp = function(e) {
   var i;
   const t = (i = e.detail) == null ? void 0 : i.value;
-  t != null && ee(this, G, Me).call(this, "di-zoom-change", { zoom: t / 100 });
+  t != null && ee(this, G, Le).call(this, "di-zoom-change", { zoom: t / 100 });
 };
-xp = function() {
+Dp = function() {
   return this.treeAvailable ? r`
       <uui-button
         compact
         class="tree"
         look="secondary"
         label=${this.treeCollapsed ? "Show tree" : "Hide tree"}
-        @click=${() => ee(this, G, Me).call(this, "di-toggle-tree")}>
+        @click=${() => ee(this, G, Le).call(this, "di-toggle-tree")}>
         <uui-icon name=${this.treeCollapsed ? "icon-navigation-right" : "icon-navigation-left"}></uui-icon>
         ${this.treeCollapsed ? "Show tree" : "Hide tree"}
       </uui-button>
     ` : h;
 };
-oa = function(e, t, i) {
+na = function(e, t, i) {
   return r`
       <uui-button
         compact
         look=${t ? "primary" : "secondary"}
         label="${e}: ${t ? "on" : "off"}"
-        @click=${() => ee(this, G, Me).call(this, i)}>
+        @click=${() => ee(this, G, Le).call(this, i)}>
         ${e}
       </uui-button>
     `;
@@ -8642,55 +8677,55 @@ ve.styles = M`
       font-size: 12px;
     }
   `;
-Oe([
+Ae([
   f({ type: Number })
 ], ve.prototype, "effectiveScale", 2);
-Oe([
+Ae([
   f({ type: Boolean })
 ], ve.prototype, "snapEnabled", 2);
-Oe([
+Ae([
   f({ type: Boolean })
 ], ve.prototype, "showRulers", 2);
-Oe([
+Ae([
   f({ type: Boolean })
 ], ve.prototype, "showSafeArea", 2);
-Oe([
+Ae([
   f({ type: Boolean })
 ], ve.prototype, "showMeasured", 2);
-Oe([
+Ae([
   f({ type: Boolean })
 ], ve.prototype, "canUndo", 2);
-Oe([
+Ae([
   f({ type: Boolean })
 ], ve.prototype, "canRedo", 2);
-Oe([
+Ae([
   f({ type: Boolean })
 ], ve.prototype, "previewing", 2);
-Oe([
+Ae([
   f({ type: Boolean })
 ], ve.prototype, "treeAvailable", 2);
-Oe([
+Ae([
   f({ type: Boolean })
 ], ve.prototype, "treeCollapsed", 2);
-ve = Oe([
-  A("di-canvas-toolbar")
+ve = Ae([
+  F("di-canvas-toolbar")
 ], ve);
-var qv = Object.defineProperty, Yv = Object.getOwnPropertyDescriptor, Tp = (e) => {
+var Jv = Object.defineProperty, Zv = Object.getOwnPropertyDescriptor, Sp = (e) => {
   throw TypeError(e);
-}, Lr = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? Yv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+}, Wr = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? Zv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && qv(t, i, o), o;
-}, zr = (e, t, i) => t.has(e) || Tp("Cannot " + i), fi = (e, t, i) => (zr(e, t, "read from private field"), t.get(e)), so = (e, t, i) => t.has(e) ? Tp("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), In = (e, t, i, a) => (zr(e, t, "write to private field"), t.set(e, i), i), $c = (e, t, i) => (zr(e, t, "access private method"), i), ji, xo, pa, To, kp, Dp;
+  return a && o && Jv(t, i, o), o;
+}, Nr = (e, t, i) => t.has(e) || Sp("Cannot " + i), gi = (e, t, i) => (Nr(e, t, "read from private field"), t.get(e)), no = (e, t, i) => t.has(e) ? Sp("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), In = (e, t, i, a) => (Nr(e, t, "write to private field"), t.set(e, i), i), Tc = (e, t, i) => (Nr(e, t, "access private method"), i), Vi, To, ma, ko, Ep, Ip;
 let ka = class extends R {
   constructor() {
-    super(), so(this, To), so(this, ji), this._selection = [], so(this, xo, ""), so(this, pa), customElements.get("umb-input-document") || import("@umbraco-cms/backoffice/document").catch(() => {
+    super(), no(this, ko), no(this, Vi), this._selection = [], no(this, To, ""), no(this, ma), customElements.get("umb-input-document") || import("@umbraco-cms/backoffice/document").catch(() => {
     }), this.consumeContext(Ot, (e) => {
-      In(this, ji, e), e && (this.observe(e.sampleContentKey, (t) => {
+      In(this, Vi, e), e && (this.observe(e.sampleContentKey, (t) => {
         this._selection = t ? [t] : [];
       }), this.observe(e.template, (t) => {
         const i = ((t == null ? void 0 : t.docTypeAliases) ?? []).join(",");
-        i !== fi(this, xo) && (In(this, xo, i), $c(this, To, kp).call(this, (t == null ? void 0 : t.docTypeAliases) ?? []));
+        i !== gi(this, To) && (In(this, To, i), Tc(this, ko, Ep).call(this, (t == null ? void 0 : t.docTypeAliases) ?? []));
       }));
     });
   }
@@ -8702,25 +8737,25 @@ let ka = class extends R {
           max="1"
           .allowedContentTypeIds=${this._allowedContentTypeIds}
           .selection=${this._selection}
-          @change=${$c(this, To, Dp)}></umb-input-document>
+          @change=${Tc(this, ko, Ip)}></umb-input-document>
       </umb-property-layout>
     `;
   }
 };
-ji = /* @__PURE__ */ new WeakMap();
-xo = /* @__PURE__ */ new WeakMap();
-pa = /* @__PURE__ */ new WeakMap();
-To = /* @__PURE__ */ new WeakSet();
-kp = async function(e) {
-  if (!fi(this, ji)) return;
-  fi(this, pa) ?? In(this, pa, Vc(fi(this, ji).getToken).catch(() => []));
-  const t = await fi(this, pa), i = new Set(e), a = t.filter((o) => i.has(o.alias)).map((o) => o.key);
+Vi = /* @__PURE__ */ new WeakMap();
+To = /* @__PURE__ */ new WeakMap();
+ma = /* @__PURE__ */ new WeakMap();
+ko = /* @__PURE__ */ new WeakSet();
+Ep = async function(e) {
+  if (!gi(this, Vi)) return;
+  gi(this, ma) ?? In(this, ma, Yc(gi(this, Vi).getToken).catch(() => []));
+  const t = await gi(this, ma), i = new Set(e), a = t.filter((o) => i.has(o.alias)).map((o) => o.key);
   this._allowedContentTypeIds = a.length > 0 ? a : void 0;
 };
-Dp = function(e) {
+Ip = function(e) {
   var i;
   const t = e.target.selection;
-  (i = fi(this, ji)) == null || i.setSampleContentKey(t[0]);
+  (i = gi(this, Vi)) == null || i.setSampleContentKey(t[0]);
 };
 ka.styles = M`
     :host {
@@ -8731,35 +8766,35 @@ ka.styles = M`
       padding: 0;
     }
   `;
-Lr([
+Wr([
   m()
 ], ka.prototype, "_selection", 2);
-Lr([
+Wr([
   m()
 ], ka.prototype, "_allowedContentTypeIds", 2);
-ka = Lr([
-  A("di-preview-content-picker")
+ka = Wr([
+  F("di-preview-content-picker")
 ], ka);
-var Gv = Object.defineProperty, Hv = Object.getOwnPropertyDescriptor, Sp = (e) => {
+var Qv = Object.defineProperty, eb = Object.getOwnPropertyDescriptor, Cp = (e) => {
   throw TypeError(e);
-}, Ya = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? Hv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+}, Ga = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? eb(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && Gv(t, i, o), o;
-}, Wr = (e, t, i) => t.has(e) || Sp("Cannot " + i), ye = (e, t, i) => (Wr(e, t, "read from private field"), t.get(e)), ui = (e, t, i) => t.has(e) ? Sp("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), ha = (e, t, i, a) => (Wr(e, t, "write to private field"), t.set(e, i), i), jt = (e, t, i) => (Wr(e, t, "access private method"), i), mt, wi, $i, Zo, Qo, Ye, ko, Nr, Cn;
-const Xv = 400;
-let si = class extends R {
+  return a && o && Qv(t, i, o), o;
+}, Ur = (e, t, i) => t.has(e) || Cp("Cannot " + i), ye = (e, t, i) => (Ur(e, t, "read from private field"), t.get(e)), di = (e, t, i) => t.has(e) ? Cp("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), ya = (e, t, i, a) => (Ur(e, t, "write to private field"), t.set(e, i), i), jt = (e, t, i) => (Ur(e, t, "access private method"), i), mt, $i, xi, es, ts, Ye, Do, Br, Cn;
+const tb = 400;
+let ni = class extends R {
   constructor() {
-    super(), ui(this, Ye), ui(this, mt), ui(this, wi), ui(this, $i), ui(this, Zo), ui(this, Qo, !0), this._loading = !1, this._collapsed = !0, this.consumeContext(Ot, (e) => {
-      ha(this, mt, e), e && (this.observe(e.template, (t) => {
-        t && jt(this, Ye, ko).call(this, t);
+    super(), di(this, Ye), di(this, mt), di(this, $i), di(this, xi), di(this, es), di(this, ts, !0), this._loading = !1, this._collapsed = !0, this.consumeContext(Ot, (e) => {
+      ya(this, mt, e), e && (this.observe(e.template, (t) => {
+        t && jt(this, Ye, Do).call(this, t);
       }), this.observe(e.sampleContentKey, (t) => {
         var a;
-        ha(this, Zo, t);
+        ya(this, es, t);
         const i = (a = ye(this, mt)) == null ? void 0 : a.getData();
-        i && jt(this, Ye, ko).call(this, i);
+        i && jt(this, Ye, Do).call(this, i);
       }), this.observe(e.useSampleData, (t) => {
-        ha(this, Qo, t ?? !0);
+        ya(this, ts, t ?? !0);
       }));
     });
   }
@@ -8771,11 +8806,11 @@ let si = class extends R {
   refresh() {
     var t;
     const e = (t = ye(this, mt)) == null ? void 0 : t.getData();
-    e && (window.clearTimeout(ye(this, wi)), this._collapsed = !1, jt(this, Ye, Nr).call(this, e));
+    e && (window.clearTimeout(ye(this, $i)), this._collapsed = !1, jt(this, Ye, Br).call(this, e));
   }
   disconnectedCallback() {
     var e;
-    super.disconnectedCallback(), window.clearTimeout(ye(this, wi)), (e = ye(this, $i)) == null || e.abort();
+    super.disconnectedCallback(), window.clearTimeout(ye(this, $i)), (e = ye(this, xi)) == null || e.abort();
   }
   render() {
     return r`
@@ -8788,7 +8823,7 @@ let si = class extends R {
       var e;
       if (this._collapsed = !this._collapsed, !this._collapsed) {
         const t = (e = ye(this, mt)) == null ? void 0 : e.getData();
-        t && jt(this, Ye, ko).call(this, t);
+        t && jt(this, Ye, Do).call(this, t);
       }
     }}>
           <uui-icon name=${this._collapsed ? "icon-navigation-up" : "icon-navigation-down"}></uui-icon>
@@ -8809,25 +8844,25 @@ let si = class extends R {
   }
 };
 mt = /* @__PURE__ */ new WeakMap();
-wi = /* @__PURE__ */ new WeakMap();
 $i = /* @__PURE__ */ new WeakMap();
-Zo = /* @__PURE__ */ new WeakMap();
-Qo = /* @__PURE__ */ new WeakMap();
+xi = /* @__PURE__ */ new WeakMap();
+es = /* @__PURE__ */ new WeakMap();
+ts = /* @__PURE__ */ new WeakMap();
 Ye = /* @__PURE__ */ new WeakSet();
-ko = function(e) {
-  this._collapsed || (window.clearTimeout(ye(this, wi)), ha(this, wi, window.setTimeout(() => void jt(this, Ye, Nr).call(this, e), Xv)));
+Do = function(e) {
+  this._collapsed || (window.clearTimeout(ye(this, $i)), ya(this, $i, window.setTimeout(() => void jt(this, Ye, Br).call(this, e), tb)));
 };
-Nr = async function(e) {
+Br = async function(e) {
   var t;
   if (ye(this, mt)) {
-    (t = ye(this, $i)) == null || t.abort(), ha(this, $i, new AbortController()), jt(this, Ye, Cn).call(this, !0), this._error = void 0;
+    (t = ye(this, xi)) == null || t.abort(), ya(this, xi, new AbortController()), jt(this, Ye, Cn).call(this, !0), this._error = void 0;
     try {
-      this._blob = await qc(
+      this._blob = await Gc(
         e,
         {
-          signal: ye(this, $i).signal,
-          contentKey: ye(this, Zo),
-          useSampleData: ye(this, Qo)
+          signal: ye(this, xi).signal,
+          contentKey: ye(this, es),
+          useSampleData: ye(this, ts)
         },
         ye(this, mt).getToken
       );
@@ -8842,7 +8877,7 @@ Nr = async function(e) {
 Cn = function(e) {
   this._loading = e, this.dispatchEvent(new CustomEvent("di-preview-state", { bubbles: !0, composed: !0, detail: { busy: e } }));
 };
-si.styles = M`
+ni.styles = M`
     :host {
       display: block;
       border-top: 1px solid var(--uui-color-border);
@@ -8921,42 +8956,42 @@ si.styles = M`
       font-size: 12px;
     }
   `;
-Ya([
+Ga([
   m()
-], si.prototype, "_blob", 2);
-Ya([
+], ni.prototype, "_blob", 2);
+Ga([
   m()
-], si.prototype, "_loading", 2);
-Ya([
+], ni.prototype, "_loading", 2);
+Ga([
   m()
-], si.prototype, "_error", 2);
-Ya([
+], ni.prototype, "_error", 2);
+Ga([
   m()
-], si.prototype, "_collapsed", 2);
-si = Ya([
-  A("di-preview-strip")
-], si);
-var Jv = Object.defineProperty, Zv = Object.getOwnPropertyDescriptor, Ep = (e) => {
+], ni.prototype, "_collapsed", 2);
+ni = Ga([
+  F("di-preview-strip")
+], ni);
+var ib = Object.defineProperty, ab = Object.getOwnPropertyDescriptor, Op = (e) => {
   throw TypeError(e);
 }, B = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? Zv(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+  for (var o = a > 1 ? void 0 : a ? ab(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && Jv(t, i, o), o;
-}, Ur = (e, t, i) => t.has(e) || Ep("Cannot " + i), _ = (e, t, i) => (Ur(e, t, "read from private field"), i ? i.call(e) : t.get(e)), Lt = (e, t, i) => t.has(e) ? Ep("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), ma = (e, t, i, a) => (Ur(e, t, "write to private field"), t.set(e, i), i), De = (e, t, i) => (Ur(e, t, "access private method"), i), C, Da, Sa, xi, Fe, j, On, ys, Ip, Cp, An, Op, Ap, Fp, Fn, Pp, Rp, Mp, Do;
-const Qv = 400;
+  return a && o && ib(t, i, o), o;
+}, jr = (e, t, i) => t.has(e) || Op("Cannot " + i), w = (e, t, i) => (jr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), Lt = (e, t, i) => t.has(e) ? Op("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), fa = (e, t, i, a) => (jr(e, t, "write to private field"), t.set(e, i), i), Se = (e, t, i) => (jr(e, t, "access private method"), i), O, Da, Sa, Ti, Pe, K, On, fs, Ap, Fp, An, Pp, Rp, Mp, Fn, Lp, zp, Wp, So;
+const ob = 400;
 let L = class extends R {
   constructor() {
-    super(), Lt(this, j), Lt(this, C), Lt(this, Da), Lt(this, Sa), Lt(this, xi), this._properties = [], this._linkedProperties = {}, this._linkedCaptions = {}, this._fonts = [], this._serverBounds = [], this._effectiveScale = 1, this._previewing = !1, this._snapEnabled = !0, this._showRulers = !0, this._showSafeArea = !1, this._showMeasured = !1, this._canUndo = !1, this._canRedo = !1, this._paletteCollapsed = uc(lc), Lt(this, Fe), this._treeAvailable = !1, this._treeCollapsed = uc(cc), Lt(this, Do, (e) => {
+    super(), Lt(this, K), Lt(this, O), Lt(this, Da), Lt(this, Sa), Lt(this, Ti), this._properties = [], this._linkedProperties = {}, this._linkedCaptions = {}, this._fonts = [], this._serverBounds = [], this._effectiveScale = 1, this._previewing = !1, this._snapEnabled = !0, this._showRulers = !0, this._showSafeArea = !1, this._showMeasured = !1, this._canUndo = !1, this._canRedo = !1, this._paletteCollapsed = pc(uc), Lt(this, Pe), this._treeAvailable = !1, this._treeCollapsed = pc(dc), Lt(this, So, (e) => {
       var o;
-      if (od(e)) return;
-      const t = _(this, C);
+      if (nd(e)) return;
+      const t = w(this, O);
       if (!t) return;
       const i = e.ctrlKey || e.metaKey;
       if (i && e.key.toLowerCase() === "z") {
         e.preventDefault(), e.shiftKey ? t.redo() : t.undo();
         return;
       }
-      const a = _(this, j, On);
+      const a = w(this, K, On);
       if (a) {
         if (i && e.key.toLowerCase() === "d") {
           e.preventDefault(), t.duplicateLayer(a.key);
@@ -8965,7 +9000,7 @@ let L = class extends R {
         switch (e.key) {
           case "Delete":
           case "Backspace":
-            e.preventDefault(), De(this, j, An).call(this, a.key);
+            e.preventDefault(), Se(this, K, An).call(this, a.key);
             break;
           case "Escape":
             t.selectLayer(void 0);
@@ -8975,7 +9010,7 @@ let L = class extends R {
           case "ArrowUp":
           case "ArrowDown": {
             e.preventDefault();
-            const s = e.shiftKey ? 10 : 1, n = e.key === "ArrowLeft" ? -s : e.key === "ArrowRight" ? s : 0, l = e.key === "ArrowUp" ? -s : e.key === "ArrowDown" ? s : 0, p = ze(a.position, "x") ? 0 : n, y = ze(a.position, "y") ? 0 : l;
+            const s = e.shiftKey ? 10 : 1, n = e.key === "ArrowLeft" ? -s : e.key === "ArrowRight" ? s : 0, l = e.key === "ArrowUp" ? -s : e.key === "ArrowDown" ? s : 0, p = Te(a.position, "x") ? 0 : n, y = Te(a.position, "y") ? 0 : l;
             if (p === 0 && y === 0) break;
             t.updateLayer(a.key, {
               position: { ...a.position, x: a.position.x + p, y: a.position.y + y }
@@ -8992,13 +9027,13 @@ let L = class extends R {
         }
       }
     }), this.consumeContext(Y, (e) => {
-      ma(this, Da, e);
-    }), this.consumeContext($h, (e) => {
+      fa(this, Da, e);
+    }), this.consumeContext(kh, (e) => {
       var t;
-      (t = _(this, Fe)) == null || t.restore(), ma(this, Fe, new Fg(e == null ? void 0 : e.getHostElement())), this._treeAvailable = _(this, Fe).available, this._treeCollapsed && this.isConnected && _(this, Fe).collapse();
+      (t = w(this, Pe)) == null || t.restore(), fa(this, Pe, new zg(e == null ? void 0 : e.getHostElement())), this._treeAvailable = w(this, Pe).available, this._treeCollapsed && this.isConnected && w(this, Pe).collapse();
     }), this.consumeContext(Ot, (e) => {
-      ma(this, C, e), e && (this.observe(e.template, (t) => {
-        this._template = t, t && (De(this, j, Op).call(this, t), De(this, j, Ap).call(this, t), De(this, j, Fp).call(this));
+      fa(this, O, e), e && (this.observe(e.template, (t) => {
+        this._template = t, t && (Se(this, K, Pp).call(this, t), Se(this, K, Rp).call(this, t), Se(this, K, Mp).call(this));
       }), this.observe(e.selectedLayerKey, (t) => {
         this._selectedKey = t;
       }), this.observe(e.properties, (t) => {
@@ -9020,11 +9055,11 @@ let L = class extends R {
   }
   connectedCallback() {
     var e;
-    super.connectedCallback(), window.addEventListener("keydown", _(this, Do)), this._treeCollapsed && ((e = _(this, Fe)) == null || e.collapse());
+    super.connectedCallback(), window.addEventListener("keydown", w(this, So)), this._treeCollapsed && ((e = w(this, Pe)) == null || e.collapse());
   }
   disconnectedCallback() {
     var e, t;
-    super.disconnectedCallback(), window.removeEventListener("keydown", _(this, Do)), (e = _(this, Fe)) == null || e.restore(), window.clearTimeout(_(this, Sa)), (t = _(this, xi)) == null || t.abort();
+    super.disconnectedCallback(), window.removeEventListener("keydown", w(this, So)), (e = w(this, Pe)) == null || e.restore(), window.clearTimeout(w(this, Sa)), (t = w(this, Ti)) == null || t.abort();
   }
   // ------------------------------------------------------------------ rendering
   render() {
@@ -9032,52 +9067,52 @@ let L = class extends R {
       <div
         class="layout ${this._paletteCollapsed ? "palette-collapsed" : ""}"
         @di-palette-toggle=${(e) => {
-      this._paletteCollapsed = e.detail.collapsed, dc(lc, this._paletteCollapsed);
+      this._paletteCollapsed = e.detail.collapsed, hc(uc, this._paletteCollapsed);
     }}
         @di-layer-change=${(e) => {
       var t;
-      return (t = _(this, C)) == null ? void 0 : t.updateLayer(e.detail.key, e.detail.patch);
+      return (t = w(this, O)) == null ? void 0 : t.updateLayer(e.detail.key, e.detail.patch);
     }}
         @di-canvas-change=${(e) => {
       var t;
-      return (t = _(this, C)) == null ? void 0 : t.updateCanvas(e.detail.patch);
+      return (t = w(this, O)) == null ? void 0 : t.updateCanvas(e.detail.patch);
     }}
         @di-layer-select=${(e) => {
       var t;
-      return (t = _(this, C)) == null ? void 0 : t.selectLayer(e.detail.key);
+      return (t = w(this, O)) == null ? void 0 : t.selectLayer(e.detail.key);
     }}
-        @di-layer-delete=${(e) => De(this, j, An).call(this, e.detail.key)}
-        @di-layer-detach=${(e) => De(this, j, Cp).call(this, e.detail.key, e.detail.axis)}
+        @di-layer-delete=${(e) => Se(this, K, An).call(this, e.detail.key)}
+        @di-layer-detach=${(e) => Se(this, K, Fp).call(this, e.detail.key, e.detail.axis)}
         @di-layer-duplicate=${(e) => {
       var t;
-      return (t = _(this, C)) == null ? void 0 : t.duplicateLayer(e.detail.key);
+      return (t = w(this, O)) == null ? void 0 : t.duplicateLayer(e.detail.key);
     }}
         @di-layer-move=${(e) => {
       var t;
-      return (t = _(this, C)) == null ? void 0 : t.moveLayer(e.detail.key, e.detail.toIndex);
+      return (t = w(this, O)) == null ? void 0 : t.moveLayer(e.detail.key, e.detail.toIndex);
     }}
         @di-layer-visibility=${(e) => {
       var t;
-      return (t = _(this, C)) == null ? void 0 : t.setLayerVisible(e.detail.key, e.detail.isVisible);
+      return (t = w(this, O)) == null ? void 0 : t.setLayerVisible(e.detail.key, e.detail.isVisible);
     }}
         @di-layer-lock=${(e) => {
       var t;
-      return (t = _(this, C)) == null ? void 0 : t.setLayerLocked(e.detail.key, e.detail.isLocked);
+      return (t = w(this, O)) == null ? void 0 : t.setLayerLocked(e.detail.key, e.detail.isLocked);
     }}
         @di-transaction-begin=${() => {
       var e;
-      return (e = _(this, C)) == null ? void 0 : e.beginTransaction();
+      return (e = w(this, O)) == null ? void 0 : e.beginTransaction();
     }}
         @di-transaction-end=${(e) => {
       var t, i;
-      return (i = _(this, C)) == null ? void 0 : i.endTransaction(((t = e.detail) == null ? void 0 : t.moved) ?? !0);
+      return (i = w(this, O)) == null ? void 0 : i.endTransaction(((t = e.detail) == null ? void 0 : t.moved) ?? !0);
     }}
-        @di-palette-add=${(e) => De(this, j, Fn).call(this, e.detail.payload)}
-        @di-palette-drop=${(e) => De(this, j, Fn).call(this, e.detail.payload, e.detail.x, e.detail.y, e.detail.targetKey)}
-        @di-use-image-size=${De(this, j, Mp)}
+        @di-palette-add=${(e) => Se(this, K, Fn).call(this, e.detail.payload)}
+        @di-palette-drop=${(e) => Se(this, K, Fn).call(this, e.detail.payload, e.detail.x, e.detail.y, e.detail.targetKey)}
+        @di-use-image-size=${Se(this, K, Wp)}
         @di-request-preview=${() => {
       var e;
-      return (e = _(this, j, Ip)) == null ? void 0 : e.refresh();
+      return (e = w(this, K, Ap)) == null ? void 0 : e.refresh();
     }}
         @di-preview-state=${(e) => {
       this._previewing = e.detail.busy;
@@ -9086,15 +9121,15 @@ let L = class extends R {
       this._effectiveScale = e.detail.scale;
     }}
         @di-zoom-change=${(e) => {
-      this._zoom = Math.max(Yo.min, Math.min(Yo.max, e.detail.zoom));
+      this._zoom = Math.max(Ho.min, Math.min(Ho.max, e.detail.zoom));
     }}
         @di-zoom-fit=${() => {
       var e;
-      (e = _(this, j, ys)) == null || e.recentre(), this._zoom = void 0;
+      (e = w(this, K, fs)) == null || e.recentre(), this._zoom = void 0;
     }}
         @di-toggle-tree=${() => {
       var e, t;
-      this._treeCollapsed = !this._treeCollapsed, this._treeCollapsed ? (e = _(this, Fe)) == null || e.collapse() : (t = _(this, Fe)) == null || t.restore(), dc(cc, this._treeCollapsed);
+      this._treeCollapsed = !this._treeCollapsed, this._treeCollapsed ? (e = w(this, Pe)) == null || e.collapse() : (t = w(this, Pe)) == null || t.restore(), hc(dc, this._treeCollapsed);
     }}
         @di-toggle-snap=${() => {
       this._snapEnabled = !this._snapEnabled;
@@ -9110,11 +9145,11 @@ let L = class extends R {
     }}
         @di-undo=${() => {
       var e;
-      return (e = _(this, C)) == null ? void 0 : e.undo();
+      return (e = w(this, O)) == null ? void 0 : e.undo();
     }}
         @di-redo=${() => {
       var e;
-      return (e = _(this, C)) == null ? void 0 : e.redo();
+      return (e = w(this, O)) == null ? void 0 : e.redo();
     }}>
         <di-property-palette
           class="palette"
@@ -9154,7 +9189,7 @@ let L = class extends R {
         <div class="side">
           <di-layer-inspector
             .template=${this._template}
-            .layer=${_(this, j, On)}
+            .layer=${w(this, K, On)}
             .properties=${this._properties}
             .linkedProperties=${this._linkedProperties}
             .linkedCaptions=${this._linkedCaptions}
@@ -9168,98 +9203,98 @@ let L = class extends R {
     ` : r`<div class="state"><uui-loader></uui-loader></div>`;
   }
 };
-C = /* @__PURE__ */ new WeakMap();
+O = /* @__PURE__ */ new WeakMap();
 Da = /* @__PURE__ */ new WeakMap();
 Sa = /* @__PURE__ */ new WeakMap();
-xi = /* @__PURE__ */ new WeakMap();
-Fe = /* @__PURE__ */ new WeakMap();
-j = /* @__PURE__ */ new WeakSet();
+Ti = /* @__PURE__ */ new WeakMap();
+Pe = /* @__PURE__ */ new WeakMap();
+K = /* @__PURE__ */ new WeakSet();
 On = function() {
   var e;
   return (e = this._template) == null ? void 0 : e.layers.find((t) => t.key === this._selectedKey);
 };
-ys = function() {
+fs = function() {
   return this.renderRoot.querySelector("di-designer-canvas");
 };
-Ip = function() {
+Ap = function() {
   return this.renderRoot.querySelector("di-preview-strip");
 };
-Cp = function(e, t) {
+Fp = function(e, t) {
   var o, s, n;
   const i = (o = this._template) == null ? void 0 : o.layers.find((l) => l.key === e);
   if (!i) return;
-  const a = (s = _(this, j, ys)) == null ? void 0 : s.resolvedPositionOf(e);
-  (n = _(this, C)) == null || n.updateLayer(e, { position: Ns(i.position, t, a) });
+  const a = (s = w(this, K, fs)) == null ? void 0 : s.resolvedPositionOf(e);
+  (n = w(this, O)) == null || n.updateLayer(e, { position: Ns(i.position, t, a) });
 };
 An = function(e) {
   var i, a, o;
   const t = /* @__PURE__ */ new Map();
   for (const s of ((i = this._template) == null ? void 0 : i.layers) ?? []) {
-    const n = (a = _(this, j, ys)) == null ? void 0 : a.resolvedPositionOf(s.key);
+    const n = (a = w(this, K, fs)) == null ? void 0 : a.resolvedPositionOf(s.key);
     n && t.set(s.key, n);
   }
-  (o = _(this, C)) == null || o.removeLayer(e, t);
+  (o = w(this, O)) == null || o.removeLayer(e, t);
 };
-Op = async function(e) {
+Pp = async function(e) {
   const t = e.layers.flatMap(
     (i) => i.type === "text" ? [i.style.fontKey] : i.type === "badges" ? [i.label.fontKey] : []
   );
-  t.length > 0 && _(this, C) && await Ff(t, _(this, C).getToken);
+  t.length > 0 && w(this, O) && await zf(t, w(this, O).getToken);
 };
-Ap = async function(e) {
+Rp = async function(e) {
   const t = e.canvas.baseImage;
   if (t.kind === "path" && t.path) {
     this._baseImageUrl = t.path;
     return;
   }
-  if (t.kind !== "media" || !t.mediaKey || !_(this, C)) {
+  if (t.kind !== "media" || !t.mediaKey || !w(this, O)) {
     this._baseImageUrl = void 0;
     return;
   }
-  const i = await Gc(t.mediaKey, _(this, C).getToken).catch(() => {
+  const i = await Xc(t.mediaKey, w(this, O).getToken).catch(() => {
   });
   this._baseImageUrl = i == null ? void 0 : i.url;
 };
-Fp = function() {
-  window.clearTimeout(_(this, Sa)), ma(this, Sa, window.setTimeout(async () => {
+Mp = function() {
+  window.clearTimeout(w(this, Sa)), fa(this, Sa, window.setTimeout(async () => {
     var t;
     const e = this._template;
-    if (!(!e || !_(this, C))) {
-      (t = _(this, xi)) == null || t.abort(), ma(this, xi, new AbortController());
+    if (!(!e || !w(this, O))) {
+      (t = w(this, Ti)) == null || t.abort(), fa(this, Ti, new AbortController());
       try {
-        const i = await Yc(
+        const i = await Hc(
           e,
-          { signal: _(this, xi).signal, useSampleData: !0 },
-          _(this, C).getToken
+          { signal: w(this, Ti).signal, useSampleData: !0 },
+          w(this, O).getToken
         );
-        _(this, C).setServerBounds(i.layers), _(this, C).setIssues(i.issues);
+        w(this, O).setServerBounds(i.layers), w(this, O).setIssues(i.issues);
       } catch (i) {
         (i == null ? void 0 : i.name) !== "AbortError" && console.warn("[DynamicImages] Layout measurement failed", i);
       }
     }
-  }, Qv));
+  }, ob));
 };
 Fn = function(e, t, i, a) {
   const o = this._template;
-  if (!o || !_(this, C)) return;
-  const s = { template: o, x: t, y: i, defaultFontKey: De(this, j, Rp).call(this) };
+  if (!o || !w(this, O)) return;
+  const s = { template: o, x: t, y: i, defaultFontKey: Se(this, K, zp).call(this) };
   if (e.kind === "property") {
-    const l = Cm(e.property, s);
+    const l = Fm(e.property, s);
     if (l.kind === "condition") {
-      De(this, j, Pp).call(this, l.propertyAlias, l.propertyName, a);
+      Se(this, K, Lp).call(this, l.propertyAlias, l.propertyName, a);
       return;
     }
-    _(this, C).addLayer(l.layer);
+    w(this, O).addLayer(l.layer);
     return;
   }
-  const n = e.layerType === "image" ? Zc(s, "Image") : e.layerType === "badges" ? Qc(s, "Badges", "") : e.layerType === "rect" ? Em(s, "Shape", e.preset) : Jc(s, "Text", { kind: "static", text: "Text" });
-  _(this, C).addLayer(n);
+  const n = e.layerType === "image" ? eu(s, "Image") : e.layerType === "badges" ? tu(s, "Badges", "") : e.layerType === "rect" ? Om(s, "Shape", e.preset) : Qc(s, "Text", { kind: "static", text: "Text" });
+  w(this, O).addLayer(n);
 };
-Pp = function(e, t, i) {
+Lp = function(e, t, i) {
   var s, n, l, p;
   const a = i ?? this._selectedKey, o = (s = this._template) == null ? void 0 : s.layers.find((y) => y.key === a);
   if (!o) {
-    (n = _(this, Da)) == null || n.peek("warning", {
+    (n = w(this, Da)) == null || n.peek("warning", {
       data: {
         headline: "Nothing to apply that to",
         message: "Drop a Yes/No property onto a layer, or select one first - it controls when that layer is shown."
@@ -9267,28 +9302,28 @@ Pp = function(e, t, i) {
     });
     return;
   }
-  (l = _(this, C)) == null || l.updateLayer(o.key, {
+  (l = w(this, O)) == null || l.updateLayer(o.key, {
     visibility: { rule: "whenPropertyTruthy", propertyAlias: e }
-  }), (p = _(this, Da)) == null || p.peek("positive", {
+  }), (p = w(this, Da)) == null || p.peek("positive", {
     data: { message: `'${o.name}' now shows only when '${t}' is ticked.` }
   });
 };
-Rp = function() {
+zp = function() {
   var t, i;
   const e = (t = this._template) == null ? void 0 : t.layers.flatMap(
     (a) => a.type === "text" ? [a.style.fontKey] : a.type === "badges" ? [a.label.fontKey] : []
   ).filter(Boolean);
   return (e == null ? void 0 : e[0]) ?? ((i = this._fonts[0]) == null ? void 0 : i.key);
 };
-Mp = async function() {
+Wp = async function() {
   var i;
   const e = (i = this._template) == null ? void 0 : i.canvas.baseImage;
-  if ((e == null ? void 0 : e.kind) !== "media" || !e.mediaKey || !_(this, C)) return;
-  const t = await Gc(e.mediaKey, _(this, C).getToken).catch(() => {
+  if ((e == null ? void 0 : e.kind) !== "media" || !e.mediaKey || !w(this, O)) return;
+  const t = await Xc(e.mediaKey, w(this, O).getToken).catch(() => {
   });
-  t && _(this, C).updateCanvas({ width: t.width, height: t.height });
+  t && w(this, O).updateCanvas({ width: t.width, height: t.height });
 };
-Do = /* @__PURE__ */ new WeakMap();
+So = /* @__PURE__ */ new WeakMap();
 L.styles = M`
     :host {
       display: block;
@@ -9446,40 +9481,40 @@ B([
   m()
 ], L.prototype, "_treeCollapsed", 2);
 L = B([
-  A("di-design-view")
+  F("di-design-view")
 ], L);
-const eb = L, tb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const sb = L, nb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiDesignViewElement() {
     return L;
   },
-  default: eb
+  default: sb
 }, Symbol.toStringTag, { value: "Module" }));
-var ib = Object.defineProperty, ab = Object.getOwnPropertyDescriptor, Lp = (e) => {
+var rb = Object.defineProperty, lb = Object.getOwnPropertyDescriptor, Np = (e) => {
   throw TypeError(e);
 }, lt = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? ab(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+  for (var o = a > 1 ? void 0 : a ? lb(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && ib(t, i, o), o;
-}, Br = (e, t, i) => t.has(e) || Lp("Cannot " + i), xe = (e, t, i) => (Br(e, t, "read from private field"), t.get(e)), no = (e, t, i) => t.has(e) ? Lp("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Pn = (e, t, i, a) => (Br(e, t, "write to private field"), t.set(e, i), i), di = (e, t, i) => (Br(e, t, "access private method"), i), Le, Ea, Ti, dt, So, zp, Wp, Np;
+  return a && o && rb(t, i, o), o;
+}, Kr = (e, t, i) => t.has(e) || Np("Cannot " + i), xe = (e, t, i) => (Kr(e, t, "read from private field"), t.get(e)), ro = (e, t, i) => t.has(e) ? Np("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Pn = (e, t, i, a) => (Kr(e, t, "write to private field"), t.set(e, i), i), pi = (e, t, i) => (Kr(e, t, "access private method"), i), ze, Ea, ki, dt, Eo, Up, Bp, jp;
 let be = class extends R {
   constructor() {
-    super(), no(this, dt), no(this, Le), no(this, Ea), no(this, Ti), this._bounds = [], this._skipped = [], this._loading = !1, this._regenerating = !1, this.consumeContext(Y, (e) => {
+    super(), ro(this, dt), ro(this, ze), ro(this, Ea), ro(this, ki), this._bounds = [], this._skipped = [], this._loading = !1, this._regenerating = !1, this.consumeContext(Y, (e) => {
       Pn(this, Ea, e);
     }), this.consumeContext(Ot, (e) => {
-      Pn(this, Le, e), e && (this.observe(e.template, (t) => {
+      Pn(this, ze, e), e && (this.observe(e.template, (t) => {
         this._template = t;
       }), this.observe(e.sampleContentKey, (t) => {
-        t !== this._contentKey && (this._contentKey = t, di(this, dt, So).call(this));
+        t !== this._contentKey && (this._contentKey = t, pi(this, dt, Eo).call(this));
       }));
     });
   }
   connectedCallback() {
-    super.connectedCallback(), di(this, dt, So).call(this);
+    super.connectedCallback(), pi(this, dt, Eo).call(this);
   }
   disconnectedCallback() {
     var e;
-    super.disconnectedCallback(), (e = xe(this, Ti)) == null || e.abort();
+    super.disconnectedCallback(), (e = xe(this, ki)) == null || e.abort();
   }
   render() {
     return this._template ? r`
@@ -9490,10 +9525,10 @@ let be = class extends R {
 
         <uui-box headline="Preview">
           <div slot="header-actions" class="actions">
-            <uui-button look="secondary" label="Re-render" ?disabled=${this._loading} @click=${() => di(this, dt, So).call(this)}>
+            <uui-button look="secondary" label="Re-render" ?disabled=${this._loading} @click=${() => pi(this, dt, Eo).call(this)}>
               Re-render
             </uui-button>
-            <uui-button look="secondary" label="Download this image" ?disabled=${!this._blob} @click=${di(this, dt, Wp)}>
+            <uui-button look="secondary" label="Download this image" ?disabled=${!this._blob} @click=${pi(this, dt, Bp)}>
               Download
             </uui-button>
           </div>
@@ -9510,13 +9545,13 @@ let be = class extends R {
                   <uui-table-head-cell>Position</uui-table-head-cell>
                   <uui-table-head-cell>Size</uui-table-head-cell>
                 </uui-table-head>
-                ${se(
+                ${ne(
       // A row per *template layer*, not per bounds. A layer that resolved to nothing
       // used to be dropped from this table entirely - no row, no note, no reason -
       // which is exactly when an editor most needs telling.
       this._template.layers,
       (e) => e.key,
-      (e) => di(this, dt, Np).call(this, e)
+      (e) => pi(this, dt, jp).call(this, e)
     )}
               </uui-table>`}
         </uui-box>
@@ -9532,7 +9567,7 @@ let be = class extends R {
                 color="positive"
                 label="Regenerate the image for this page"
                 ?disabled=${this._regenerating}
-                @click=${di(this, dt, zp)}>
+                @click=${pi(this, dt, Up)}>
                 Regenerate this node
               </uui-button>
             </uui-box>` : h}
@@ -9540,17 +9575,17 @@ let be = class extends R {
     ` : r`<uui-loader></uui-loader>`;
   }
 };
-Le = /* @__PURE__ */ new WeakMap();
+ze = /* @__PURE__ */ new WeakMap();
 Ea = /* @__PURE__ */ new WeakMap();
-Ti = /* @__PURE__ */ new WeakMap();
+ki = /* @__PURE__ */ new WeakMap();
 dt = /* @__PURE__ */ new WeakSet();
-So = async function() {
+Eo = async function() {
   var i;
   const e = this._template;
-  if (!e || !xe(this, Le)) return;
-  (i = xe(this, Ti)) == null || i.abort(), Pn(this, Ti, new AbortController()), this._loading = !0, this._error = void 0;
+  if (!e || !xe(this, ze)) return;
+  (i = xe(this, ki)) == null || i.abort(), Pn(this, ki, new AbortController()), this._loading = !0, this._error = void 0;
   const t = {
-    signal: xe(this, Ti).signal,
+    signal: xe(this, ki).signal,
     contentKey: this._contentKey,
     useSampleData: !this._contentKey,
     // Full size here - this view is where fidelity matters.
@@ -9558,10 +9593,10 @@ So = async function() {
   };
   try {
     const [a, o] = await Promise.all([
-      qc(e, t, xe(this, Le).getToken),
-      Yc(e, t, xe(this, Le).getToken)
+      Gc(e, t, xe(this, ze).getToken),
+      Hc(e, t, xe(this, ze).getToken)
     ]);
-    this._blob = a, this._bounds = o.layers, this._skipped = o.skipped ?? [], xe(this, Le).setServerBounds(o.layers), xe(this, Le).setIssues(o.issues);
+    this._blob = a, this._bounds = o.layers, this._skipped = o.skipped ?? [], xe(this, ze).setServerBounds(o.layers), xe(this, ze).setIssues(o.issues);
   } catch (a) {
     if ((a == null ? void 0 : a.name) === "AbortError") return;
     this._error = a instanceof Error ? a.message : "The preview could not be rendered.";
@@ -9569,12 +9604,12 @@ So = async function() {
     this._loading = !1;
   }
 };
-zp = async function() {
+Up = async function() {
   var e, t;
-  if (!(!this._contentKey || !xe(this, Le))) {
+  if (!(!this._contentKey || !xe(this, ze))) {
     this._regenerating = !0;
     try {
-      const i = await Bn(this._contentKey, xe(this, Le).getToken), a = i.outcome === "generated" || i.outcome === "generateddraft";
+      const i = await Bn(this._contentKey, xe(this, ze).getToken), a = i.outcome === "generated" || i.outcome === "generateddraft";
       (e = xe(this, Ea)) == null || e.peek(a ? "positive" : "warning", {
         data: { message: i.message ?? i.outcome }
       });
@@ -9590,12 +9625,12 @@ zp = async function() {
     }
   }
 };
-Wp = function() {
+Bp = function() {
   if (!this._blob || !this._template) return;
   const e = URL.createObjectURL(this._blob), t = document.createElement("a");
   t.href = e, t.download = `${this._template.alias || "preview"}.${this._template.output.format}`, t.click(), window.setTimeout(() => URL.revokeObjectURL(e), 0);
 };
-Np = function(e) {
+jp = function(e) {
   var i;
   const t = this._bounds.find((a) => a.key === e.key);
   if (!t) {
@@ -9702,26 +9737,26 @@ lt([
   m()
 ], be.prototype, "_regenerating", 2);
 be = lt([
-  A("di-preview-view")
+  F("di-preview-view")
 ], be);
-const ob = be, sb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const cb = be, ub = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiPreviewViewElement() {
     return be;
   },
-  default: ob
+  default: cb
 }, Symbol.toStringTag, { value: "Module" }));
-var nb = Object.defineProperty, rb = Object.getOwnPropertyDescriptor, Up = (e) => {
+var db = Object.defineProperty, pb = Object.getOwnPropertyDescriptor, Kp = (e) => {
   throw TypeError(e);
-}, Ga = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? rb(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+}, Ha = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? pb(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && nb(t, i, o), o;
-}, jr = (e, t, i) => t.has(e) || Up("Cannot " + i), ie = (e, t, i) => (jr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), xc = (e, t, i) => t.has(e) ? Up("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), lb = (e, t, i, a) => (jr(e, t, "write to private field"), t.set(e, i), i), gi = (e, t, i) => (jr(e, t, "access private method"), i), ue, fe, Bp, jp, es, Kp, Vp, qp, Yp, Gp, Hp;
+  return a && o && db(t, i, o), o;
+}, Vr = (e, t, i) => t.has(e) || Kp("Cannot " + i), ae = (e, t, i) => (Vr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), kc = (e, t, i) => t.has(e) ? Kp("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), hb = (e, t, i, a) => (Vr(e, t, "write to private field"), t.set(e, i), i), vi = (e, t, i) => (Vr(e, t, "access private method"), i), ue, fe, Vp, qp, is, Yp, Gp, Hp, Xp, Jp, Zp;
 let it = class extends R {
   constructor() {
-    super(), xc(this, fe), xc(this, ue), this._properties = [], this._showAdvanced = !1, this.consumeContext(Ot, (e) => {
-      lb(this, ue, e), e && (Vc(e.getToken).then((t) => this._documentTypes = t).catch(() => this._documentTypes = []), this.observe(e.template, (t) => {
+    super(), kc(this, fe), kc(this, ue), this._properties = [], this._showAdvanced = !1, this.consumeContext(Ot, (e) => {
+      hb(this, ue, e), e && (Yc(e.getToken).then((t) => this._documentTypes = t).catch(() => this._documentTypes = []), this.observe(e.template, (t) => {
         this._template = t;
       }), this.observe(e.properties, (t) => {
         this._properties = t ?? [];
@@ -9731,41 +9766,41 @@ let it = class extends R {
   render() {
     return this._template ? r`
       <div class="grid">
-        ${gi(this, fe, qp).call(this)} ${gi(this, fe, Yp).call(this)} ${gi(this, fe, Gp).call(this)} ${gi(this, fe, Hp).call(this)}
+        ${vi(this, fe, Hp).call(this)} ${vi(this, fe, Xp).call(this)} ${vi(this, fe, Jp).call(this)} ${vi(this, fe, Zp).call(this)}
       </div>
     ` : r`<uui-loader></uui-loader>`;
   }
 };
 ue = /* @__PURE__ */ new WeakMap();
 fe = /* @__PURE__ */ new WeakSet();
-Bp = function() {
+Vp = function() {
   return this._properties.filter((e) => e.classification === "media");
 };
-jp = function() {
+qp = function() {
   var t;
   const e = new Map((this._documentTypes ?? []).map((i) => [i.alias, i.key]));
   return (((t = this._template) == null ? void 0 : t.docTypeAliases) ?? []).map((i) => e.get(i)).filter((i) => !!i);
 };
-es = function() {
+is = function() {
   var t;
   if (!this._documentTypes) return [];
   const e = new Set(this._documentTypes.map((i) => i.alias));
   return (((t = this._template) == null ? void 0 : t.docTypeAliases) ?? []).filter((i) => !e.has(i));
 };
-Kp = async function(e) {
+Yp = async function(e) {
   var o, s;
   const t = e.target.selection, i = new Map((this._documentTypes ?? []).map((n) => [n.key, n.alias])), a = [
     ...t.map((n) => i.get(n)).filter((n) => !!n),
-    ...ie(this, fe, es)
+    ...ae(this, fe, is)
   ].filter((n, l, p) => p.indexOf(n) === l);
-  (o = ie(this, ue)) == null || o.updateTemplateFields({ docTypeAliases: a }), await ((s = ie(this, ue)) == null ? void 0 : s.reloadProperties());
+  (o = ae(this, ue)) == null || o.updateTemplateFields({ docTypeAliases: a }), await ((s = ae(this, ue)) == null ? void 0 : s.reloadProperties());
 };
-Vp = function(e) {
+Gp = function(e) {
   var i;
   const t = e.target.selection;
-  (i = ie(this, ue)) == null || i.updateOutput({ mediaFolderKey: t[0] ?? null });
+  (i = ae(this, ue)) == null || i.updateOutput({ mediaFolderKey: t[0] ?? null });
 };
-qp = function() {
+Hp = function() {
   const e = this._template;
   return r`
       <uui-box headline="Applies to">
@@ -9773,10 +9808,10 @@ qp = function() {
           <div slot="editor">
             ${this._documentTypes ? r`<umb-input-document-type
                   .documentTypesOnly=${!0}
-                  .selection=${ie(this, fe, jp)}
-                  @change=${gi(this, fe, Kp)}></umb-input-document-type>` : r`<uui-loader-bar></uui-loader-bar>`}
-            ${ie(this, fe, es).length > 0 ? r`<p class="note">
-                  Also targets ${ie(this, fe, es).join(", ")}, which no document type has any more.
+                  .selection=${ae(this, fe, qp)}
+                  @change=${vi(this, fe, Yp)}></umb-input-document-type>` : r`<uui-loader-bar></uui-loader-bar>`}
+            ${ae(this, fe, is).length > 0 ? r`<p class="note">
+                  Also targets ${ae(this, fe, is).join(", ")}, which no document type has any more.
                 </p>` : h}
           </div>
         </umb-property-layout>
@@ -9791,7 +9826,7 @@ qp = function() {
             .value=${e.targetPropertyAlias}
             .options=${[
     { name: "- none -", value: "" },
-    ...ie(this, fe, Bp).map((t) => ({
+    ...ae(this, fe, Vp).map((t) => ({
       name: `${t.name} (${t.alias})`,
       value: t.alias,
       selected: t.alias === e.targetPropertyAlias
@@ -9799,7 +9834,7 @@ qp = function() {
   ]}
             @change=${(t) => {
     var i;
-    return (i = ie(this, ue)) == null ? void 0 : i.updateTemplateFields({
+    return (i = ae(this, ue)) == null ? void 0 : i.updateTemplateFields({
       targetPropertyAlias: t.target.value
     });
   }}>
@@ -9812,14 +9847,14 @@ qp = function() {
             ?checked=${e.isEnabled}
             @change=${(t) => {
     var i;
-    return (i = ie(this, ue)) == null ? void 0 : i.updateTemplateFields({ isEnabled: t.target.checked });
+    return (i = ae(this, ue)) == null ? void 0 : i.updateTemplateFields({ isEnabled: t.target.checked });
   }}>
           </uui-toggle>
         </umb-property-layout>
       </uui-box>
     `;
 };
-Yp = function() {
+Xp = function() {
   const e = this._template;
   return r`
       <uui-box headline="Output">
@@ -9831,7 +9866,7 @@ Yp = function() {
             max="1"
             folder-filter="foldersOnly"
             .selection=${e.output.mediaFolderKey ? [e.output.mediaFolderKey] : []}
-            @change=${gi(this, fe, Vp)}></umb-input-media>
+            @change=${vi(this, fe, Gp)}></umb-input-media>
         </umb-property-layout>
 
         <umb-property-layout label="File name" description="Tokens: {name}, {template}.">
@@ -9840,7 +9875,7 @@ Yp = function() {
             .value=${e.output.fileNamePattern}
             @change=${(t) => {
     var i;
-    return (i = ie(this, ue)) == null ? void 0 : i.updateOutput({ fileNamePattern: t.target.value });
+    return (i = ae(this, ue)) == null ? void 0 : i.updateOutput({ fileNamePattern: t.target.value });
   }}>
           </uui-input>
         </umb-property-layout>
@@ -9856,7 +9891,7 @@ Yp = function() {
   }))}
             @change=${(t) => {
     var i;
-    return (i = ie(this, ue)) == null ? void 0 : i.updateOutput({
+    return (i = ae(this, ue)) == null ? void 0 : i.updateOutput({
       format: t.target.value
     });
   }}>
@@ -9872,14 +9907,14 @@ Yp = function() {
                 .value=${String(e.output.quality)}
                 @change=${(t) => {
     var i;
-    return (i = ie(this, ue)) == null ? void 0 : i.updateOutput({ quality: Number(t.target.value) });
+    return (i = ae(this, ue)) == null ? void 0 : i.updateOutput({ quality: Number(t.target.value) });
   }}>
               </uui-input>
             </umb-property-layout>`}
       </uui-box>
     `;
 };
-Gp = function() {
+Jp = function() {
   const e = this._template;
   return r`
       <uui-box headline="When to run">
@@ -9889,7 +9924,7 @@ Gp = function() {
             ?checked=${e.trigger.onPublish}
             @change=${(t) => {
     var i;
-    return (i = ie(this, ue)) == null ? void 0 : i.updateTrigger({ onPublish: t.target.checked });
+    return (i = ae(this, ue)) == null ? void 0 : i.updateTrigger({ onPublish: t.target.checked });
   }}>
           </uui-toggle>
         </umb-property-layout>
@@ -9902,14 +9937,14 @@ Gp = function() {
             ?checked=${e.trigger.onlyWhenEmpty}
             @change=${(t) => {
     var i;
-    return (i = ie(this, ue)) == null ? void 0 : i.updateTrigger({ onlyWhenEmpty: t.target.checked });
+    return (i = ae(this, ue)) == null ? void 0 : i.updateTrigger({ onlyWhenEmpty: t.target.checked });
   }}>
           </uui-toggle>
         </umb-property-layout>
       </uui-box>
     `;
 };
-Hp = function() {
+Zp = function() {
   const e = this._template;
   return r`
       <uui-box headline="Advanced">
@@ -9920,7 +9955,7 @@ Hp = function() {
             placeholder="Generated from the name"
             @change=${(t) => {
     var i;
-    return (i = ie(this, ue)) == null ? void 0 : i.updateTemplateFields({ alias: t.target.value });
+    return (i = ae(this, ue)) == null ? void 0 : i.updateTemplateFields({ alias: t.target.value });
   }}>
           </uui-input>
         </umb-property-layout>
@@ -9973,41 +10008,41 @@ it.styles = M`
       font-size: 12px;
     }
   `;
-Ga([
+Ha([
   m()
 ], it.prototype, "_template", 2);
-Ga([
+Ha([
   m()
 ], it.prototype, "_properties", 2);
-Ga([
+Ha([
   m()
 ], it.prototype, "_showAdvanced", 2);
-Ga([
+Ha([
   m()
 ], it.prototype, "_documentTypes", 2);
-it = Ga([
-  A("di-settings-view")
+it = Ha([
+  F("di-settings-view")
 ], it);
-const cb = it, ub = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const mb = it, yb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiSettingsViewElement() {
     return it;
   },
-  default: cb
+  default: mb
 }, Symbol.toStringTag, { value: "Module" }));
-var db = Object.defineProperty, pb = Object.getOwnPropertyDescriptor, Xp = (e) => {
+var fb = Object.defineProperty, gb = Object.getOwnPropertyDescriptor, Qp = (e) => {
   throw TypeError(e);
-}, Ha = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? pb(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+}, Xa = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? gb(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && db(t, i, o), o;
-}, Kr = (e, t, i) => t.has(e) || Xp("Cannot " + i), Tc = (e, t, i) => (Kr(e, t, "read from private field"), t.get(e)), kc = (e, t, i) => t.has(e) ? Xp("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), hb = (e, t, i, a) => (Kr(e, t, "write to private field"), t.set(e, i), i), Dc = (e, t, i) => (Kr(e, t, "access private method"), i), Ia, Eo, Rn;
+  return a && o && fb(t, i, o), o;
+}, qr = (e, t, i) => t.has(e) || Qp("Cannot " + i), Dc = (e, t, i) => (qr(e, t, "read from private field"), t.get(e)), Sc = (e, t, i) => t.has(e) ? Qp("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), vb = (e, t, i, a) => (qr(e, t, "write to private field"), t.set(e, i), i), Ec = (e, t, i) => (qr(e, t, "access private method"), i), Ia, Io, Rn;
 let at = class extends R {
   constructor() {
-    super(), kc(this, Eo), kc(this, Ia), this._loading = !0, this._onlyMissing = !1, this.consumeContext(Ot, (e) => {
-      hb(this, Ia, e), e && this.observe(e.template, (t) => {
+    super(), Sc(this, Io), Sc(this, Ia), this._loading = !0, this._onlyMissing = !1, this.consumeContext(Ot, (e) => {
+      vb(this, Ia, e), e && this.observe(e.template, (t) => {
         const i = !this._template;
-        this._template = t, t && i && Dc(this, Eo, Rn).call(this);
+        this._template = t, t && i && Ec(this, Io, Rn).call(this);
       });
     });
   }
@@ -10018,7 +10053,7 @@ let at = class extends R {
     return r`
       <uui-box headline="Content using this template">
         <div slot="header-actions">
-          <uui-button look="secondary" label="Reload" @click=${() => Dc(this, Eo, Rn).call(this)}>Reload</uui-button>
+          <uui-button look="secondary" label="Reload" @click=${() => Ec(this, Io, Rn).call(this)}>Reload</uui-button>
         </div>
 
         <p class="summary">
@@ -10042,7 +10077,7 @@ let at = class extends R {
                 <uui-table-head-cell>Image</uui-table-head-cell>
                 <uui-table-head-cell>State</uui-table-head-cell>
               </uui-table-head>
-              ${se(
+              ${ne(
       e,
       (t) => t.key,
       (t) => r`
@@ -10061,13 +10096,13 @@ let at = class extends R {
   }
 };
 Ia = /* @__PURE__ */ new WeakMap();
-Eo = /* @__PURE__ */ new WeakSet();
+Io = /* @__PURE__ */ new WeakSet();
 Rn = async function() {
   const e = this._template;
-  if (!(!e || !Tc(this, Ia))) {
+  if (!(!e || !Dc(this, Ia))) {
     this._loading = !0;
     try {
-      this._usage = await wm(e.key, Tc(this, Ia).getToken);
+      this._usage = await Tm(e.key, Dc(this, Ia).getToken);
     } catch (t) {
       console.error("[DynamicImages] Failed to load usage", t), this._usage = void 0;
     } finally {
@@ -10094,34 +10129,34 @@ at.styles = M`
       color: var(--uui-color-text-alt);
     }
   `;
-Ha([
+Xa([
   m()
 ], at.prototype, "_template", 2);
-Ha([
+Xa([
   m()
 ], at.prototype, "_usage", 2);
-Ha([
+Xa([
   m()
 ], at.prototype, "_loading", 2);
-Ha([
+Xa([
   m()
 ], at.prototype, "_onlyMissing", 2);
-at = Ha([
-  A("di-usage-view")
+at = Xa([
+  F("di-usage-view")
 ], at);
-const mb = at, yb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const bb = at, _b = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiUsageViewElement() {
     return at;
   },
-  default: mb
-}, Symbol.toStringTag, { value: "Module" })), fb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  default: bb
+}, Symbol.toStringTag, { value: "Module" })), wb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  api: ya,
-  default: ya
+  api: ga,
+  default: ga
 }, Symbol.toStringTag, { value: "Module" }));
 var $t, Zt;
-class Fs extends yh {
+class Ps extends vh {
   constructor(i, a) {
     super(i, a);
     $(this, $t);
@@ -10140,17 +10175,17 @@ class Fs extends yh {
         (o = c(this, $t)) == null || o.peek("warning", { data: { message: "Save the template before regenerating." } });
         return;
       }
-      await Pc(this._host, {
+      await Mc(this._host, {
         headline: `Regenerate every image for '${a.name}'?`,
         content: "Each node's existing image file is replaced in place, so links keep working. This can take a while on a large site.",
         confirmLabel: "Regenerate",
         color: "warning"
       });
       try {
-        const l = await Hc(a.key, !1, i.getToken);
+        const l = await Jc(a.key, !1, i.getToken);
         (s = c(this, $t)) == null || s.peek("positive", {
           data: { message: `Regenerating ${l.total} item(s)…` }
-        }), await Tu(l, i.getToken, c(this, $t));
+        }), await Du(l, i.getToken, c(this, $t));
       } catch (l) {
         (n = c(this, $t)) == null || n.peek("danger", {
           data: {
@@ -10163,26 +10198,26 @@ class Fs extends yh {
   }
   /** Exposed so a future progress UI can stop a long run; the endpoint already supports it. */
   async cancel(i) {
-    c(this, Zt) && await _m(i, c(this, Zt).getToken);
+    c(this, Zt) && await xm(i, c(this, Zt).getToken);
   }
 }
 $t = new WeakMap(), Zt = new WeakMap();
-const gb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const $b = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiRegenerateWorkspaceAction: Fs,
-  api: Fs,
-  default: Fs
+  DiRegenerateWorkspaceAction: Ps,
+  api: Ps,
+  default: Ps
 }, Symbol.toStringTag, { value: "Module" }));
-var Ma, zi;
-class Ps extends ri {
+var Ma, Wi;
+class Rs extends li {
   constructor(i, a) {
     super(i, a);
     $(this, Ma);
-    $(this, zi);
-    this.consumeContext(Ce, (o) => {
+    $(this, Wi);
+    this.consumeContext(Oe, (o) => {
       v(this, Ma, o);
     }), this.consumeContext(Y, (o) => {
-      v(this, zi, o);
+      v(this, Wi, o);
     });
   }
   async execute() {
@@ -10194,7 +10229,7 @@ class Ps extends ri {
           var l;
           return (l = c(this, Ma)) == null ? void 0 : l.getLatestToken();
         }), n = s.outcome === "generated" || s.outcome === "generateddraft";
-        (a = c(this, zi)) == null || a.peek(n ? "positive" : "warning", {
+        (a = c(this, Wi)) == null || a.peek(n ? "positive" : "warning", {
           data: {
             headline: "Dynamic Images",
             message: n ? s.message ?? "The image has been regenerated." : s.message ?? s.outcome
@@ -10202,7 +10237,7 @@ class Ps extends ri {
         });
       } catch (s) {
         const n = s instanceof ei && s.status === 404;
-        (o = c(this, zi)) == null || o.peek(n ? "warning" : "danger", {
+        (o = c(this, Wi)) == null || o.peek(n ? "warning" : "danger", {
           data: {
             headline: "Dynamic Images",
             message: s instanceof ei ? s.detail ?? s.message : "The image could not be regenerated."
@@ -10211,39 +10246,39 @@ class Ps extends ri {
       }
   }
 }
-Ma = new WeakMap(), zi = new WeakMap();
-const vb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+Ma = new WeakMap(), Wi = new WeakMap();
+const xb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiRegenerateDocumentEntityAction: Ps,
-  api: Ps,
-  default: Ps
+  DiRegenerateDocumentEntityAction: Rs,
+  api: Rs,
+  default: Rs
 }, Symbol.toStringTag, { value: "Module" }));
-var La, Qt, za, Wi;
-class Rs extends Th {
+var La, Qt, za, Ni;
+class Ms extends Sh {
   constructor(i, a) {
     super(i, a);
     $(this, La);
     $(this, Qt);
     $(this, za);
-    $(this, Wi);
-    this.consumeContext(Ce, (o) => {
+    $(this, Ni);
+    this.consumeContext(Oe, (o) => {
       v(this, La, o);
     }), this.consumeContext(Y, (o) => {
       v(this, Qt, o);
-    }), this.consumeContext(kh, (o) => {
+    }), this.consumeContext(Eh, (o) => {
       v(this, za, o);
-    }), this.consumeContext(Dh, (o) => {
-      v(this, Wi, (o == null ? void 0 : o.getUnique()) ?? void 0);
+    }), this.consumeContext(Ih, (o) => {
+      v(this, Ni, (o == null ? void 0 : o.getUnique()) ?? void 0);
     });
   }
   async execute() {
     var i, a, o, s;
-    if (!c(this, Wi)) {
+    if (!c(this, Ni)) {
       (i = c(this, Qt)) == null || i.peek("warning", { data: { message: "Save this page before regenerating its image." } });
       return;
     }
     try {
-      const n = await Bn(c(this, Wi), () => {
+      const n = await Bn(c(this, Ni), () => {
         var l;
         return (l = c(this, La)) == null ? void 0 : l.getLatestToken();
       });
@@ -10264,32 +10299,32 @@ class Rs extends Th {
     }
   }
 }
-La = new WeakMap(), Qt = new WeakMap(), za = new WeakMap(), Wi = new WeakMap();
-const bb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+La = new WeakMap(), Qt = new WeakMap(), za = new WeakMap(), Ni = new WeakMap();
+const Tb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  DiRegeneratePropertyAction: Rs,
-  api: Rs,
-  default: Rs
+  DiRegeneratePropertyAction: Ms,
+  api: Ms,
+  default: Ms
 }, Symbol.toStringTag, { value: "Module" }));
-var _b = Object.defineProperty, wb = Object.getOwnPropertyDescriptor, Jp = (e) => {
+var kb = Object.defineProperty, Db = Object.getOwnPropertyDescriptor, eh = (e) => {
   throw TypeError(e);
 }, ct = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? wb(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+  for (var o = a > 1 ? void 0 : a ? Db(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && _b(t, i, o), o;
-}, Vr = (e, t, i) => t.has(e) || Jp("Cannot " + i), Xe = (e, t, i) => (Vr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), Ms = (e, t, i) => t.has(e) ? Jp("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), $b = (e, t, i, a) => (Vr(e, t, "write to private field"), t.set(e, i), i), re = (e, t, i) => (Vr(e, t, "access private method"), i), Io, Xa, N, fs, Co, Zp, Qp, eh, qr, th, ih, ah, oh, sh, nh, rh, lh;
-const xb = [100, 200, 300, 400, 500, 600, 700, 800, 900], Tb = [
+  return a && o && kb(t, i, o), o;
+}, Yr = (e, t, i) => t.has(e) || eh("Cannot " + i), Xe = (e, t, i) => (Yr(e, t, "read from private field"), i ? i.call(e) : t.get(e)), Ls = (e, t, i) => t.has(e) ? eh("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Sb = (e, t, i, a) => (Yr(e, t, "write to private field"), t.set(e, i), i), le = (e, t, i) => (Yr(e, t, "access private method"), i), Co, Ja, N, gs, Oo, th, ih, ah, Gr, oh, sh, nh, rh, lh, ch, uh, dh;
+const Eb = [100, 200, 300, 400, 500, 600, 700, 800, 900], Ib = [
   { value: "google", name: "Google Fonts" },
   { value: "bunny", name: "Bunny Fonts" },
   { value: "direct", name: "A direct URL to a font file" }
 ];
-let _e = class extends Mc {
+let _e = class extends zc {
   constructor() {
-    super(), Ms(this, N), Ms(this, Io), this._busy = !1, this._path = "", this._provider = "google", this._family = "", this._weights = /* @__PURE__ */ new Set([400]), this._italic = !1, this._url = "", Ms(this, Xa, () => {
+    super(), Ls(this, N), Ls(this, Co), this._busy = !1, this._path = "", this._provider = "google", this._family = "", this._weights = /* @__PURE__ */ new Set([400]), this._italic = !1, this._url = "", Ls(this, Ja, () => {
       var e;
-      return (e = Xe(this, Io)) == null ? void 0 : e.getLatestToken();
-    }), this.consumeContext(Ce, (e) => {
-      $b(this, Io, e);
+      return (e = Xe(this, Co)) == null ? void 0 : e.getLatestToken();
+    }), this.consumeContext(Oe, (e) => {
+      Sb(this, Co, e);
     });
   }
   connectedCallback() {
@@ -10300,10 +10335,10 @@ let _e = class extends Mc {
     var t;
     const e = !((t = this.data) != null && t.mode);
     return r`
-      <umb-body-layout headline=${re(this, N, ah).call(this)}>
-        ${re(this, N, Co).call(this, "upload") ? re(this, N, oh).call(this, e) : h}
-        ${re(this, N, Co).call(this, "path") ? re(this, N, sh).call(this, e) : h}
-        ${re(this, N, Co).call(this, "web") ? re(this, N, nh).call(this, e) : h}
+      <umb-body-layout headline=${le(this, N, nh).call(this)}>
+        ${le(this, N, Oo).call(this, "upload") ? le(this, N, rh).call(this, e) : h}
+        ${le(this, N, Oo).call(this, "path") ? le(this, N, lh).call(this, e) : h}
+        ${le(this, N, Oo).call(this, "web") ? le(this, N, ch).call(this, e) : h}
 
         ${this._error ? r`<p class="error" role="alert">${this._error}</p>` : h}
         ${this._busy ? r`<uui-loader-bar></uui-loader-bar>` : h}
@@ -10315,28 +10350,28 @@ let _e = class extends Mc {
     `;
   }
 };
-Io = /* @__PURE__ */ new WeakMap();
-Xa = /* @__PURE__ */ new WeakMap();
+Co = /* @__PURE__ */ new WeakMap();
+Ja = /* @__PURE__ */ new WeakMap();
 N = /* @__PURE__ */ new WeakSet();
-fs = function() {
+gs = function() {
   var e, t;
   return { familyKey: ((e = this.data) == null ? void 0 : e.familyKey) ?? null, parentKey: ((t = this.data) == null ? void 0 : t.parentKey) ?? null };
 };
-Co = function(e) {
+Oo = function(e) {
   var t;
   return !((t = this.data) != null && t.mode) || this.data.mode === e;
 };
-Zp = function(e) {
+th = function(e) {
   var i;
   const t = ((i = e.detail) == null ? void 0 : i.files) ?? [];
-  re(this, N, Qp).call(this, t);
+  le(this, N, ih).call(this, t);
 };
-Qp = async function(e) {
+ih = async function(e) {
   if (e.length !== 0) {
     this._busy = !0, this._error = void 0;
     try {
       for (const t of e)
-        await Zh(t, Xe(this, Xa), Xe(this, N, fs));
+        await tm(t, Xe(this, Ja), Xe(this, N, gs));
       this.value = { uploaded: !0 }, this._submitModal();
     } catch (t) {
       this._error = t instanceof Error ? t.message : "The font could not be uploaded.";
@@ -10345,11 +10380,11 @@ Qp = async function(e) {
     }
   }
 };
-eh = async function() {
+ah = async function() {
   if (this._path.trim()) {
     this._busy = !0, this._error = void 0;
     try {
-      await Qh(this._path.trim(), Xe(this, Xa), Xe(this, N, fs)), this.value = { uploaded: !0 }, this._submitModal();
+      await im(this._path.trim(), Xe(this, Ja), Xe(this, N, gs)), this.value = { uploaded: !0 }, this._submitModal();
     } catch (e) {
       this._error = e instanceof Error ? e.message : "That path could not be registered.";
     } finally {
@@ -10357,22 +10392,22 @@ eh = async function() {
     }
   }
 };
-qr = function() {
+Gr = function() {
   return this._provider === "direct" ? this._url.trim().length > 0 : this._family.trim().length > 0 && this._weights.size > 0;
 };
-th = async function() {
-  if (Xe(this, N, qr)) {
+oh = async function() {
+  if (Xe(this, N, Gr)) {
     this._busy = !0, this._error = void 0;
     try {
-      const e = await em(
+      const e = await am(
         this._provider === "direct" ? { provider: "direct", includeItalic: !1, url: this._url.trim() } : {
           provider: this._provider,
           family: this._family.trim(),
           weights: [...this._weights].sort((t, i) => t - i),
           includeItalic: this._italic
         },
-        Xe(this, Xa),
-        Xe(this, N, fs)
+        Xe(this, Ja),
+        Xe(this, N, gs)
       );
       this.value = { uploaded: !0, warnings: e.errors }, this._submitModal();
     } catch (e) {
@@ -10382,11 +10417,11 @@ th = async function() {
     }
   }
 };
-ih = function(e, t) {
+sh = function(e, t) {
   const i = new Set(this._weights);
   t ? i.add(e) : i.delete(e), this._weights = i;
 };
-ah = function() {
+nh = function() {
   var t, i, a;
   const e = (t = this.data) != null && t.familyName ? ` to ${this.data.familyName}` : "";
   switch ((i = this.data) == null ? void 0 : i.mode) {
@@ -10400,7 +10435,7 @@ ah = function() {
       return (a = this.data) != null && a.familyName ? `Add a variant to ${this.data.familyName}` : "Add a font";
   }
 };
-oh = function(e) {
+rh = function(e) {
   return r`
         <uui-box headline=${e ? "Upload a file" : "File"}>
           <!-- uui-file-dropzone rather than a raw <input type="file">: the native
@@ -10412,7 +10447,7 @@ oh = function(e) {
             multiple
             label="Drop font files here, or click to browse"
             ?disabled=${this._busy}
-            @change=${re(this, N, Zp)}>
+            @change=${le(this, N, th)}>
           </uui-file-dropzone>
           <p class="hint">
             .ttf, .otf, .woff2 or .woff. The family name and weight are read from the file. Uploads are stored in the
@@ -10421,7 +10456,7 @@ oh = function(e) {
         </uui-box>
     `;
 };
-sh = function(e) {
+lh = function(e) {
   return r`
         <uui-box headline=${e ? "Or register a path in wwwroot" : "Path in wwwroot"}>
           <uui-input
@@ -10437,19 +10472,19 @@ sh = function(e) {
             look="secondary"
             label="Register this path"
             ?disabled=${this._busy || !this._path.trim()}
-            @click=${re(this, N, eh)}>
+            @click=${le(this, N, ah)}>
             Register
           </uui-button>
         </uui-box>
     `;
 };
-nh = function(e) {
+ch = function(e) {
   return r`
         <uui-box headline=${e ? "Or use a web font" : "Web font"}>
           <uui-select
             label="Provider"
             .value=${this._provider}
-            .options=${Tb.map((t) => ({
+            .options=${Ib.map((t) => ({
     name: t.name,
     value: t.value,
     selected: t.value === this._provider
@@ -10460,19 +10495,19 @@ nh = function(e) {
   }}>
           </uui-select>
 
-          ${this._provider === "direct" ? re(this, N, lh).call(this) : re(this, N, rh).call(this)}
+          ${this._provider === "direct" ? le(this, N, dh).call(this) : le(this, N, uh).call(this)}
 
           <uui-button
             look="secondary"
             label="Add this web font"
-            ?disabled=${this._busy || !Xe(this, N, qr)}
-            @click=${re(this, N, th)}>
+            ?disabled=${this._busy || !Xe(this, N, Gr)}
+            @click=${le(this, N, oh)}>
             Add web font
           </uui-button>
         </uui-box>
     `;
 };
-rh = function() {
+uh = function() {
   return r`
       <uui-input
         label="Family"
@@ -10485,15 +10520,15 @@ rh = function() {
       </uui-input>
 
       <div class="weights" role="group" aria-label="Weights">
-        ${se(
-    xb,
+        ${ne(
+    Eb,
     (e) => e,
     (e) => r`
             <uui-checkbox
               label=${String(e)}
               ?checked=${this._weights.has(e)}
               ?disabled=${this._busy}
-              @change=${(t) => re(this, N, ih).call(this, e, t.target.checked)}>
+              @change=${(t) => le(this, N, sh).call(this, e, t.target.checked)}>
               ${e}
             </uui-checkbox>
           `
@@ -10518,7 +10553,7 @@ rh = function() {
       </p>
     `;
 };
-lh = function() {
+dh = function() {
   return r`
       <uui-input
         label="Font file URL"
@@ -10592,37 +10627,37 @@ ct([
   m()
 ], _e.prototype, "_url", 2);
 _e = ct([
-  A("di-font-upload-modal")
+  F("di-font-upload-modal")
 ], _e);
-const kb = _e, Db = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Cb = _e, Ob = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiFontUploadModalElement() {
     return _e;
   },
-  default: kb
+  default: Cb
 }, Symbol.toStringTag, { value: "Module" }));
-var Sb = Object.getOwnPropertyDescriptor, Eb = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? Sb(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+var Ab = Object.getOwnPropertyDescriptor, Fb = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? Ab(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = n(o) || o);
   return o;
 };
-let ts = class extends R {
+let as = class extends R {
   render() {
     return r`<umb-folder-workspace-editor></umb-folder-workspace-editor>`;
   }
 };
-ts = Eb([
-  A("di-template-folder-editor")
-], ts);
-const Ib = ts, ch = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+as = Fb([
+  F("di-template-folder-editor")
+], as);
+const Pb = as, ph = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiTemplateFolderEditorElement() {
-    return ts;
+    return as;
   },
-  default: Ib
+  default: Pb
 }, Symbol.toStringTag, { value: "Module" }));
-var Cb = Object.getOwnPropertyDescriptor, Ob = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? Cb(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+var Rb = Object.getOwnPropertyDescriptor, Mb = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? Rb(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = n(o) || o);
   return o;
 };
@@ -10635,7 +10670,7 @@ let Ca = class extends R {
   }
 };
 Ca.styles = [
-  Sh,
+  Ch,
   M`
       #icon {
         display: inline-block;
@@ -10644,20 +10679,20 @@ Ca.styles = [
       }
     `
 ];
-Ca = Ob([
-  A("di-font-family-editor")
+Ca = Mb([
+  F("di-font-family-editor")
 ], Ca);
-const Ab = Ca, Fb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Lb = Ca, zb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiFontFamilyEditorElement() {
     return Ca;
   },
-  default: Ab
+  default: Lb
 }, Symbol.toStringTag, { value: "Module" }));
-var Pb = Object.defineProperty, Rb = Object.getOwnPropertyDescriptor, uh = (e, t, i, a) => {
-  for (var o = a > 1 ? void 0 : a ? Rb(t, i) : t, s = e.length - 1, n; s >= 0; s--)
+var Wb = Object.defineProperty, Nb = Object.getOwnPropertyDescriptor, hh = (e, t, i, a) => {
+  for (var o = a > 1 ? void 0 : a ? Nb(t, i) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (o = (a ? n(t, i, o) : n(o)) || o);
-  return a && o && Pb(t, i, o), o;
+  return a && o && Wb(t, i, o), o;
 };
 let Oa = class extends R {
   constructor() {
@@ -10671,21 +10706,21 @@ let Oa = class extends R {
     return r`<umb-workspace-editor headline=${this._headline}></umb-workspace-editor>`;
   }
 };
-uh([
+hh([
   m()
 ], Oa.prototype, "_headline", 2);
-Oa = uh([
-  A("di-font-editor")
+Oa = hh([
+  F("di-font-editor")
 ], Oa);
-const Mb = Oa, Lb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Ub = Oa, Bb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get DiFontEditorElement() {
     return Oa;
   },
-  default: Mb
+  default: Ub
 }, Symbol.toStringTag, { value: "Module" }));
 export {
-  Ry as manifests,
-  m_ as onInit
+  Ny as manifests,
+  b_ as onInit
 };
 //# sourceMappingURL=dynamic-images.js.map

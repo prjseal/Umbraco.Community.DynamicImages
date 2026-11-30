@@ -75,6 +75,22 @@ describe("text in a di-layer-box", () => {
     expect(boxEl.offsetWidth).toBe(640);
   });
 
+  it("places text at the anchor's row inside a fixed-height box, as the server does", async () => {
+    for (const [anchor, row] of [["topLeft", 0], ["middleLeft", 0.5], ["bottomLeft", 1]] as const) {
+      resetBody();
+      const layer = textLayer(500);
+      layer.position = { x: 64, y: 300, anchor };
+      layer.size = { width: 500, height: 200 };
+      const box = await mount(layer, standfirst);
+
+      const boxRect = box.shadowRoot!.querySelector<HTMLElement>(".box")!.getBoundingClientRect();
+      const text = box.shadowRoot!.querySelector<HTMLElement>(".text")!.getBoundingClientRect();
+      const expectedTop = boxRect.top + row * (boxRect.height - text.height);
+
+      expect(Math.abs(text.top - expectedTop), `${anchor}: text top ${text.top}, expected ${expectedTop}`).toBeLessThan(1);
+    }
+  });
+
   it("wraps text with a set width between words, never inside one", async () => {
     const box = await mount(textLayer(200), "Supercalifragilistic expialidocious words");
 
