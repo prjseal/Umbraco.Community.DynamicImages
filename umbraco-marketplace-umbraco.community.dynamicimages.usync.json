@@ -1,0 +1,38 @@
+{
+  "$schema": "https://marketplace.umbraco.com/umbraco-marketplace-schema.json",
+  "Title": "Dynamic Images for uSync",
+  "Description": "uSync handlers for Dynamic Images: moves its templates, fonts, font families and folders between environments as files under uSync/, the way uSync already moves document types and data types. Install it alongside Umbraco.Community.DynamicImages on sites that use uSync; nothing to configure.",
+  "Category": "Developer Tools",
+  "AlternateCategory": "Editor Tools",
+  "PackageType": "Package",
+  "LicenseTypes": [
+    "Free"
+  ],
+  "VersionDependencyMode": "SemVer",
+  "Tags": [
+    "uSync",
+    "opengraph",
+    "og-image",
+    "social",
+    "images",
+    "deployment",
+    "Umbraco 17",
+    ".NET 10"
+  ],
+  "AuthorDetails": {
+    "Name": "Paul Seal",
+    "Description": "Paul is an Umbraco Master and 9 x Umbraco MVP who loves making tutorials and small Umbraco packages. Creator of the Package Script Writer and various Umbraco community resources.",
+    "Url": "https://codeshare.co.uk",
+    "ImageUrl": "https://codeshare.co.uk/media/mkzbdrvf/paul-seal-profile-2019-square.jpg?anchor=center&mode=crop&width=500"
+  },
+  "DocumentationUrl": "https://github.com/prjseal/Umbraco.Community.DynamicImages/tree/main/src/DynamicImages.uSync#readme",
+  "IssueTrackerUrl": "https://github.com/prjseal/Umbraco.Community.DynamicImages/issues",
+  "RelatedPackages": [
+    {
+      "PackageId": "Umbraco.Community.DynamicImages",
+      "Description": "The main package: generates Open Graph / social share images on publish from templates designed in a backoffice section."
+    }
+  ],
+  "LookingForContributors": true,
+  "LookingForMaintainer": false
+}

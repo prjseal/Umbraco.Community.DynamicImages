@@ -16,16 +16,15 @@ stack of layers you build by dragging properties onto an artboard.
 dotnet add package Umbraco.Community.DynamicImages
 ```
 
-**Umbraco 17.5.3 or later.** Everything below 17.5.3 has published security advisories against it,
-so that is the floor - and it is also the version that lets this package scope its own content
-lists to a user's start nodes.
+**Umbraco 17.8.0 or later.** Everything below 17.8.0 has published security advisories against it
+or the packages it brings in, so that is the floor.
 
 On first start the package creates its tables (templates, fonts, font families, and the folders
 for each), installs a media type for font files, and a relation type that marks the images it
 generates.
 
-Then grant the section: **Users → User Groups → (your group) → Sections → Dynamic Images**. Nobody
-sees the section until you do, including administrators.
+The **Administrators** group is given the section on install. To give it to anyone else, grant it
+to their group: **Users → User Groups → (your group) → Sections → Dynamic Images**.
 
 ## Getting started
 
