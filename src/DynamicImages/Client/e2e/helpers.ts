@@ -125,7 +125,8 @@ export async function choosePreviewContent(page: Page, name: string, scope = "di
   await expect(picker).toBeVisible({ timeout: 60_000 });
   await picker.locator("#btn-add").click();
 
-  const modal = page.locator("umb-tree-picker-modal");
+  // 17.8 gave documents a picker modal of their own; 17.7 and earlier used the generic tree one.
+  const modal = page.locator("umb-document-picker-modal, umb-tree-picker-modal");
   await expect(modal).toBeVisible({ timeout: 60_000 });
 
   await modal.locator("uui-tab").filter({ hasText: "Search" }).click();
