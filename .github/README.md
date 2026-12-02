@@ -16,13 +16,14 @@ stack of layers you build by dragging properties onto an artboard.
 
 ## Installation
 
-Add the package to an existing Umbraco website (v17+) from NuGet:
+Add the package to an existing Umbraco website (17.5.3 or later) from NuGet:
 
 ```
 dotnet add package Umbraco.Community.DynamicImages
 ```
 
-On first start the package creates two tables, installs a media type for font files.
+On first start the package creates its tables, installs a media type for font files, and a
+relation type that marks the images it generates.
 
 Then grant the section: **Users → User Groups → (your group) → Sections → Dynamic Images**. Nobody
 sees the section until you do, including administrators.
@@ -40,12 +41,13 @@ sees the section until you do, including administrators.
 
 <img alt="The templates overview" src="../docs/screenshots/01-overview.png">
 <img alt="Preview and test" src="../docs/screenshots/03-preview.png">
-<img alt="The fonts dashboard" src="../docs/screenshots/04-fonts.png">
+<img alt="Fonts" src="../docs/screenshots/04-fonts.png">
 
 ## Documentation
 
-Full documentation - layer types, anchored and relative positioning, badge layout, text bindings,
-overflow handling, permissions, configuration, Umbraco Cloud notes - is in
+Full documentation - organising templates and fonts, the designer, layer types, anchored and
+relative positioning, shapes and gradients, badge layout, text bindings, overflow handling, web
+fonts, permissions, configuration, Umbraco Cloud notes and uSync - is in
 [the package README](../src/DynamicImages/README.md), which is also what ships on NuGet.
 
 Release notes are in [the changelog](../src/DynamicImages/CHANGELOG.md).
@@ -56,8 +58,10 @@ Release notes are in [the changelog](../src/DynamicImages/CHANGELOG.md).
 |---|---|
 | `src/DynamicImages` | The package itself |
 | `src/DynamicImages/Client` | The backoffice client (Lit + Vite). The built bundle is committed under `wwwroot/App_Plugins` |
+| `src/DynamicImages/Client/e2e` | Playwright end-to-end specs, run against a booted test site |
+| `src/DynamicImages.uSync` | The optional uSync companion package - see [its README](../src/DynamicImages.uSync/README.md) |
 | `src/DynamicImages.TestSite.Clean` | An Umbraco 17 site built on the [Clean Starter Kit](https://github.com/prjseal/Clean) (7.x) - see [its README](../src/DynamicImages.TestSite.Clean/README.md) |
-| `test/DynamicImages.Tests` | Unit tests for the renderer, text fitting and layout |
+| `test/DynamicImages.Tests` | .NET tests for the renderer, text fitting, layout, the services, trees and uSync serializers |
 
 ## Building
 
@@ -71,12 +75,19 @@ To rebuild the backoffice client:
 ```
 cd src/DynamicImages/Client
 npm ci
-npm run build      # writes ../wwwroot/App_Plugins/DynamicImages
 npm run typecheck
-npm test
+npm test               # fast unit tests (node)
+npm run test:browser   # layout tests in real Chromium
+npm run build          # writes ../wwwroot/App_Plugins/DynamicImages
 ```
 
-That build output is committed, so commit it alongside the source change that produced it.
+That build output is committed, so commit it alongside the source change that produced it - CI
+fails if the committed bundle doesn't match its source.
+
+The end-to-end suite (`npm run test:e2e`) boots the test site and drives the backoffice, so it
+takes minutes rather than seconds; it isn't part of `npm test` or CI's checks.
+[CLAUDE.md](../CLAUDE.md#end-to-end-tests) has the details, including running it against a site
+you already have running.
 
 ## Contributing
 

@@ -11,6 +11,16 @@ bash /tmp/dotnet-install.sh --channel 10.0 --install-dir "$HOME/.dotnet"
 export PATH="$HOME/.dotnet:$PATH" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 ```
 
+**If the script's download is refused** (`curl: (56) CONNECT tunnel failed, response 403`), the
+environment's network allows `dot.net` but not `builds.dotnet.microsoft.com`, which it redirects
+to. Ubuntu's own package works instead, through the apt mirrors that package-registry access
+already allows, and puts `dotnet` on the `PATH` with no `export`:
+
+```bash
+apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq dotnet-sdk-10.0
+export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+```
+
 Shell state does not persist between commands, so prefix each `dotnet` command with that
 `export`, or call `$HOME/.dotnet/dotnet` directly. Then:
 
@@ -54,7 +64,8 @@ rediscover — `plans/ui-review-method.md` §6 has the full list:
 
 This works in the remote container and is worth doing for any change with a UI surface — the E2E
 suite is the only layer that sees the designer, the server render and the database round trip at
-once. The whole sequence, from a container with no SDK:
+once. The whole sequence, from a container with no SDK (if the install script is refused, use the
+apt package from [Toolchain](#toolchain) for the first three lines):
 
 ```bash
 curl -sSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh

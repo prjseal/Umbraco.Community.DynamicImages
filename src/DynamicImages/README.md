@@ -20,8 +20,9 @@ dotnet add package Umbraco.Community.DynamicImages
 so that is the floor - and it is also the version that lets this package scope its own content
 lists to a user's start nodes.
 
-On first start the package creates two tables, installs a media type for font files, and a relation
-type that marks the images it generates.
+On first start the package creates its tables (templates, fonts, font families, and the folders
+for each), installs a media type for font files, and a relation type that marks the images it
+generates.
 
 Then grant the section: **Users → User Groups → (your group) → Sections → Dynamic Images**. Nobody
 sees the section until you do, including administrators.
@@ -80,6 +81,48 @@ typeface, its weight and slant, its named styles and the templates using it. The
 folders' collections have the same bulk *Move to…* and *Delete* as templates.
 
 Templates still name a variant, so moving and renaming change nothing a render sees.
+
+## Working in the designer
+
+A template's **Design** view has the **Elements** panel on the left (the building blocks and the
+document types' properties, to drag onto the canvas), the canvas in the middle, and the inspector
+on the right with the **Layers** panel docked beneath it. The **Server preview** strip is docked
+under the canvas.
+
+**Panels.** Layers and Server preview start collapsed; open them from their headers. The Server
+preview strip renders only while it is open, and the toolbar's **Server preview** button opens it
+and renders straight away. The Elements panel folds away from the chevron in its header, and
+**Hide tree** at the start of the toolbar folds away the section's tree for more canvas. Both are
+remembered in that browser; the tree always comes back when you leave the Design view. Click
+**Background** at the bottom of the Layers panel - or an empty part of the image, or press Esc - to select nothing
+and edit the canvas itself: size, fill and base image.
+
+**Moving around.** The canvas stays where it is until you move it:
+
+- **Drag the empty area around the image**, **hold Space and drag** anywhere (over a layer too), or
+  **drag with the middle button** to pan. The canvas can go past its edges, but some of it always
+  stays in view.
+- **The mouse wheel or a two-finger swipe** pans; **Shift + wheel** pans sideways.
+- **Ctrl (⌘ on a Mac) + wheel**, or a trackpad pinch, zooms. So do the **−** / **+** buttons and
+  the percentage field between them; zooming keeps your place. **Fit** scales the canvas to the
+  window and centres it again.
+
+**Snap**, **Rulers**, **Safe area** and **Layer bounds** (the server's measured box for each layer)
+toggle in the toolbar.
+
+**Keyboard.** None of these fire while you are typing in a field.
+
+| Keys | Does |
+|---|---|
+| Ctrl/⌘ + Z, Ctrl/⌘ + Shift + Z | Undo, redo |
+| Arrow keys (Shift for 10 px) | Nudge the selected layer by 1 px. An axis that follows another layer doesn't move |
+| Ctrl/⌘ + D | Duplicate the selected layer |
+| Delete or Backspace | Delete the selected layer |
+| `]` and `[` | Move the selected layer up or down one in the stack |
+| Esc | Select nothing |
+| Space (held) | Pan by dragging |
+
+Resizing with Shift held keeps a layer's proportions.
 
 ## How a template works
 
