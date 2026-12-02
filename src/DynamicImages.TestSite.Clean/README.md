@@ -30,8 +30,9 @@ items, the language) come entirely from `uSync/v17` (also committed), imported o
 because `uSync:Settings:ImportOnFirstBoot` is set in `appsettings.Development.json`. `uSync/v17`
 is a straight copy of the uSync export from Clean's own [Clean.Blog reference
 site](https://github.com/prjseal/Clean/tree/dev/v7/template/Clean.Blog/uSync/v17). Dynamic
-Images' own migrations run alongside it, creating the `DynamicImages_Template` and
-`DynamicImages_Font` tables and the font media type.
+Images' own migrations run alongside it, creating its tables (`DynamicImages_Template`,
+`DynamicImages_TemplateFolder`, `DynamicImages_Font`, `DynamicImages_FontFamily` and
+`DynamicImages_FontFolder`), the font media type and the generated-image relation type.
 
 Verified end to end against an empty database: uSync imports all 25 content nodes (published),
 all 37 media items, all 20 dictionary items, the language, and all 11 templates - with no other

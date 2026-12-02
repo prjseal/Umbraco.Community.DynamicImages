@@ -30,6 +30,16 @@
   ratio* that keeps a circle a circle.
 - **Multi-hop property paths in the designer**: a dropdown for every reference the renderer follows,
   up to three, one under the other.
+- **Pan the canvas by dragging**, the way design tools do: drag the empty area around the image,
+  hold Space and drag anywhere, or drag with the middle button. The wheel and a two-finger swipe
+  pan too (Shift for sideways); Ctrl/⌘ + wheel still zooms. The canvas can be moved past its edges,
+  though some of it always stays in view, zooming keeps your place, and **Fit** recentres it. The
+  canvas no longer has scrollbars.
+- **Fold the designer's panels away.** The Elements panel collapses from its header, and **Hide
+  tree** in the canvas toolbar hides the section's tree. Both are remembered per browser; the tree
+  always comes back when you leave the Design view.
+- **The Layers panel's Background row selects the canvas**, opening its size, fill and base image
+  in the inspector. It used to be a dimmed row that did nothing.
 
 ### Changed
 
@@ -47,6 +57,10 @@
   Overview dashboard keeps its counts and Needs attention; templates live in the tree.
 - **The designer's inspector stacks every field**, grouped property dropdowns follow the document
   type's tab and group order, and colours use Umbraco's colour picker with opacity.
+- **The Layers panel and the Server preview strip start collapsed**, giving the inspector and
+  the canvas the room. The strip renders only while it's open, and the toolbar's **Server
+  preview** button opens it. Both bottom panels' chevrons point up to open and down to close.
+- **Zoom is one segmented control**, −, the percentage and +, all the same height.
 
 - **Umbraco 17.5.3 is now the minimum.** Every 17.x below it has published security advisories
   against it, so there is nothing to be gained by supporting them; it is also the version whose
@@ -126,6 +140,14 @@
 
 ### Fixed
 
+- **A title trimmed to max lines could draw one line too many.** Text fitting estimated the line
+  count from the ink height, which undercounts lines of short letters, so *trim with …* and *cut
+  off* could leave four lines when three were allowed, and the layout reported a line count that
+  didn't match the image. It now counts the lines the layout actually produces.
+- **The designer's scrollbars no longer flicker as the mouse moves.** The ruler hairlines followed
+  the pointer anywhere on the screen, past the end of the rulers, and made the canvas briefly
+  scrollable. They now show only over the canvas, and the canvas doesn't re-render on every mouse
+  move elsewhere in the backoffice.
 - **The server draws text inside the box it reports.** The *measured* overlay and layers
   positioned relative to a text layer now use the same box the pixels are drawn in.
 - **The anchor grid and *Align inside the box* stay in step.** Picking a square sets the

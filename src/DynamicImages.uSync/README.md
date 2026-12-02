@@ -64,7 +64,7 @@ uSync major, so a uSync 18 site needs an 18.x build of this package.
 
 | This package | Dynamic Images | uSync | Umbraco |
 |---|---|---|---|
-| 1.x | 1.x | 17.3.1+ | 17 |
+| 1.x | 1.x | 17.3.1+ | 17.5.3+ |
 
 ## What the files look like
 
