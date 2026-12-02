@@ -10,8 +10,8 @@
     <UmbracoAppLocalIcuVersion Condition="'$(UmbracoAppLocalIcuVersion)' == ''">72.1.0.3</UmbracoAppLocalIcuVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Umbraco.Cms" Version="17.7.0" />
-    <PackageVersion Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="17.7.0" />
+    <PackageVersion Include="Umbraco.Cms" Version="17.8.2" />
+    <PackageVersion Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="17.8.2" />
     <!-- Latest 7.x release - the Clean Starter Kit line that targets Umbraco 17 (LTS). -->
     <PackageVersion Include="Clean.Core" Version="7.0.7" />
     <!-- Imports uSync/v17 (content, media and settings exported from Clean's own reference site)

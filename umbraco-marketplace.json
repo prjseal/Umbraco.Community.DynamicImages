@@ -1,18 +1,33 @@
 {
   "$schema": "https://marketplace.umbraco.com/umbraco-marketplace-schema.json",
-  "AuthorDetails": {
-    "Name": "Paul Seal",
-    "ImageUrl": "https://github.com/prjseal.png",
-    "Url": "https://github.com/prjseal"
-  },
+  "Title": "Dynamic Images",
+  "Description": "Generates Open Graph / social share images from your content on publish, designed in a drag-and-drop backoffice section instead of hand-written configuration.",
   "Category": "Editor Tools",
   "AlternateCategory": "Developer Tools",
-  "Description": "Generates Open Graph / social share images from your content on publish, designed in a drag-and-drop backoffice section instead of hand-written configuration.",
-  "LicenseTypes": ["Free"],
+  "PackageType": "Package",
+  "LicenseTypes": [
+    "Free"
+  ],
+  "VersionDependencyMode": "SemVer",
+  "Tags": [
+    "opengraph",
+    "og-image",
+    "social",
+    "images",
+    "backoffice",
+    "media",
+    "designer",
+    "Umbraco 17",
+    ".NET 10"
+  ],
+  "AuthorDetails": {
+    "Name": "Paul Seal",
+    "Description": "Paul is an Umbraco Master and 9 x Umbraco MVP who loves making tutorials and small Umbraco packages. Creator of the Package Script Writer and various Umbraco community resources.",
+    "Url": "https://codeshare.co.uk",
+    "ImageUrl": "https://codeshare.co.uk/media/mkzbdrvf/paul-seal-profile-2019-square.jpg?anchor=center&mode=crop&width=500"
+  },
   "DocumentationUrl": "https://github.com/prjseal/Umbraco.Community.DynamicImages#readme",
   "IssueTrackerUrl": "https://github.com/prjseal/Umbraco.Community.DynamicImages/issues",
-  "PackageType": "Package",
-  "VersionDependencyMode": "SemVer",
   "Screenshots": [
     {
       "ImageUrl": "https://raw.githubusercontent.com/prjseal/Umbraco.Community.DynamicImages/main/docs/screenshots/01-overview.png",
@@ -35,6 +50,12 @@
       "Caption": "Editors see the generated image on the page they are publishing."
     }
   ],
-  "Tags": ["opengraph", "og-image", "social", "images", "backoffice", "media"],
-  "Title": "Dynamic Images"
+  "RelatedPackages": [
+    {
+      "PackageId": "Umbraco.Community.DynamicImages.uSync",
+      "Description": "Optional uSync handlers that move Dynamic Images templates, fonts and their folders between environments as files under uSync/, alongside your document types and data types."
+    }
+  ],
+  "LookingForContributors": true,
+  "LookingForMaintainer": false
 }
