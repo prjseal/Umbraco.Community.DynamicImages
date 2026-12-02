@@ -16,7 +16,7 @@ stack of layers you build by dragging properties onto an artboard.
 
 ## Installation
 
-Add the package to an existing Umbraco website (17.8.0 or later) from NuGet:
+Add the package to an existing Umbraco website (17.8.2 or later) from NuGet:
 
 ```
 dotnet add package Umbraco.Community.DynamicImages

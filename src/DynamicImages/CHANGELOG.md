@@ -169,10 +169,12 @@ rather than being written by hand in `appsettings.json`.
   the canvas the room. The strip renders only while it's open, and the toolbar's **Server
   preview** button opens it. Both bottom panels' chevrons point up to open and down to close.
 - **Zoom is one segmented control**, −, the percentage and +, all the same height.
-- **Umbraco 17.8.0 is the minimum.** Every 17.x below it has published security advisories
-  against it or the packages it brings in (Microsoft.OpenApi, System.Security.Cryptography.Pkcs
+- **Umbraco 17.8.2 is the minimum.** Releases before 17.8 have published security advisories
+  against them or the packages they bring in (Microsoft.OpenApi, System.Security.Cryptography.Pkcs
   and .Xml, MessagePack), so there is nothing to be gained by supporting them.
-  `SixLabors.ImageSharp.Drawing` is at 2.1.7.
+  `SixLabors.ImageSharp.Drawing` is at 2.1.7, and `SixLabors.ImageSharp` is pinned to 3.1.12, the
+  last of the 3.1 line - 3.2 and later need a Six Labors licence key to build. A site on Umbraco
+  resolves the newer ImageSharp that Umbraco itself references.
 - `LayerBounds` and the layout API's `LayerBoundsResponse` carry three new fields - `rotation`,
   `pivotX` and `pivotY` - and `LayerBounds.Extent()` gives the rotated footprint. The box itself
   stays the unrotated layout box, so nothing changes for a layer that is not rotated.

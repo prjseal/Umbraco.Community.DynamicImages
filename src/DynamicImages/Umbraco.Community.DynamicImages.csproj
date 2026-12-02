@@ -42,8 +42,11 @@
     <InternalsVisibleTo Include="DynamicImages.Tests" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Umbraco.Cms.Api.Management" Version="17.8.0" />
+    <PackageReference Include="Umbraco.Cms.Api.Management" Version="17.8.2" />
     <PackageReference Include="SixLabors.ImageSharp.Drawing" Version="2.1.7" />
+    <!-- Pinned to the 3.1 line on purpose: 3.2 and later check for a Six Labors licence key at
+         build time. Sites on Umbraco 17.8+ resolve the higher version Umbraco itself brings. -->
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />

@@ -16,8 +16,8 @@ stack of layers you build by dragging properties onto an artboard.
 dotnet add package Umbraco.Community.DynamicImages
 ```
 
-**Umbraco 17.8.0 or later.** Everything below 17.8.0 has published security advisories against it
-or the packages it brings in, so that is the floor.
+**Umbraco 17.8.2 or later.** Releases before 17.8 have published security advisories against them
+or the packages they bring in, so that is the floor.
 
 On first start the package creates its tables (templates, fonts, font families, and the folders
 for each), installs a media type for font files, and a relation type that marks the images it
