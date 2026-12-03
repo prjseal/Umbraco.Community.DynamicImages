@@ -1432,7 +1432,9 @@ const my = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
       additionalOptions: !0,
       confirm: {
         headline: "Delete template",
-        message: "Delete <strong>{0}</strong>? Images it already generated stay in the media library."
+        // A #key, not literal text: Umbraco's delete action only substitutes {0} (the template's
+        // name) into a localization term. The wording is in lang/en-us.js.
+        message: "#dynamicImages_deleteTemplateConfirm"
       }
     }
   },
